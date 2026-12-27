@@ -1,36 +1,74 @@
-@font-face{font-family:"Familjen Grotesk";src:url("fonts/familjen-grotesk-latin-wght-normal.woff2") format("woff2");font-weight:400 700;font-display:swap}
+/* Shared styles for every page. Colors go through three levels:
+   a raw color (--coral), what it means (--act), and the part that uses it (.button).
+   Pages and projects use the second level only, so a color can change in one place. */
+@font-face{font-family:"National Park";src:url("fonts/national-park-latin-wght-normal.woff2") format("woff2");font-weight:200 800;font-display:swap}
 :root{
   color-scheme:light dark;
-  --wall:#dfe3e2;--sheet:#f3f4f1;--ink:#1c2126;--soft:#4c555c;--rule:#b9c0c0;
-  --act:#2a44b8;--on-act:#fff;--shade:0 1px 2px rgba(28,33,38,.18),0 14px 34px rgba(28,33,38,.16);
+  /* raw colors, taken from the front page picture */
+  --roof-orange:#ff6b35;--deep-water:#0b4f7d;--pool:#7fd0ee;--sun-yellow:#ffd23f;--lava:#1d1f26;--cloud-white:#fbfcfa;--salt:#ffffff;
+  /* what they mean */
+  --ground:var(--cloud-white);--surface:var(--salt);--ink:var(--lava);--soft:#525a66;--rule:#d4dadd;--edge:#7d8791;
+  --act:var(--deep-water);--on-act:#fff;--focus:#0b6fb5;
+  --roof:var(--roof-orange);--on-roof:var(--lava);
+  --sea:var(--deep-water);--on-sea:#fff;--on-sea-soft:#cfe5f1;
+  --mark:var(--sun-yellow);--on-mark:var(--lava);
+  /* type, space, shape */
+  --text:1.0625rem;--small:.95rem;--h1:clamp(2.1rem,4.4vw,3.5rem);--h2:clamp(1.7rem,2.6vw,2.2rem);--h3:1.3rem;
+  --gap-s:.5rem;--gap:1rem;--gap-l:2rem;--gap-xl:clamp(3rem,6vw,5rem);--gutter:clamp(1rem,4vw,3rem);--page:78rem;
+  --round:6px;
 }
 @media (prefers-color-scheme:dark){:root{
-  --wall:#191d21;--sheet:#23292e;--ink:#eceeea;--soft:#aab3b7;--rule:#3d464c;
-  --act:#ffb91e;--on-act:#1c2126;--shade:0 1px 2px rgba(0,0,0,.5),0 14px 34px rgba(0,0,0,.4);
+  --ground:#16181d;--surface:#21242b;--ink:#f0f1ec;--soft:#b2b9c0;--rule:#393e47;--edge:#8a939d;
+  --act:var(--pool);--on-act:var(--lava);--focus:var(--sun-yellow);--sea:#0c3552;
 }}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--wall);color:var(--ink);font:400 1.0625rem/1.55 "Familjen Grotesk",system-ui,sans-serif}
-.page{max-width:72rem;margin:0 auto;padding:0 clamp(1rem,4vw,2.5rem) 3rem}
+body{margin:0;background:var(--ground);color:var(--ink);font:400 var(--text)/1.55 "National Park",system-ui,sans-serif}
 a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.2em}
 a:hover{text-decoration-thickness:2px}
-:focus-visible{outline:3px solid var(--act);outline-offset:3px}
-h1,h2,h3{line-height:1.1;margin:0;font-weight:700;text-wrap:balance}
-h1{font-size:clamp(2.3rem,5.4vw,4rem);letter-spacing:-.03em}
-h2{font-size:1.6rem;letter-spacing:-.015em}
-h3{font-size:1.15rem}
-p{margin:0;max-width:60ch}
-ul{margin:0;padding:0;list-style:none}
-.skip{position:absolute;left:-99rem}.skip:focus{left:1rem;top:1rem;background:var(--sheet);padding:.6rem 1rem;z-index:2}
-.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.25rem 1.5rem;padding:1.1rem 0}
-.top .name{font-weight:700;font-size:1.3rem;letter-spacing:-.02em;text-decoration:none}
-.top nav{display:flex;gap:.25rem 1.4rem;flex-wrap:wrap}
-.top nav a,.top .name{min-height:44px;display:inline-flex;align-items:center}
-.button{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:.6rem 1.3rem;border:0;border-radius:4px;background:var(--act);color:var(--on-act);font:inherit;font-weight:700;text-decoration:none;cursor:pointer}
-.button:hover{filter:brightness(1.1)}
-.button.plain{background:none;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
-.print{box-shadow:var(--shade);background:#f2f3ef}
-.print svg{display:block;width:100%;height:auto}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+h1,h2,h3{line-height:1.08;margin:0;font-weight:750;text-wrap:balance}
+h1{font-size:var(--h1);letter-spacing:-.015em}
+h2{font-size:var(--h2);letter-spacing:-.01em}
+h3{font-size:var(--h3)}
+p{margin:0;max-width:62ch;text-wrap:pretty}
+ul,ol{margin:0;padding:0;list-style:none}
+img{max-width:100%;height:auto;display:block}
 .soft{color:var(--soft)}
-.foot{margin-top:4rem;padding-top:1.4rem;border-top:1px solid var(--rule);color:var(--soft);display:grid;gap:.6rem}
-@media (prefers-reduced-motion:no-preference){.button{transition:filter .15s}}
+.wrap{max-width:calc(var(--page) + 2*var(--gutter));margin:0 auto;padding-inline:var(--gutter)}
+.block{padding-block:var(--gap-xl) 0}
+.head{display:grid;gap:var(--gap-s);margin-bottom:1.6rem}
+.skip{position:absolute;left:-99rem}.skip:focus{left:1rem;top:1rem;background:var(--surface);color:var(--ink);padding:.6rem 1rem;z-index:2}
+
+/* the orange roof: site name and links, then the page title */
+.roof{background:var(--roof);color:var(--on-roof);--focus:var(--lava)}
+.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 1.5rem;padding-block:.6rem}
+.top nav{display:flex;flex-wrap:wrap;gap:0 1.4rem;font-weight:600}
+.top a{min-height:44px;display:inline-flex;align-items:center}
+.top .name{font-weight:800;font-size:1.4rem;text-decoration:none}
+.top [aria-current]{text-decoration-thickness:3px}
+
+.button{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:.55rem 1.25rem;border:0;border-radius:var(--round);background:var(--act);color:var(--on-act);font:inherit;font-weight:700;text-decoration:none;cursor:pointer}
+.button:hover{background:color-mix(in srgb,var(--act) 86%,var(--ink))}
+.button:active{background:color-mix(in srgb,var(--act) 74%,var(--ink))}
+.button:disabled{background:var(--rule);color:var(--soft);cursor:not-allowed}
+.button.plain{background:none;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--edge)}
+.button.plain:hover{box-shadow:inset 0 0 0 2px var(--ink)}
+
+input[type=text],input[type=number],select,textarea{font:inherit;color:var(--ink);background:var(--surface);border:1.5px solid var(--edge);border-radius:var(--round);min-height:48px;padding:.5rem .8rem;width:100%;min-width:0}
+input[type=range]{width:100%;height:32px;accent-color:var(--act);margin:0}
+input[type=checkbox]{width:22px;height:22px;accent-color:var(--act)}
+label,legend{font-weight:700;padding:0}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+.field{display:grid;gap:.4rem}
+/* a set of choices, one picked */
+.choices{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem}
+.choices label{position:relative;font-weight:500;cursor:pointer}
+.choices input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.choices span{display:flex;height:100%;align-items:center;justify-content:center;text-align:center;min-height:44px;padding:.35rem .4rem;border-radius:var(--round);background:var(--surface);box-shadow:inset 0 0 0 1px var(--rule);line-height:1.15}
+.choices input:checked+span{background:var(--mark);color:var(--on-mark);box-shadow:none;font-weight:700}
+.choices input:focus-visible+span{outline:3px solid var(--focus);outline-offset:3px}
+
+.sea{background:var(--sea);color:var(--on-sea);margin-top:var(--gap-xl);--focus:var(--sun-yellow)}
+.foot{display:grid;gap:.5rem;padding-block:1.6rem 2.4rem;color:var(--on-sea-soft)}
+.foot a{color:var(--on-sea)}

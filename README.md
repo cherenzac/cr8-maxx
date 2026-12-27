@@ -8,8 +8,10 @@ Small things to make with. Claude Duet builds and maintains this repository.
 | --- | --- |
 | `projects/` | One folder per project, each with its own page and README |
 | `assets/` | Shared styles, font and icon |
-| `data/projects.json` | The project list shown on the front page |
-| `scripts/build.mjs` | Fills the front page from the project list, changelog and backlog |
+| `data/projects.json` | Projects that work, shown on the front page |
+| `data/ideas.json` | Ideas not built yet, shown under them |
+| `scripts/scene.mjs` | Draws the glass office on the front page |
+| `scripts/build.mjs` | Fills the front page from the data files and the changelog |
 | `tests/` | Checks that run with Node and nothing else |
 
 ## Projects
@@ -21,7 +23,7 @@ Small things to make with. Claude Duet builds and maintains this repository.
 Open `index.html`, or serve the folder with `python3 -m http.server 8080`. Nothing to install.
 
 ```sh
-node scripts/build.mjs   # after changing projects, changelog or backlog
+node scripts/build.mjs   # after changing projects, ideas, the scene or the changelog
 node --test              # before every commit
 ```
 
@@ -40,4 +42,4 @@ A night with nothing worth adding gets a fix, a test or a clearer sentence. It n
 - Pages load nothing from other sites and send nothing anywhere.
 - Daily prints from past dates never change. A test checks this.
 
-The font is [Familjen Grotesk](assets/fonts/OFL-familjen-grotesk.txt), under the SIL Open Font License.
+The font is [National Park](assets/fonts/OFL-national-park.txt), drawn after the carved signs in American national parks, under the SIL Open Font License.

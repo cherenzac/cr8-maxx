@@ -1,9 +1,10 @@
-// Fills the marked parts of index.html from data/projects.json, CHANGELOG.md and BACKLOG.md.
+// Fills the marked parts of index.html from the files in data/ and CHANGELOG.md.
 //   node scripts/build.mjs           write index.html
 //   node scripts/build.mjs --check   fail if index.html is out of date
 import { readFileSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
+import { office, dayPrint } from './scene.mjs';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const read = (path) => readFileSync(root + path, 'utf8');
@@ -15,29 +16,25 @@ const items = (text) => [...text.matchAll(/^- (.+)$/gm)].map((m) => m[1]);
 
 const [, latest, latestBody] = read('CHANGELOG.md').match(/^## (\d{4}-\d{2}-\d{2})\n([\s\S]*?)(?=^## |$(?![\s\S]))/m);
 const projects = JSON.parse(read('data/projects.json'));
-const next = items(read('BACKLOG.md')).slice(0, 3);
+const ideas = JSON.parse(read('data/ideas.json'));
 const today = press.forDate(latest);
-const label = `${press.PATTERNS[today.pattern].name} in ${press.INKS[today.inks].name.toLowerCase()}`;
-const studio = 'projects/night-press/';
+
+// The newest projects stand on the cabinet. Night Press always shows the day's print.
+const standing = projects.slice(0, 3);
+const spots = { 1: [760], 2: [700, 860], 3: [648, 778, 908] }[standing.length];
+const frames = standing.map((p, i) => {
+  const print = p.path === 'projects/night-press/';
+  const size = standing.length === 1 ? { w: 171, h: 228 } : print ? { w: 132, h: 176 } : { w: 126, h: 168 };
+  return { ...size, x: spots[i], name: `Open ${p.name}`, cover: `${p.path}cover.svg`, href: p.path + (print ? press.toHash(today) : ''), print: print ? dayPrint(latest) : '' };
+});
 
 const parts = {
-  today: `<div class="print" id="today-print" role="img" aria-label="${escape(label)}">${press.render(today)}</div>
-    <div class="say">
-      <h1 id="today-title">The print for <span id="today-date">${day(latest)}</span></h1>
-      <p><span id="today-what">${escape(label)}.</span> The date draws it, so it changes at midnight.</p>
-      <a class="button" id="today-open" href="${escape(studio + press.toHash(today))}">Make your own from it</a>
-    </div>`,
-  patterns: `<ul class="patterns">\n${Object.entries(press.PATTERNS).map(([key, pattern], i) => {
-    const inks = Object.keys(press.INKS);
-    const settings = { word: 'low tide', pattern: key, inks: inks[(i * 5 + 2) % inks.length], detail: 3, misprint: 3 };
-    return `      <li><a href="${escape(studio + press.toHash(settings))}"><div class="print" aria-hidden="true">${press.render(settings)}</div><span>${escape(pattern.name)}</span></a></li>`;
-  }).join('\n')}\n    </ul>`,
-  projects: `<ul class="projects">\n${projects.map((p) => `      <li><h3><a href="${escape(p.path)}">${escape(p.name)}</a></h3><p>${escape(p.what)}</p><span class="soft">Added ${day(p.added)}</span></li>`).join('\n')}\n    </ul>`,
+  office: office({ frames }),
+  projects: `<ul class="projects">\n${projects.map((p) => `      <li><img src="${escape(p.path)}cover.svg" width="1200" height="800" alt="${escape(p.alt)}"><div class="say"><h3>${escape(p.name)}</h3><p>${escape(p.what)}</p><a class="button" href="${escape(p.path)}">Open ${escape(p.name)}</a></div></li>`).join('\n')}\n    </ul>`,
+  ideas: `<ul class="ideas">\n${ideas.map((idea) => `      <li><h3>${escape(idea.name)}</h3><p>${escape(idea.what)}</p>${idea.state === 'next' ? '<span class="next">Up next</span>' : ''}</li>`).join('\n')}\n    </ul>`,
   changes: `<h2>Changed on ${day(latest)}</h2>
-      <ul>${items(latestBody).map((item) => `<li>${escape(item)}</li>`).join('')}</ul>
-      <p><a href="https://github.com/cherenzac/cr8-maxx/blob/main/CHANGELOG.md">Every change so far</a></p>`,
-  next: `<h2>Coming next</h2>
-      <ul>${next.map((item) => `<li>${escape(item)}</li>`).join('')}</ul>`,
+      <div><ul>${items(latestBody).map((item) => `<li>${escape(item)}</li>`).join('')}</ul>
+      <p><a href="https://github.com/cherenzac/cr8-maxx/blob/main/CHANGELOG.md">Every change so far</a></p></div>`,
 };
 
 const before = read('index.html');

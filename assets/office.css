@@ -1,0 +1,50 @@
+/* The light outside the office. One table per part of the day, by the clock in Hawaii.
+   The sunset table is the default, so the page is whole without JavaScript. */
+.office{
+  --roof:#ff6b35;--roof-line:#c9431a;
+  --sky-top:#38509c;--sky-low:#f58a5b;--sky-edge:#ffd27a;--sun:#fff0b8;--sun-y:318px;--stars:transparent;
+  --cloud:#ff9d74;--cloud-low:#c9607a;
+  --far-lit:#c57f8e;--far-mid:#ab6d8a;--far-dark:#8f5c86;
+  --mid-lit:#8f6187;--mid-mid:#75507f;--mid-dark:#583f73;
+  --near-lit:#4f7a5e;--near-mid:#3b6158;--near-dark:#2c3f56;
+  --sea-far:#e08a72;--sea-mid:#7d5f8f;--sea-near:#46508a;--swell:#ffb98a;--glint:#ffe9a3;--foam:#f3a88b;
+  --deck:#6b4550;--trunk:#5d4048;--nut:#c98a4a;--leaf:#2f7d5a;--leaf-dark:#1c5049;
+  --floor:#8d7f86;--floor-light:#c9a79a;--shade:rgba(24,18,40,.34);
+  --steel:#23262e;--steel-lit:#e08a5e;--gleam:rgba(255,236,214,.15);
+  --wood:#6b3f2a;--wood-lit:#e09a63;--wood-face:#8a5436;
+  --hide:#2b2830;--hide-lit:#5c4d56;--quilt-ground:#f3e6d6;--quilt-a:#1f5f95;--quilt-b:#ffd23f;--quilt-c:#c23b2e;
+  --radio:#1f8a86;--radio-lit:#6cc7b8;--radio-face:#f6ead9;--pot:#d9e4e2;--mug:#fbf3e6;--pennant:#1f4f8c;
+  --screen:#f7f1e6;--screen-ink:#23262e;--screen-soft:#c3b8ac;--lamp-glow:rgba(255,226,140,.2);
+  --frame:#23262e;--frame-lit:#ffb27a;--dim:rgba(120,40,40,.06);
+}
+.office[data-hour=morning]{
+  --sky-top:#74c3e4;--sky-low:#c5e8e6;--sky-edge:#ffe7c4;--sun:#fffbe6;--sun-y:286px;--cloud:#fff8ee;--cloud-low:#e3d9e0;
+  --far-lit:#b5d6cf;--far-mid:#a1c8c5;--far-dark:#8bb6bb;--mid-lit:#8cc5a5;--mid-mid:#70ae97;--mid-dark:#54918a;
+  --near-lit:#5bae6d;--near-mid:#3f9163;--near-dark:#246a5a;
+  --sea-far:#8dd0d8;--sea-mid:#43a6c1;--sea-near:#2083aa;--swell:#c9efea;--glint:#fff6d4;--foam:#f2fbf6;
+  --deck:#c5a588;--trunk:#9b7a60;--nut:#d8a24e;--leaf:#3da165;--leaf-dark:#1d6b52;
+  --floor:#c4c3bd;--floor-light:#ebe5d8;--shade:rgba(40,50,60,.24);--steel-lit:#8c98a2;--gleam:rgba(255,255,255,.22);
+  --wood:#7a4a2e;--wood-lit:#e0a572;--wood-face:#a2673f;--hide-lit:#5a5560;--frame-lit:#8c98a2;--lamp-glow:transparent;--dim:transparent;
+}
+.office[data-hour=day]{
+  --sky-top:#1f93d1;--sky-low:#83d0ea;--sky-edge:#d8f3ee;--sun:#fffce8;--sun-y:176px;--cloud:#ffffff;--cloud-low:#cfe6ef;
+  --far-lit:#93c9c4;--far-mid:#7cb7b8;--far-dark:#659fab;--mid-lit:#66b588;--mid-mid:#4b9b7b;--mid-dark:#327c70;
+  --near-lit:#3f9f55;--near-mid:#2a824d;--near-dark:#155b47;
+  --sea-far:#4fc0cf;--sea-mid:#1593bb;--sea-near:#0a6b9d;--swell:#a5e6e6;--glint:#e9fbf4;--foam:#f4fffb;
+  --deck:#cda67e;--trunk:#93704f;--nut:#d89a3a;--leaf:#2e9a55;--leaf-dark:#0f5c43;
+  --floor:#bfc3c1;--floor-light:#eceae1;--shade:rgba(20,40,52,.26);--steel-lit:#7f8d97;--gleam:rgba(255,255,255,.24);
+  --wood:#7a4527;--wood-lit:#dfa06a;--wood-face:#a5663b;--hide-lit:#56525c;--frame-lit:#7f8d97;--lamp-glow:transparent;--dim:transparent;
+}
+.office[data-hour=night]{
+  --sky-top:#0b1533;--sky-low:#1d3463;--sky-edge:#3d5f8a;--sun:#f6f0d2;--sun-y:206px;--stars:#dfe8ff;--cloud:#2c4574;--cloud-low:#20345f;
+  --far-lit:#30507c;--far-mid:#294571;--far-dark:#223a64;--mid-lit:#26436c;--mid-mid:#1f385f;--mid-dark:#192d51;
+  --near-lit:#1d4150;--near-mid:#173446;--near-dark:#10243a;
+  --sea-far:#2b4a78;--sea-mid:#1b3560;--sea-near:#12264b;--swell:#456a98;--glint:#efe6bf;--foam:#5b7ea6;
+  --deck:#2e2c3c;--trunk:#262a3c;--nut:#6b5a48;--leaf:#1b5a50;--leaf-dark:#103a40;
+  --floor:#4a4348;--floor-light:#5d5454;--shade:rgba(4,6,18,.46);--steel:#14161d;--steel-lit:#a8754a;--gleam:rgba(255,214,150,.09);
+  --wood:#55301f;--wood-lit:#e29a55;--wood-face:#7c4a2d;--hide:#1e1c24;--hide-lit:#4c3f45;--quilt-ground:#ecd9bd;
+  --screen:#fdf0d8;--lamp-glow:rgba(255,214,120,.34);--frame-lit:#d99757;--dim:rgba(20,16,40,.1);--roof-line:#b53a14;
+}
+.office svg{display:block;width:100%;height:100%}
+.office .frame{cursor:pointer}
+.office .frame:focus-visible{outline:4px solid #fff;outline-offset:4px}

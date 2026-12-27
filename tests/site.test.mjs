@@ -30,5 +30,23 @@ test('every project folder is listed and has a README', () => {
   for (const name of readdirSync(join(root, 'projects'))) {
     assert.ok(listed.includes(`projects/${name}/`), `${name} is not in data/projects.json`);
     assert.ok(existsSync(join(root, 'projects', name, 'README.md')), `${name} has no README`);
+    assert.ok(existsSync(join(root, 'projects', name, 'cover.svg')), `${name} has no cover.svg`);
   }
+});
+
+test('an idea is not also a project', () => {
+  const built = JSON.parse(readFileSync(join(root, 'data/projects.json'), 'utf8')).map((p) => p.name);
+  for (const idea of JSON.parse(readFileSync(join(root, 'data/ideas.json'), 'utf8'))) {
+    assert.ok(!built.includes(idea.name), `${idea.name} is built: remove it from data/ideas.json`);
+    assert.match(idea.state, /^(next|idea)$/);
+  }
+});
+
+test('the office draws with sound numbers in every hour', async () => {
+  const { office } = await import('../scripts/scene.mjs');
+  assert.doesNotMatch(office(), /NaN|undefined|Infinity/);
+  const css = readFileSync(join(root, 'assets/office.css'), 'utf8');
+  const named = new Set([...css.matchAll(/(--[a-z-]+):/g)].map((m) => m[1]));
+  for (const [, name] of office().matchAll(/var\((--[a-z-]+)\)/g)) assert.ok(named.has(name), `${name} has no color`);
+  for (const hour of ['morning', 'day', 'night']) assert.ok(css.includes(`[data-hour=${hour}]`));
 });
