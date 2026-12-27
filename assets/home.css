@@ -1,0 +1,24 @@
+.today{display:grid;grid-template-columns:minmax(0,29rem) minmax(0,1fr);gap:clamp(1.5rem,5vw,4.5rem);align-items:end;padding-top:.5rem}
+.today .say{display:grid;gap:1.3rem;justify-items:start;padding-bottom:.25rem}
+.today .say p{font-size:1.2rem;line-height:1.45;max-width:32ch}
+.block{margin-top:4.5rem}
+.block>h2{margin-bottom:1.2rem}
+.patterns{display:grid;grid-template-columns:repeat(6,1fr);gap:clamp(.7rem,1.6vw,1.3rem)}
+.patterns a{display:grid;gap:.55rem;text-decoration:none}
+.patterns a:hover span{text-decoration:underline}
+.patterns .print{transition:transform .18s}
+@media (prefers-reduced-motion:no-preference){.patterns a:hover .print{transform:translateY(-4px)}}
+.projects li{border-top:1px solid var(--rule);display:grid;grid-template-columns:14rem 1fr auto;gap:.3rem 1.5rem;padding:1.1rem 0;align-items:baseline}
+.projects li:last-child{border-bottom:1px solid var(--rule)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem clamp(1.5rem,5vw,4.5rem)}
+.pair h2{margin-bottom:.9rem}
+.pair li{padding:.45rem 0;max-width:52ch}
+.pair p{margin-top:.8rem}
+@media (max-width:820px){
+  .today{grid-template-columns:1fr;gap:1.6rem}
+  .today .say p{max-width:50ch}
+  .patterns{grid-template-columns:repeat(3,1fr)}
+  .projects li{grid-template-columns:1fr}
+  .pair{grid-template-columns:1fr}
+  .block{margin-top:3.2rem}
+}
