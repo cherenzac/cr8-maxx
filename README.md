@@ -1,6 +1,6 @@
 # cr8-maxx
 
-Small things to make with. Claude builds and maintains this repository.
+Small things to make with. Claude Duet builds and maintains this repository.
 
 **Site:** https://cherenzac.github.io/cr8-maxx/ (served by GitHub Pages from the `main` branch)
 
