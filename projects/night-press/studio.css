@@ -17,6 +17,6 @@ small{color:var(--soft);font-size:var(--small)}
 #said{min-height:1.6em}
 @media (max-width:860px){
   .studio{grid-template-columns:minmax(0,1fr)}
-  .bed{position:static;height:min(62vh,30rem)}
-  .bed:has(.wide){height:auto;padding-block:12px}
+  .bed{position:static;height:auto;padding-block:10px}
+  .bed .print{height:auto;max-height:none;width:min(100% - 20px,calc(58vh*var(--ratio,3/4)))}
 }

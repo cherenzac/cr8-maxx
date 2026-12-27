@@ -1,6 +1,37 @@
 [
-  { "name": "Quilt Blocks", "what": "Design a patchwork block, see it repeated across a whole quilt, and get the cutting list.", "state": "next" },
-  { "name": "Title Cards", "what": "Set a headline over a Night Press print, sized for a slide, a video or a post.", "state": "idea" },
-  { "name": "Pocket Zine", "what": "Turn eight short notes into one sheet that folds into a booklet.", "state": "idea" },
-  { "name": "Road Trip Cards", "what": "Draw a postcard for a place you name, with its coast, hills, desert or city.", "state": "idea" }
+  {
+    "name": "Title Cards",
+    "what": "Set a headline over a Night Press print, sized for a slide, a video or a post.",
+    "state": "next"
+  },
+  {
+    "name": "Quilt Blocks",
+    "what": "Design a patchwork block, see it repeated across a whole quilt, and get the cutting list.",
+    "state": "idea"
+  },
+  {
+    "name": "Hub Map",
+    "what": "One map of everything built here and next door, with a way into each.",
+    "state": "idea"
+  },
+  {
+    "name": "Topic Board",
+    "what": "Move tags around a board, one for each part of your life. Each opens the page you start from.",
+    "state": "idea"
+  },
+  {
+    "name": "Agent Walkthrough",
+    "what": "Follow one job as an AI agent does it, step by step, and see where a person decides.",
+    "state": "idea"
+  },
+  {
+    "name": "Pocket Zine",
+    "what": "Turn eight short notes into one sheet that folds into a booklet.",
+    "state": "idea"
+  },
+  {
+    "name": "Road Trip Cards",
+    "what": "Draw a postcard for a place you name, with its coast, hills, desert or city.",
+    "state": "idea"
+  }
 ]
