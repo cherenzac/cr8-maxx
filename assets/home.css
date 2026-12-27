@@ -5,12 +5,11 @@
 .outside fieldset{display:flex;align-items:center;gap:.25rem}
 .outside .choices{display:flex;gap:.35rem}
 .outside .choices span{padding-inline:.85rem}
-.projects{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,24rem),1fr));gap:2.4rem clamp(1.5rem,4vw,3rem)}
+.projects{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,21rem),1fr));gap:2.6rem clamp(1.4rem,3vw,2.4rem)}
 .projects li{display:grid;gap:1.1rem;align-content:start}
+.cover{display:block}
 .projects img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:var(--round)}
 .projects .say{display:grid;gap:.7rem;justify-items:start}
-.projects li:only-child{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(1.5rem,5vw,4rem);align-items:center}
-.projects li:only-child h3{font-size:var(--h2)}
 .ideas li{display:grid;grid-template-columns:minmax(0,13rem) minmax(0,1fr) 7rem;gap:.2rem 2rem;align-items:baseline;padding:1rem 0;border-top:1px solid var(--rule)}
 .ideas li:last-child{border-bottom:1px solid var(--rule)}
 .ideas .next{justify-self:end;background:var(--mark);color:var(--on-mark);font-weight:700;font-size:var(--small);border-radius:var(--round);padding:.1rem .6rem}
@@ -19,7 +18,7 @@
 .changes p{margin-top:1.2rem}
 .sea .foot{border-top:1px solid rgba(255,255,255,.25)}
 @media (max-width:820px){
-  .roof .title,.projects li:only-child,.changes{grid-template-columns:minmax(0,1fr)}
+  .roof .title,.changes{grid-template-columns:minmax(0,1fr)}
   .ideas li{grid-template-columns:minmax(0,1fr) auto}
   .ideas p{grid-column:1/-1;grid-row:2}
 }

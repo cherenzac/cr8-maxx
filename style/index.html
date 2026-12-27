@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; base-uri 'none'; form-action 'none'">
+<title>Style guide for cr8-maxx</title>
+<meta name="description" content="The colors, type, parts and rules that every project in cr8-maxx uses, with a starter page to copy.">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the guide</a>
+<div class="roof"><header class="wrap top">
+  <a class="name" href="../">cr8-maxx</a>
+  <nav aria-label="Main"><a href="../#projects">Projects</a><a href="../#ideas">Ideas</a><a href="../timeline/">Timeline</a><a href="../style/" aria-current="page">Style</a><a href="https://github.com/cherenzac/cr8-maxx">Code</a></nav>
+</header>
+<div class="wrap lead"><h1>Style guide</h1><p>How a page in cr8-maxx looks and behaves. Everything here comes from <code>assets/site.css</code>, so a new project gets it by linking that file.</p></div></div>
+<main id="main">
+  <section class="fields" aria-label="Colors">
+    <div style="background:var(--roof-orange)"><b>Roof orange</b><code>#ff6b35</code><p>The top of every page</p></div>
+    <div style="background:var(--deep-water);color:#fff"><b>Deep water</b><code>#0b4f7d</code><p>Main buttons and the last band</p></div>
+    <div style="background:var(--sun-yellow)"><b>Sun yellow</b><code>#ffd23f</code><p>The one thing picked or next</p></div>
+    <div style="background:var(--pool)"><b>Pool</b><code>#7fd0ee</code><p>Main buttons in dark mode</p></div>
+    <div style="background:var(--lava);color:#fff"><b>Lava</b><code>#1d1f26</code><p>Text, and the steel in pictures</p></div>
+    <div style="background:var(--cloud-white);color:var(--lava)"><b>Cloud white</b><code>#fbfcfa</code><p>The page itself</p></div>
+  </section>
+
+  <section class="wrap block two">
+    <div class="head"><h2>Use the meaning, not the color</h2><p>Pages use names like <code>--act</code> and <code>--soft</code>. The raw colors above are set in one place, so a change reaches every project. The numbers are contrast, and 4.5 is the least allowed for text.</p></div>
+    <div class="scroll">
+    <!-- build:roles -->
+    <table><thead><tr><th scope="col">Use</th><th scope="col">Names</th><th scope="col">Light</th><th scope="col">Dark</th></tr></thead><tbody>
+      <tr><th scope="row">Text on the page</th><td><code>--ink</code> on <code>--ground</code></td><td><span class="chip" style="color:#1d1f26;background:#fbfcfa">Aa</span> 16.0</td><td><span class="chip" style="color:#f0f1ec;background:#16181d">Aa</span> 15.6</td></tr>
+      <tr><th scope="row">Quieter text</th><td><code>--soft</code> on <code>--ground</code></td><td><span class="chip" style="color:#525a66;background:#fbfcfa">Aa</span> 6.8</td><td><span class="chip" style="color:#b2b9c0;background:#16181d">Aa</span> 9.0</td></tr>
+      <tr><th scope="row">Links and main buttons, on the page</th><td><code>--act</code> on <code>--ground</code></td><td><span class="chip" style="color:#0b4f7d;background:#fbfcfa">Aa</span> 8.4</td><td><span class="chip" style="color:#7fd0ee;background:#16181d">Aa</span> 10.3</td></tr>
+      <tr><th scope="row">Words on a main button</th><td><code>--on-act</code> on <code>--act</code></td><td><span class="chip" style="color:#fff;background:#0b4f7d">Aa</span> 8.6</td><td><span class="chip" style="color:#1d1f26;background:#7fd0ee">Aa</span> 9.5</td></tr>
+      <tr><th scope="row">Words on the roof</th><td><code>--on-roof</code> on <code>--roof</code></td><td><span class="chip" style="color:#1d1f26;background:#ff6b35">Aa</span> 5.8</td><td><span class="chip" style="color:#1d1f26;background:#ff6b35">Aa</span> 5.8</td></tr>
+      <tr><th scope="row">Words on the sea band</th><td><code>--on-sea</code> on <code>--sea</code></td><td><span class="chip" style="color:#fff;background:#0b4f7d">Aa</span> 8.6</td><td><span class="chip" style="color:#fff;background:#0c3552">Aa</span> 12.8</td></tr>
+      <tr><th scope="row">Words on a picked choice</th><td><code>--on-mark</code> on <code>--mark</code></td><td><span class="chip" style="color:#1d1f26;background:#ffd23f">Aa</span> 11.4</td><td><span class="chip" style="color:#1d1f26;background:#ffd23f">Aa</span> 11.4</td></tr>
+    </tbody></table>
+    <!-- /build:roles -->
+    </div>
+  </section>
+
+  <section class="wrap block two">
+    <div class="head"><h2>Type</h2><p>One family, <a href="../assets/fonts/OFL-national-park.txt">National Park</a>, drawn after the carved signs in American national parks. Headings are heavy, text is regular, and lines stay under about 62 letters.</p></div>
+    <div class="specimen">
+      <p class="t1">Lookout Trail</p>
+      <p class="t2">Two miles to the water</p>
+      <p class="t3">Bring a hat and something to drink</p>
+      <p>Regular text is 17 pixels with room between the lines. It says what a thing does in words anyone would use.</p>
+      <p class="soft">Quieter text explains, and never holds the only copy of something important.</p>
+    </div>
+  </section>
+
+  <section class="wrap block two">
+    <div class="head"><h2>Parts</h2><p>Try them with a mouse, a finger and the Tab key. Each is at least 44 pixels tall and shows where the keyboard is.</p></div>
+    <form class="parts" autocomplete="off" id="parts">
+      <div class="row"><button class="button" type="button" id="try">Download PNG</button><button class="button plain" type="button">Copy link</button><button class="button" type="button" disabled>Add a line</button></div>
+      <p class="soft" id="tried" role="status">One main button for each screen. It names what happens.</p>
+      <fieldset><legend>Choices</legend><div class="choices">
+        <label><input type="radio" name="hour" value="morning"><span>Morning</span></label>
+        <label><input type="radio" name="hour" value="day" checked><span>Day</span></label>
+        <label><input type="radio" name="hour" value="night"><span>Night</span></label>
+      </div></fieldset>
+      <div class="field"><label for="demo">Words</label><input id="demo" type="text" value="Tide Pools"></div>
+      <div class="field"><label for="size">Size</label><input id="size" type="range" min="1" max="9" value="4"></div>
+    </form>
+  </section>
+
+  <section class="wrap block">
+    <div class="head"><h2>Pictures</h2><p>Flat shapes, drawn in code. Light comes from the left, far things are paler, and every object throws one flat shadow. Show Hawaii through land, sea and weather. Leave out sacred objects, ceremonies and costume.</p></div>
+    <ul class="lights">
+      <li><img src="../assets/pictures/office-morning.svg" width="1600" height="720" alt="The glass office in the morning" loading="lazy"><span>Morning, from 6 AM</span></li>
+      <li><img src="../assets/pictures/office-day.svg" width="1600" height="720" alt="The glass office by day" loading="lazy"><span>Day, from 9:30 AM</span></li>
+      <li><img src="../assets/pictures/office-sunset.svg" width="1600" height="720" alt="The glass office at sunset" loading="lazy"><span>Sunset, from 4:45 PM</span></li>
+      <li><img src="../assets/pictures/office-night.svg" width="1600" height="720" alt="The glass office at night" loading="lazy"><span>Night, from 7 PM</span></li>
+    </ul>
+  </section>
+
+  <section class="wrap block two">
+    <div class="head"><h2>Words</h2><p>Write for someone in a hurry who has never seen the site.</p></div>
+    <ul class="rules">
+      <li><b>Name the job.</b> A heading says what the page does, and a button says what it will do.</li>
+      <li><b>Say it once.</b> If the screen already shows it, leave the sentence out.</li>
+      <li><b>Tell the truth.</b> Call something a project only when it works. Mark examples as examples.</li>
+      <li><b>Open on something real.</b> A tool starts with a finished example, never an empty box.</li>
+      <li><b>Move for a reason.</b> Motion shows that something changed. It stops for people who ask for less motion.</li>
+    </ul>
+  </section>
+
+  <section class="wrap block two" id="new">
+    <div class="head"><h2>Start a new project</h2><p>The <a href="starter/">starter page</a> has the header, the main area and the last band in place.</p></div>
+    <ol class="rules steps">
+      <li>Copy <code>style/starter/</code> to <code>projects/your-name/</code> and build there.</li>
+      <li>Add a <code>README.md</code>, and a <code>cover.svg</code> 1200 wide and 800 tall.</li>
+      <li>Add the project to the top of <code>data/projects.json</code> with today's date. That puts it on the front page and the timeline.</li>
+      <li>Take it out of <code>data/ideas.json</code> if it was there, and write a line in <code>CHANGELOG.md</code>.</li>
+      <li>Run <code>node scripts/build.mjs</code>, then <code>node --test</code>.</li>
+    </ol>
+  </section>
+</main>
+<div class="sea"><footer class="wrap foot"><p>Claude Duet builds and maintains this site. It runs in your browser, with no accounts and no tracking.</p></footer></div>
+<script src="style.js"></script>
+</body>
+</html>

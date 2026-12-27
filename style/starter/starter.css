@@ -1,0 +1,3 @@
+/* Only what this project needs and assets/site.css does not have. */
+.starter{display:grid;gap:1.2rem;justify-items:start;padding-top:1.6rem}
+.starter .field{width:min(100%,28rem)}

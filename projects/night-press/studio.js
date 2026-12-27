@@ -51,34 +51,13 @@
   });
 
   const fileName = (ext) => `night-press-${now.word.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'print'}.${ext}`;
-  function save(blob, name) {
-    const url = URL.createObjectURL(blob);
-    const a = Object.assign(document.createElement('a'), { href: url, download: name });
-    document.body.append(a); a.click(); a.remove();
-    setTimeout(() => URL.revokeObjectURL(url), 10000);
-    say(`Saved ${name}.`);
-  }
-  const svgBlob = () => new Blob([press.render(now)], { type: 'image/svg+xml' });
-  $('svg').addEventListener('click', () => save(svgBlob(), fileName('svg')));
+  const { downloadSvg, downloadPng, copyLink } = globalThis.Save;
+  $('svg').addEventListener('click', () => downloadSvg(press.render(now), fileName('svg'), say));
   $('png').addEventListener('click', () => {
     const f = press.FORMATS[now.format];
-    const name = fileName('png');
-    const url = URL.createObjectURL(svgBlob());
-    const image = new Image();
-    image.onload = () => {
-      const canvas = Object.assign(document.createElement('canvas'), { width: f.w * 2, height: f.h * 2 });
-      canvas.getContext('2d').drawImage(image, 0, 0, canvas.width, canvas.height);
-      URL.revokeObjectURL(url);
-      canvas.toBlob((blob) => (blob ? save(blob, name) : say('The PNG could not be made. Download the SVG instead.')), 'image/png');
-    };
-    image.onerror = () => { URL.revokeObjectURL(url); say('The PNG could not be made. Download the SVG instead.'); };
-    image.src = url;
+    downloadPng(press.render(now), f.w * 2, f.h * 2, fileName('png'), say);
   });
-  $('link').addEventListener('click', async () => {
-    keep();
-    try { await navigator.clipboard.writeText(location.href); say('Link copied.'); }
-    catch { say('Copying is blocked here. The link is in your address bar.'); }
-  });
+  $('link').addEventListener('click', () => { keep(); copyLink(say); });
 
   function open() {
     const start = location.hash.length > 1 ? press.fromHash(location.hash) : { word: 'low tide' };

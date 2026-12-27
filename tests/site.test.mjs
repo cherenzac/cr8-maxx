@@ -6,18 +6,19 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 const root = fileURLToPath(new URL('..', import.meta.url));
 
-test('index.html matches the data files', () => {
+test('every page matches the data files', () => {
   execFileSync(process.execPath, [join(root, 'scripts/build.mjs'), '--check']);
 });
 
-const pages = ['index.html', ...readdirSync(join(root, 'projects')).map((name) => `projects/${name}/index.html`)];
+const pages = ['index.html', 'timeline/index.html', 'style/index.html', 'style/starter/index.html', ...readdirSync(join(root, 'projects')).map((name) => `projects/${name}/index.html`)];
 for (const page of pages) {
   test(`${page}: local links point at files, and nothing loads from another site`, () => {
     const html = readFileSync(join(root, page), 'utf8');
     for (const [, url] of html.matchAll(/(?:href|src)="([^"]+)"/g)) {
       if (/^(https:|#)/.test(url)) continue;
       const path = url.split('#')[0];
-      assert.ok(existsSync(join(root, dirname(page), path)), `${url} is missing`);
+      const file = join(root, dirname(page), path);
+      assert.ok(existsSync(file) && (!path.endsWith('/') || !path.includes('/') || existsSync(join(file, 'index.html'))), `${url} is missing`);
     }
     assert.doesNotMatch(html, /<(script|img|link|iframe)[^>]+(src|href)="(https?:)?\/\//);
     assert.match(html, /Content-Security-Policy/);
@@ -49,4 +50,24 @@ test('the office draws with sound numbers in every hour', async () => {
   const named = new Set([...css.matchAll(/(--[a-z-]+):/g)].map((m) => m[1]));
   for (const [, name] of office().matchAll(/var\((--[a-z-]+)\)/g)) assert.ok(named.has(name), `${name} has no color`);
   for (const hour of ['morning', 'day', 'night']) assert.ok(css.includes(`[data-hour=${hour}]`));
+});
+
+test('every asset is a real file with a picture and a changelog date', () => {
+  const log = readFileSync(join(root, 'CHANGELOG.md'), 'utf8');
+  const all = [...JSON.parse(readFileSync(join(root, 'data/assets.json'), 'utf8')), ...JSON.parse(readFileSync(join(root, 'data/projects.json'), 'utf8'))];
+  for (const item of all) {
+    for (const path of [item.path, item.cover, ...(item.files || []).map((f) => f[1])].filter(Boolean)) assert.ok(existsSync(join(root, path)), `${path} is missing`);
+    assert.ok(item.alt, `${item.name} needs alt text`);
+    assert.ok(log.includes(`## ${item.added}`), `${item.name} was added on ${item.added}, which is not in the changelog`);
+  }
+});
+
+test('text can be read in light and dark', async () => {
+  const { contrast, tokens } = await import('../scripts/colors.mjs');
+  const { light, dark } = tokens(readFileSync(join(root, 'assets/site.css'), 'utf8'));
+  const pairs = [['--ink', '--ground'], ['--ink', '--surface'], ['--soft', '--ground'], ['--soft', '--surface'], ['--act', '--ground'], ['--on-act', '--act'], ['--on-roof', '--roof'], ['--on-sea', '--sea'], ['--on-sea-soft', '--sea'], ['--on-mark', '--mark']];
+  for (const [mode, colors] of Object.entries({ light, dark })) {
+    for (const [a, b] of pairs) assert.ok(contrast(colors[a], colors[b]) >= 4.5, `${a} on ${b} in ${mode} is ${contrast(colors[a], colors[b]).toFixed(2)}`);
+    for (const back of ['--ground', '--surface']) assert.ok(contrast(colors['--edge'], colors[back]) >= 3, `--edge on ${back} in ${mode}`);
+  }
 });

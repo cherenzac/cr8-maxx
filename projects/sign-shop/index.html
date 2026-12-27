@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; base-uri 'none'; form-action 'none'">
+<title>Sign Shop: make a wooden trail sign</title>
+<meta name="description" content="Write a few lines and get a carved wooden trail sign to print, post or put on a slide.">
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="shop.css">
+</head>
+<body>
+<a class="skip" href="#controls">Skip to the controls</a>
+<div class="roof"><header class="wrap top">
+  <a class="name" href="../../">cr8-maxx</a>
+  <nav aria-label="Main"><a href="../../#projects">Projects</a><a href="../../#ideas">Ideas</a><a href="../../timeline/">Timeline</a><a href="../../style/">Style</a><a href="https://github.com/cherenzac/cr8-maxx/tree/main/projects/sign-shop">Code</a></nav>
+</header></div>
+<main class="wrap shop">
+  <div class="bed" id="sign" role="img" aria-label="Your sign"></div>
+  <form id="controls" autocomplete="off">
+    <div class="intro">
+      <h1>Sign Shop</h1>
+      <p>Write a wooden trail sign. Add a distance or an arrow to any line.</p>
+    </div>
+    <fieldset>
+      <legend>Lines</legend>
+      <ol id="lines"></ol>
+      <button class="button plain" type="button" id="add">Add a line</button>
+    </fieldset>
+    <fieldset><legend>Shape</legend><div class="choices two" id="shape"></div></fieldset>
+    <fieldset><legend>Wood</legend><div class="choices two" id="wood"></div></fieldset>
+    <fieldset><legend>Letters</legend><div class="choices four" id="paint"></div></fieldset>
+    <fieldset><legend>Background</legend><div class="choices two" id="place"></div></fieldset>
+    <div class="actions">
+      <button class="button" type="button" id="png">Download PNG</button>
+      <button class="button plain" type="button" id="svg">Download SVG</button>
+      <button class="button plain" type="button" id="link">Copy link</button>
+    </div>
+    <p id="said" class="soft" role="status"></p>
+    <noscript><p>This tool needs JavaScript to draw.</p></noscript>
+  </form>
+</main>
+<div class="sea"><footer class="wrap foot"><p>Your words stay in your browser. They are part of the link you copy, so anyone you send the link to can read them.</p></footer></div>
+<script src="../../assets/save.js"></script>
+<script src="letters.js"></script>
+<script src="sign.js"></script>
+<script src="shop.js"></script>
+</body>
+</html>

@@ -1,0 +1,37 @@
+[
+  {
+    "name": "The office in four lights",
+    "kind": "Pictures",
+    "path": "assets/pictures/office-sunset.svg",
+    "files": [
+      [
+        "Morning",
+        "assets/pictures/office-morning.svg"
+      ],
+      [
+        "Day",
+        "assets/pictures/office-day.svg"
+      ],
+      [
+        "Sunset",
+        "assets/pictures/office-sunset.svg"
+      ],
+      [
+        "Night",
+        "assets/pictures/office-night.svg"
+      ]
+    ],
+    "what": "The front page view as four SVG files, for wallpapers and slides.",
+    "alt": "The glass office above the sea at sunset",
+    "added": "2026-12-27"
+  },
+  {
+    "name": "Style guide",
+    "kind": "Page",
+    "path": "style/",
+    "cover": "assets/pictures/style.svg",
+    "what": "The colors, type and parts every project here uses, with a starter page to copy.",
+    "alt": "Color fields in orange, blue, yellow and near black",
+    "added": "2026-12-27"
+  }
+]

@@ -1,5 +1,19 @@
 [
   {
+    "name": "Place Cards",
+    "path": "projects/place-cards/",
+    "what": "Make a link for each place you work or rest. Open it there and it gives you one step at a time.",
+    "alt": "Three phones, each showing one step over a rising sun",
+    "added": "2026-12-27"
+  },
+  {
+    "name": "Sign Shop",
+    "path": "projects/sign-shop/",
+    "what": "Write a few lines and get a wooden trail sign, with arrows and distances, to print or post.",
+    "alt": "A wooden trail sign by the sea with arrows to Lookout Trail, Tide Pools and Picnic Tables",
+    "added": "2026-12-27"
+  },
+  {
     "name": "Night Press",
     "path": "projects/night-press/",
     "what": "Type a word and get a two-ink print. Download it as a poster, a phone wallpaper or a slide background.",

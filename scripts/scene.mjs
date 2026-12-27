@@ -171,6 +171,7 @@ function star(cx, cy, r) { // an eight-point patchwork star
 }
 
 function room(frames) {
+  const full = frames.length > 2; // three frames need the whole cabinet, so the radio moves left and the books go
   let out = '';
   // floor, with the light coming through each pane
   out += poly([[0, FLOOR], [W, FLOOR], [W, H], [0, H]], v('floor'));
@@ -219,20 +220,21 @@ function room(frames) {
   for (let i = 0; i < 3; i++) out += box(cx + 10 + i * 193, cy + 17, 184, ch - 25, v('wood-face')) + box(cx + 88 + i * 193, cy + 24, 30, 5, v('wood'));
 
   // tabletop radio, books and a pennant, on the cabinet
-  out += `<g transform="translate(958 ${cy})">${box(0, -66, 118, 62, v('radio'), ' rx="11"')}${box(0, -66, 118, 20, v('radio-lit'), ' rx="10"')}${box(10, -52, 58, 38, v('radio-face'), ' rx="3"')}${line('M17 -44h44M17 -36.500h44M17 -29h44M17 -21.500h44', v('radio'), 2.6)}<circle cx="92" cy="-33" r="17" fill="${v('radio-face')}"/><circle cx="92" cy="-33" r="5.5" fill="${v('radio')}"/>${line('M92 -33L101 -43', v('radio'), 2.4)}${box(12, -5, 12, 5, steel)}${box(94, -5, 12, 5, steel)}</g>`;
-  out += box(540, cy - 13, 66, 13, v('quilt-a')) + box(546, cy - 25, 58, 12, v('radio-face')) + box(543, cy - 38, 54, 13, v('quilt-b'));
-  out += path(`M560 ${cy - 38}h22l-3 -24h-16Z`, v('pot')) + line(`M571 ${cy - 60}q-3 -20 -16 -30M571 ${cy - 60}q2 -24 12 -36M571 ${cy - 60}q0 -18 1 -34`, v('leaf'), 5);
+  out += `<g transform="translate(${full ? 534 : 958} ${cy})">${box(0, -66, 118, 62, v('radio'), ' rx="11"')}${box(0, -66, 118, 20, v('radio-lit'), ' rx="10"')}${box(10, -52, 58, 38, v('radio-face'), ' rx="3"')}${line('M17 -44h44M17 -36.500h44M17 -29h44M17 -21.500h44', v('radio'), 2.6)}<circle cx="92" cy="-33" r="17" fill="${v('radio-face')}"/><circle cx="92" cy="-33" r="5.5" fill="${v('radio')}"/>${line('M92 -33L101 -43', v('radio'), 2.4)}${box(12, -5, 12, 5, steel)}${box(94, -5, 12, 5, steel)}</g>`;
+  if (!full) out += box(540, cy - 13, 66, 13, v('quilt-a')) + box(546, cy - 25, 58, 12, v('radio-face')) + box(543, cy - 38, 54, 13, v('quilt-b'));
+  if (!full) out += path(`M560 ${cy - 38}h22l-3 -24h-16Z`, v('pot')) + line(`M571 ${cy - 60}q-3 -20 -16 -30M571 ${cy - 60}q2 -24 12 -36M571 ${cy - 60}q0 -18 1 -34`, v('leaf'), 5);
 
   // project frames
   for (const f of frames) {
     const x = f.x - f.w / 2;
     const y = cy - f.h - 12;
     out += path(`M${n(x + f.w + 6)} ${n(y + 14)}l12 8V${cy}h-12Z`, v('shade'));
-    out += `<a href="${esc(f.href)}" class="frame"><title>${esc(f.name)}</title>${box(x - 6, y - 6, f.w + 12, f.h + 18, v('frame'))}${box(x - 6, y - 6, 3, f.h + 18, v('frame-lit'))}`;
+    if (f.href) out += `<a href="${esc(f.href)}" class="frame"><title>${esc(f.name)}</title>`;
+    out += `${box(x - 6, y - 6, f.w + 12, f.h + 18, v('frame'))}${box(x - 6, y - 6, 3, f.h + 18, v('frame-lit'))}`;
     out += f.print
       ? `<svg x="${n(x)}" y="${n(y)}" width="${f.w}" height="${f.h}" viewBox="0 0 900 1200" id="office-print">${f.print}</svg>`
       : `<image href="${esc(f.cover)}" x="${n(x)}" y="${n(y)}" width="${f.w}" height="${f.h}" preserveAspectRatio="xMidYMid slice"/>`;
-    out += `${box(x, y, f.w, f.h, v('dim'))}</a>`;
+    out += `${box(x, y, f.w, f.h, v('dim'))}${f.href ? '</a>' : ''}`;
   }
 
   // desk
@@ -277,3 +279,10 @@ export function office({ frames = [], label = 'A drawing of a glass office above
 }
 
 export const dayPrint = (iso) => press.render(press.forDate(iso)).replace(/^<svg[^>]*>|<\/svg>$/g, '');
+
+/** The same drawing as a file of its own, with the colors for one part of the day filled in. */
+export function officePicture(hour, css, frames) {
+  const table = (pattern) => Object.fromEntries([...(css.match(pattern) || ['', ''])[1].matchAll(/(--[a-z-]+):([^;]+);/g)].map((m) => [m[1], m[2]]));
+  const colors = { ...table(/^\.office\{([\s\S]*?)^\}/m), ...table(new RegExp(`^\\.office\\[data-hour=${hour}\\]\\{([\\s\\S]*?)^\\}`, 'm')) };
+  return office({ frames }).replace(/var\((--[a-z-]+)\)/g, (_, name) => colors[name]).replace('<svg ', `<svg width="${W}" height="${H}" `);
+}
