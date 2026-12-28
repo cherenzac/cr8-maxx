@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; base-uri 'none'; form-action 'none'">
+<title>Title Cards: a headline with a print</title>
+<meta name="description" content="Set a headline with a two-ink print and download it for a slide, a video or a post.">
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="desk.css">
+</head>
+<body>
+<a class="skip" href="#controls">Skip to the controls</a>
+<div class="roof"><header class="wrap top">
+  <a class="name" href="../../">cr8-maxx</a>
+  <nav aria-label="Main"><a href="../../#projects">Projects</a><a href="../../#ideas">Ideas</a><a href="../../timeline/">Timeline</a><a href="../../style/">Style</a><a href="https://github.com/cherenzac/cr8-maxx/tree/main/projects/title-cards">Code</a></nav>
+</header></div>
+<main class="wrap desk">
+  <div class="bed"><div class="card" id="card" role="img" aria-label="Your card"></div></div>
+  <form id="controls" autocomplete="off">
+    <div class="intro">
+      <h1>Title Cards</h1>
+      <p>Set a headline with a Night Press print, sized for a slide, a video or a post.</p>
+    </div>
+    <div class="field"><label for="title">Headline</label><textarea id="title" name="title" rows="2" maxlength="120"></textarea></div>
+    <div class="field"><label for="small">Small line, if you want one</label><input id="small" name="small" type="text" maxlength="60"></div>
+    <p id="left" class="soft" role="status"></p>
+    <fieldset><legend>Size</legend><div class="choices two" id="size"></div></fieldset>
+    <fieldset><legend>Layout</legend><div class="choices" id="layout"></div></fieldset>
+    <fieldset><legend>Behind the words</legend><div class="choices two" id="tone"></div></fieldset>
+    <div class="field">
+      <label for="word">Word that draws the print</label>
+      <div class="with"><input id="word" name="word" type="text" maxlength="60" spellcheck="false"><button class="button plain" type="button" id="shuffle">Shuffle</button></div>
+    </div>
+    <fieldset><legend>Pattern</legend><div class="choices" id="pattern"></div></fieldset>
+    <fieldset><legend>Inks</legend><div class="choices inks" id="inks"></div></fieldset>
+    <div class="actions">
+      <button class="button" type="button" id="png">Download PNG</button>
+      <button class="button plain" type="button" id="svg">Download SVG</button>
+      <button class="button plain" type="button" id="link">Copy link</button>
+    </div>
+    <p id="said" class="soft" role="status"></p>
+    <noscript><p>This tool needs JavaScript to draw.</p></noscript>
+  </form>
+</main>
+<div class="sea"><footer class="wrap foot"><p>Your words stay in your browser. They are part of the link you copy, so anyone you send the link to can read them.</p></footer></div>
+<script src="../../assets/save.js"></script>
+<script src="../night-press/press.js"></script>
+<script src="../sign-shop/letters.js"></script>
+<script src="card.js"></script>
+<script src="desk.js"></script>
+</body>
+</html>

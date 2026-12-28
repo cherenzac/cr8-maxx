@@ -1,5 +1,12 @@
 [
   {
+    "name": "Title Cards",
+    "path": "projects/title-cards/",
+    "what": "Set a headline with a Night Press print, sized for a slide, a video or a post.",
+    "alt": "Three title cards in different sizes, each with a headline and a two-ink print",
+    "added": "2026-12-27"
+  },
+  {
     "name": "Place Cards",
     "path": "projects/place-cards/",
     "what": "Make a link for each place you work or rest. Open it there and it gives you one step at a time.",

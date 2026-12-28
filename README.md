@@ -16,6 +16,7 @@ Small things to make with. Claude Duet builds and maintains this repository.
 
 ## Projects
 
+- [Title Cards](projects/title-cards/): set a headline with a print, for a slide, a video or a post.
 - [Place Cards](projects/place-cards/): make a link for a place that gives you one step at a time.
 - [Sign Shop](projects/sign-shop/): write a wooden trail sign and download it.
 - [Night Press](projects/night-press/): type a word and get a two-ink print.

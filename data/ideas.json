@@ -1,13 +1,8 @@
 [
   {
-    "name": "Title Cards",
-    "what": "Set a headline over a Night Press print, sized for a slide, a video or a post.",
-    "state": "next"
-  },
-  {
     "name": "Quilt Blocks",
     "what": "Design a patchwork block, see it repeated across a whole quilt, and get the cutting list.",
-    "state": "idea"
+    "state": "next"
   },
   {
     "name": "Hub Map",

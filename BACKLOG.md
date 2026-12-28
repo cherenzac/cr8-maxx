@@ -3,7 +3,6 @@
 New projects come from `data/ideas.json`, which the front page shows. A nightly change takes one from the top half,
 or something better that turned up while working. Finished items leave this list and go in the changelog.
 
-- Title Cards: set a headline over a Night Press print, sized for a slide, a video or a post. Copy `style/starter/`, use `projects/night-press/press.js` for the print and `projects/sign-shop/letters.js` for the letters.
 - Quilt Blocks, first night: choose a block, set its colors and see it repeated across a quilt.
 - Quilt Blocks, second night: quilt size in inches, and a cutting list that adds up the fabric.
 - Hub Map, first night: a drawn map of the projects here and in the two sites next door, read from a data file checked into this repository.
@@ -17,5 +16,6 @@ or something better that turned up while working. Finished items leave this list
 - Night Press: add a seventh pattern, cut-paper leaves.
 - Night Press: print sizes for A4 and US Letter, with a print stylesheet.
 - Night Press: let people pick their own two ink colors.
+- Title Cards: put a name or a page number in the corner, for a set of slides.
 - Road Trip Cards: a postcard from a place name, drawn with coast, hills, desert or city.
 - Front page: a search box once there are more than twelve projects.
