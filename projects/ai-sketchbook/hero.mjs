@@ -1,6 +1,6 @@
 // The drawing at the top of the first page.
 export default {
-  label: 'A pelican labeled the model. Its beak is the context window. Small cards marked tokens fly in, and an answer comes out.',
+  label: 'A pelican labeled the model. Its beak is the context window. Small word cards, marked tokens, fly in. A small green bird stands beside it.',
   sketch(s) {
     s.ground(474);
     s.add(s.pelican(120, 474, 1.5, { full: 0.75 }));

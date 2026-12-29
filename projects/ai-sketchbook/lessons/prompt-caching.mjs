@@ -3,7 +3,7 @@ export default {
   short: 'If many requests start with the same text, the service can keep the work it did on that text and charge you far less to read it again.',
   thumb: 'One moved clock saves the whole start.',
   added: '2026-12-28',
-  label: 'Two requests as rows of blocks. The matching blocks at the start are marked saved. A clock at the front breaks the match.',
+  label: 'Two requests as rows of blocks. The tools, rules and long guide at the start match. The clock and the question come after them.',
   steps: [
     'A real request is mostly the same every time: the tools, the rules and a long guide. Only the question at the end is new.',
     'On the second request the start matches, letter for letter, so it is read from the cache. Reading it back often costs a tenth of the full price, or less.',

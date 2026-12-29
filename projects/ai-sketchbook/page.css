@@ -28,8 +28,7 @@
 .where a{font-weight:700}
 .opening h1{font-size:clamp(2.1rem,4vw,3.2rem)}
 .short{font-size:1.25rem;font-weight:500;line-height:1.4}
-.player{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,22rem);gap:1.2rem clamp(1.5rem,3vw,2.6rem);align-items:center}
-.player .paper{width:min(100%,calc((100vh - 21rem)*1.54));min-width:min(100%,34rem);justify-self:end}
+.player{display:grid;grid-template-columns:minmax(0,max(34rem,calc((100vh - 21rem)*1.54))) minmax(16rem,22rem);justify-content:start;gap:1.2rem clamp(1.5rem,3vw,2.6rem);align-items:center}
 .talk{display:grid;gap:1.2rem;align-content:center}
 .steps{display:grid;gap:.8rem;list-style:decimal;padding-left:1.3em}
 .ready .steps{display:grid;list-style:none;padding:0}
@@ -40,7 +39,7 @@
 .turn[hidden],.keep[hidden]{display:none}
 @media (max-width:900px){
   .player{grid-template-columns:minmax(0,1fr);gap:1rem}
-  .player .paper{margin-inline:calc(-1*var(--gutter));width:auto;min-width:0;justify-self:stretch;border-radius:0}
+  .player .paper{margin-inline:calc(-1*var(--gutter));border-radius:0}
   .ready .steps li{font-size:1.15rem}
   .turn .button{flex:1}
 }
