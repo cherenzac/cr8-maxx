@@ -150,7 +150,7 @@ code{font:.92em/1.4 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflo
 @media (prefers-color-scheme:dark){.toast{background:#f0f1ec;color:#1d1f26}}
 
 /* digits that roll to a new number: <span class="roll">12</span>, moved by Cr8.roll */
-.roll{display:inline-flex;line-height:1.1;vertical-align:-.12em}
+.roll{display:inline-flex;line-height:1.1;vertical-align:baseline}
 .roll .reel{display:inline-block;height:1.1em;overflow:hidden;width:var(--w,auto);transition:width .9s var(--settle)}
 .roll .reel>span{display:grid;transform:translateY(calc(var(--d)*-1.1em));transition:transform .9s var(--settle)}
 .roll .reel b{font-weight:inherit;height:1.1em;display:block;width:max-content}
