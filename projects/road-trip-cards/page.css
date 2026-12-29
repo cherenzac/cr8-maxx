@@ -1,0 +1,4 @@
+.card{--ratio:1.5;background:#fffdf6;box-shadow:7px 9px 0 rgba(11,79,125,.16),0 0 0 1px var(--rule)}
+#other{margin-top:.6rem}
+#left:empty{display:none}
+[hidden]{display:none!important}

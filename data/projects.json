@@ -1,5 +1,12 @@
 [
   {
+    "name": "Road Trip Cards",
+    "path": "projects/road-trip-cards/",
+    "what": "Type the name of a place and get a postcard of it, with its coast, mountains, desert or city.",
+    "alt": "Three postcards: Big Sur in large letters over a coast, a desert and a lake",
+    "added": "2026-12-28"
+  },
+  {
     "name": "Quilt Blocks",
     "path": "projects/quilt-blocks/",
     "what": "Design one patchwork square and see it repeated across a whole quilt. You get a picture and a list of the pieces to cut.",

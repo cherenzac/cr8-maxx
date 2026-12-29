@@ -1,13 +1,8 @@
 [
   {
-    "name": "Road Trip Cards",
-    "what": "Draw a postcard for a place you name, with its coast, hills, desert or city.",
-    "state": "next"
-  },
-  {
     "name": "Pocket Zine",
     "what": "Turn eight short notes into one sheet that folds into a booklet.",
-    "state": "idea"
+    "state": "next"
   },
   {
     "name": "Agent Walkthrough",

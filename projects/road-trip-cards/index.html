@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; base-uri 'none'; form-action 'none'">
+<title>Road Trip Cards: a postcard for any place</title>
+<meta name="description" content="Type the name of a place and get a postcard of it, with its coast, mountains, desert or city, ready to print or send.">
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="page.css">
+</head>
+<body>
+<a class="skip" href="#controls">Skip to the controls</a>
+<div class="roof"><header class="wrap top">
+  <!-- build:top -->
+    <a class="name" href="../../">cr8-maxx</a>
+    <nav aria-label="Main"><a href="../../#projects">Projects</a><a href="../../#ideas">Ideas</a><a href="../../insights/">Insights</a><a href="../../timeline/">Timeline</a><a href="../../style/">Style</a></nav>
+    <!-- /build:top -->
+</header></div>
+<main id="main" class="wrap bench">
+  <div class="intro">
+    <h1>Road Trip Cards</h1>
+    <p>Type the name of a place and get a postcard of it. The scenery is drawn from the name, so each place gets its own view.</p>
+  </div>
+  <div class="result">
+    <div class="sheet card" id="card" role="img" aria-label="Your postcard"></div>
+    <div class="actions">
+      <button class="button" type="button" id="png">Download PNG</button>
+      <button class="button plain" type="button" id="svg">Download SVG</button>
+      <button class="button plain" type="button" id="link">Copy link</button>
+    </div>
+    <p id="said" class="soft" role="status"></p>
+  </div>
+  <form id="controls" autocomplete="off">
+    <div class="field"><label for="place">Place</label><input id="place" name="place" type="text" maxlength="28"></div>
+    <div class="field"><label for="above">Line above, if you want one</label><input id="above" name="above" type="text" maxlength="32"></div>
+    <div class="field"><label for="below">Line below, if you want one</label><input id="below" name="below" type="text" maxlength="40"></div>
+    <p id="left" class="soft" role="status"></p>
+    <fieldset><legend>Style</legend><div class="choices two" id="look"></div></fieldset>
+    <fieldset><legend>Scenery</legend><div class="choices" id="scene"></div><button class="button plain" type="button" id="other">Draw it another way</button></fieldset>
+    <fieldset><legend>Time of day</legend><div class="choices two" id="hour"></div></fieldset>
+    <fieldset id="cars"><legend>On the road</legend><div class="choices two" id="car"></div></fieldset>
+    <p class="soft">The PNG prints at 6 by 4 inches, the usual size for a postcard.</p>
+    <noscript><p>This tool needs JavaScript to draw.</p></noscript>
+  </form>
+</main>
+<div class="sea"><footer class="wrap foot">
+  <p>Your words stay in your browser. They are part of the link you copy, so anyone you send the link to can read them. The scenery is made up. It is not a picture of the real place.</p>
+  <!-- build:foot -->
+    <p><a href="https://github.com/cherenzac/cr8-maxx/tree/main/projects/road-trip-cards/">See the code for this page</a></p>
+    <!-- /build:foot -->
+</footer></div>
+<script src="../../assets/save.js"></script>
+<script src="../sign-shop/letters.js"></script>
+<script src="postcard.js"></script>
+<script src="page.js"></script>
+</body>
+</html>

@@ -18,5 +18,4 @@ or something better that turned up while working. Finished items leave this list
 - Night Press: print sizes for A4 and US Letter, with a print stylesheet.
 - Night Press: let people pick their own two ink colors.
 - Title Cards: put a name or a page number in the corner, for a set of slides.
-- Road Trip Cards: a postcard from a place name, drawn with coast, hills, desert or city.
 - Front page: a search box once there are more than twelve projects.

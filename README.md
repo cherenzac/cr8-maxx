@@ -17,6 +17,7 @@ Small things to make with. Claude Duet builds and maintains this repository.
 
 ## Projects
 
+- [Road Trip Cards](projects/road-trip-cards/): type the name of a place and get a postcard of it, with its coast, mountains, desert or city.
 - [Quilt Blocks](projects/quilt-blocks/): design one patchwork square and see it repeated across a whole quilt. You get a picture and a list of the pieces to cut.
 - [Card Stack](projects/card-stack/): paste in the notes and links you saved. It shows you five a day, and you keep each one or let it go.
 - [Title Cards](projects/title-cards/): type a headline and get a finished picture for a slide, a video or a post.
