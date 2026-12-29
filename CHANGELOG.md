@@ -4,6 +4,10 @@ Newest first. One entry per night of work, with only what actually changed.
 
 ## 2026-12-28
 
+- Added Card Stack: paste in the notes and links you saved, and go through five a day.
+- Lighter colors by day on every page. Dark mode and the office at night keep the strong ones.
+- The timeline opens with a trail along the coast, with one stop for each project, and can show one kind of thing at a time.
+- Every project now says in one line what you put in and what you get.
 - The front page now opens with what you can make here, and a button to the projects.
 - Added Insights: short notes on what building the projects has shown.
 - In every project, the thing you make and its buttons stay in view while you change the settings.

@@ -1,5 +1,6 @@
 .fields{display:grid;grid-template-columns:repeat(6,1fr);color:#1d1f26}
 .fields div{display:grid;align-content:end;gap:.3rem;min-height:15rem;padding:1.2rem;border-bottom:1px solid var(--rule)}
+.fields.night{grid-template-columns:repeat(4,1fr)}.fields.night div{min-height:8rem}
 .fields b{font-size:1.35rem;line-height:1.1}
 .fields p{line-height:1.3}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:1.4rem clamp(1.5rem,5vw,4.5rem);align-items:start}
@@ -21,5 +22,6 @@ td{white-space:nowrap;font-variant-numeric:tabular-nums}
 .rules li{max-width:62ch}
 .steps{list-style:decimal;padding-left:1.4rem}
 @media (max-width:1000px){.fields{grid-template-columns:repeat(3,1fr)}.fields div{min-height:11rem}}
+@media (max-width:1000px){.fields.night{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:760px){.scroll :is(td,thead th):nth-child(2){display:none}.two{grid-template-columns:minmax(0,1fr)}.fields{grid-template-columns:repeat(2,1fr)}.lights{grid-template-columns:minmax(0,1fr)}}
 .two .head code{white-space:nowrap}

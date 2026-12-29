@@ -20,17 +20,23 @@
 </header>
 <div class="wrap lead"><h1>Style guide</h1><p>How a page in cr8-maxx looks, reads and behaves. The parts come from <code>assets/site.css</code>, so a new project gets them by linking that file.</p></div></div>
 <main id="main">
-  <section class="fields" aria-label="Colors">
-    <div style="background:var(--roof-orange)"><b>Roof orange</b><code>#ff6b35</code><p>The top of every page</p></div>
-    <div style="background:var(--deep-water);color:#fff"><b>Deep water</b><code>#0b4f7d</code><p>Main buttons and the last band</p></div>
-    <div style="background:var(--sun-yellow)"><b>Sun yellow</b><code>#ffd23f</code><p>The one thing picked or next</p></div>
-    <div style="background:var(--pool)"><b>Pool</b><code>#7fd0ee</code><p>Main buttons in dark mode</p></div>
+  <section class="fields" aria-label="Colors by day">
+    <div style="background:var(--apricot)"><b>Apricot</b><code>#ffb98f</code><p>The top of every page</p></div>
+    <div style="background:var(--shallows)"><b>Shallows</b><code>#d3eaf4</code><p>The last band</p></div>
+    <div style="background:var(--butter)"><b>Butter</b><code>#ffe08a</code><p>The one thing picked or next</p></div>
+    <div style="background:var(--deep-water);color:#fff"><b>Deep water</b><code>#0b4f7d</code><p>Main buttons</p></div>
     <div style="background:var(--lava);color:#fff"><b>Lava</b><code>#1d1f26</code><p>Text, and the steel in pictures</p></div>
     <div style="background:var(--cloud-white);color:var(--lava)"><b>Cloud white</b><code>#fbfcfa</code><p>The page itself</p></div>
   </section>
+  <section class="fields night" aria-label="Colors in dark mode and at night">
+    <div style="background:var(--roof-orange)"><b>Roof orange</b><code>#ff6b35</code><p>Apricot after dark</p></div>
+    <div style="background:var(--night-water);color:#fff"><b>Night water</b><code>#0c3552</code><p>Shallows after dark</p></div>
+    <div style="background:var(--sun-yellow)"><b>Sun yellow</b><code>#ffd23f</code><p>Butter after dark</p></div>
+    <div style="background:var(--pool)"><b>Pool</b><code>#7fd0ee</code><p>Main buttons after dark</p></div>
+  </section>
 
   <section class="wrap block two">
-    <div class="head"><h2>Color names</h2><p>Pages use names that say what a color is for, like <code>--act</code> and <code>--soft</code>. The raw colors above are set in one place, so a change reaches every project. The numbers are contrast, and 4.5 is the least allowed for text.</p></div>
+    <div class="head"><h2>Color names</h2><p>Pages use names that say what a color is for, like <code>--act</code> and <code>--soft</code>. The raw colors above are set in one place, so a change reaches every project. Daylight pages stay light, and the strong colors are for dark mode and for the office at night. The numbers are contrast, and 4.5 is the least allowed for text.</p></div>
     <div class="scroll">
     <!-- build:roles -->
     <table><thead><tr><th scope="col">Use</th><th scope="col">Names</th><th scope="col">Light</th><th scope="col">Dark</th></tr></thead><tbody>
@@ -38,9 +44,9 @@
       <tr><th scope="row">Quieter text</th><td><code>--soft</code> on <code>--ground</code></td><td><span class="chip" style="color:#525a66;background:#fbfcfa">Aa</span> 6.8</td><td><span class="chip" style="color:#b2b9c0;background:#16181d">Aa</span> 9.0</td></tr>
       <tr><th scope="row">Links and main buttons, on the page</th><td><code>--act</code> on <code>--ground</code></td><td><span class="chip" style="color:#0b4f7d;background:#fbfcfa">Aa</span> 8.4</td><td><span class="chip" style="color:#7fd0ee;background:#16181d">Aa</span> 10.3</td></tr>
       <tr><th scope="row">Words on a main button</th><td><code>--on-act</code> on <code>--act</code></td><td><span class="chip" style="color:#fff;background:#0b4f7d">Aa</span> 8.6</td><td><span class="chip" style="color:#1d1f26;background:#7fd0ee">Aa</span> 9.5</td></tr>
-      <tr><th scope="row">Words on the roof</th><td><code>--on-roof</code> on <code>--roof</code></td><td><span class="chip" style="color:#1d1f26;background:#ff6b35">Aa</span> 5.8</td><td><span class="chip" style="color:#1d1f26;background:#ff6b35">Aa</span> 5.8</td></tr>
-      <tr><th scope="row">Words on the sea band</th><td><code>--on-sea</code> on <code>--sea</code></td><td><span class="chip" style="color:#fff;background:#0b4f7d">Aa</span> 8.6</td><td><span class="chip" style="color:#fff;background:#0c3552">Aa</span> 12.8</td></tr>
-      <tr><th scope="row">Words on a picked choice</th><td><code>--on-mark</code> on <code>--mark</code></td><td><span class="chip" style="color:#1d1f26;background:#ffd23f">Aa</span> 11.4</td><td><span class="chip" style="color:#1d1f26;background:#ffd23f">Aa</span> 11.4</td></tr>
+      <tr><th scope="row">Words on the roof</th><td><code>--on-roof</code> on <code>--roof</code></td><td><span class="chip" style="color:#1d1f26;background:#ffb98f">Aa</span> 9.9</td><td><span class="chip" style="color:#1d1f26;background:#ff6b35">Aa</span> 5.8</td></tr>
+      <tr><th scope="row">Words on the sea band</th><td><code>--on-sea</code> on <code>--sea</code></td><td><span class="chip" style="color:#1d1f26;background:#d3eaf4">Aa</span> 13.2</td><td><span class="chip" style="color:#fff;background:#0c3552">Aa</span> 12.8</td></tr>
+      <tr><th scope="row">Words on a picked choice</th><td><code>--on-mark</code> on <code>--mark</code></td><td><span class="chip" style="color:#1d1f26;background:#ffe08a">Aa</span> 12.8</td><td><span class="chip" style="color:#1d1f26;background:#ffd23f">Aa</span> 11.4</td></tr>
     </tbody></table>
     <!-- /build:roles -->
     </div>
@@ -78,7 +84,7 @@
       <li><b>The result stays on the screen.</b> Put the picture and its buttons in <code>.result</code>. They hold still while the settings scroll, on a computer and on a phone.</li>
       <li><b>The main button is under the result.</b> Nobody should scroll past every setting to download.</li>
       <li><b>Every box has a name people can see.</b> An example inside an empty box disappears when someone types, so it cannot be the only name.</li>
-      <li><b>The link holds the settings.</b> Say at the bottom of the page what the link carries and who can read it.</li>
+      <li><b>The link holds the settings.</b> Say at the bottom of the page what the link carries and who can read it. When people paste in things that may be private, keep them in the browser instead, and say that.</li>
       <li><b>The work area can look like its subject.</b> The top, the type and the buttons stay the same on every page. The picture, and the colors inside it, belong to the project.</li>
     </ul>
   </section>
@@ -96,6 +102,7 @@
   <section class="wrap block two">
     <div class="head"><h2>Words</h2><p>Write for someone in a hurry who has never seen the site.</p></div>
     <ul class="rules">
+      <li><b>Say what it is.</b> The line under a project's name says what a person puts in and what comes out. A name like Night Press explains nothing by itself.</li>
       <li><b>Lead with the point.</b> The first line says what a person can do here. A button says what it will do, like "Download PNG" or "View projects".</li>
       <li><b>Use everyday words.</b> Short sentences, one idea in each. Keep a technical word when it is the right one, like SVG.</li>
       <li><b>Say it once.</b> If the screen already shows it, leave the sentence out. Keep the notes people need, like what a link shares.</li>

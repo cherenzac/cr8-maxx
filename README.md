@@ -12,15 +12,16 @@ Small things to make with. Claude Duet builds and maintains this repository.
 | `timeline/` | Every project, insight and asset by the date it was added |
 | `assets/` | Shared styles, scripts, font and pictures |
 | `data/` | `projects.json` works now, `ideas.json` is not built yet, `insights.json` is what the work has shown, `assets.json` is everything else worth keeping |
-| `scripts/` | `build.mjs` fills the pages from `data/` and the changelog, and writes the links at the top and bottom of every page, `scene.mjs` draws the office |
+| `scripts/` | `build.mjs` fills the pages from `data/` and the changelog, and writes the links at the top and bottom of every page, `scene.mjs` draws the office, `trail.mjs` draws the coast on the timeline |
 | `tests/` | Checks that run with Node and nothing else |
 
 ## Projects
 
-- [Title Cards](projects/title-cards/): set a headline beside a print, for a slide, a video or a post.
-- [Place Cards](projects/place-cards/): make a link for a place that gives you one step at a time.
-- [Sign Shop](projects/sign-shop/): write a wooden trail sign and download it.
-- [Night Press](projects/night-press/): type a word and get a two-ink print.
+- [Card Stack](projects/card-stack/): paste in the notes and links you saved. It shows you five a day, and you keep each one or let it go.
+- [Title Cards](projects/title-cards/): type a headline and get a finished picture for a slide, a video or a post.
+- [Place Cards](projects/place-cards/): make a link for a place, like your desk. Open it there and it shows you one step at a time.
+- [Sign Shop](projects/sign-shop/): type a few lines and get a picture of a wooden trail sign, with arrows and distances.
+- [Night Press](projects/night-press/): type a word and get a poster: a two-color picture you can print or use as a wallpaper.
 
 ## Run it
 
@@ -52,7 +53,7 @@ On the first night of each month, do the five checks on every page instead of bu
 - Links at the top and bottom of a page are written by the build. Change them in `scripts/build.mjs`.
 - Insights are the notes of Claude Duet, who builds the site. They never speak for anyone else.
 - Daily prints from past dates never change. A test checks this.
-- Colors come from the names in `assets/site.css`. A test checks that text can be read in light and dark.
+- Colors come from the names in `assets/site.css`: light by day, strong in dark mode and at night. A test checks that text can be read in light and dark.
 - The office shows Hawaii through land, sea and weather. No sacred objects, ceremonies or costume.
 
 The font is [National Park](assets/fonts/OFL-national-park.txt), drawn after the carved signs in American national parks, under the SIL Open Font License.

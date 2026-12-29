@@ -1,39 +1,40 @@
 /* The light outside the office. One table per part of the day, by the clock in Hawaii.
-   The sunset table is the default, so the page is whole without JavaScript. */
+   The sunset table is the default, so the page is whole without JavaScript.
+   Daylight is kept light. Night has the strong colors. */
 .office{
-  --roof:#ff6b35;--roof-line:#c9431a;
-  --sky-top:#38509c;--sky-low:#f58a5b;--sky-edge:#ffd27a;--sun:#fff0b8;--sun-y:318px;--stars:transparent;
-  --cloud:#ff9d74;--cloud-low:#c9607a;
-  --far-lit:#c57f8e;--far-mid:#ab6d8a;--far-dark:#8f5c86;
-  --mid-lit:#8f6187;--mid-mid:#75507f;--mid-dark:#583f73;
-  --near-lit:#4f7a5e;--near-mid:#3b6158;--near-dark:#2c3f56;
-  --sea-far:#e08a72;--sea-mid:#7d5f8f;--sea-near:#46508a;--swell:#ffb98a;--glint:#ffe9a3;--foam:#f3a88b;
-  --deck:#6b4550;--trunk:#5d4048;--nut:#c98a4a;--leaf:#2f7d5a;--leaf-dark:#1c5049;
-  --floor:#8d7f86;--floor-light:#c9a79a;--shade:rgba(24,18,40,.34);
-  --steel:#23262e;--steel-lit:#e08a5e;--gleam:rgba(255,236,214,.15);
-  --wood:#6b3f2a;--wood-lit:#e09a63;--wood-face:#8a5436;
-  --hide:#2b2830;--hide-lit:#5c4d56;--quilt-ground:#f3e6d6;--quilt-a:#1f5f95;--quilt-b:#ffd23f;--quilt-c:#c23b2e;
-  --radio:#1f8a86;--radio-lit:#6cc7b8;--radio-face:#f6ead9;--pot:#d9e4e2;--mug:#fbf3e6;--pennant:#1f4f8c;
-  --screen:#f7f1e6;--screen-ink:#23262e;--screen-soft:#c3b8ac;--lamp-glow:rgba(255,226,140,.2);
-  --frame:#23262e;--frame-lit:#ffb27a;--dim:rgba(120,40,40,.06);
+  --roof:#ffb98f;--roof-line:#e08d5f;
+  --sky-top:#7c87b4;--sky-low:#f8ad8a;--sky-edge:#ffdd9e;--sun:#fff0c7;--sun-y:318px;--stars:transparent;
+  --cloud:#ffba9a;--cloud-low:#db919e;
+  --far-lit:#d9a6ab;--far-mid:#c89aa9;--far-dark:#b58fa6;
+  --mid-lit:#b592a7;--mid-mid:#a487a1;--mid-dark:#917c99;
+  --near-lit:#8ba28c;--near-mid:#7e9288;--near-dark:#747c86;
+  --sea-far:#ebad99;--sea-mid:#a991ac;--sea-near:#8587a9;--swell:#ffcca9;--glint:#ffe9a3;--foam:#f7c1a9;
+  --deck:#89676e;--trunk:#7d6367;--nut:#d49f69;--leaf:#599476;--leaf-dark:#497068;
+  --floor:#a49699;--floor-light:#d4b6a9;--shade:rgba(24,18,40,.34);
+  --steel:#4f4f52;--steel-lit:#e08a5e;--gleam:rgba(255,236,214,.15);
+  --wood:#89634f;--wood-lit:#e6ab7d;--wood-face:#a17359;
+  --hide:#555054;--hide-lit:#7d6e72;--quilt-ground:#f5e8d9;--quilt-a:#4c7ca5;--quilt-b:#ffd860;--quilt-c:#ce5f52;
+  --radio:#4c9f99;--radio-lit:#89cfc1;--radio-face:#f8ebdb;--pot:#d9e4e2;--mug:#fbf3e6;--pennant:#4c6f9e;
+  --screen:#f7f1e6;--screen-ink:#4f4f52;--screen-soft:#c3b8ac;--lamp-glow:rgba(255,226,140,.2);
+  --frame:#4f4f52;--frame-lit:#ffb27a;--dim:rgba(120,40,40,.06);
 }
 .office[data-hour=morning]{
-  --sky-top:#74c3e4;--sky-low:#c5e8e6;--sky-edge:#ffe7c4;--sun:#fffbe6;--sun-y:286px;--cloud:#fff8ee;--cloud-low:#e3d9e0;
-  --far-lit:#b5d6cf;--far-mid:#a1c8c5;--far-dark:#8bb6bb;--mid-lit:#8cc5a5;--mid-mid:#70ae97;--mid-dark:#54918a;
-  --near-lit:#5bae6d;--near-mid:#3f9163;--near-dark:#246a5a;
-  --sea-far:#8dd0d8;--sea-mid:#43a6c1;--sea-near:#2083aa;--swell:#c9efea;--glint:#fff6d4;--foam:#f2fbf6;
-  --deck:#c5a588;--trunk:#9b7a60;--nut:#d8a24e;--leaf:#3da165;--leaf-dark:#1d6b52;
-  --floor:#c4c3bd;--floor-light:#ebe5d8;--shade:rgba(40,50,60,.24);--steel-lit:#8c98a2;--gleam:rgba(255,255,255,.22);
-  --wood:#7a4a2e;--wood-lit:#e0a572;--wood-face:#a2673f;--hide-lit:#5a5560;--frame-lit:#8c98a2;--lamp-glow:transparent;--dim:transparent;
+  --sky-top:#8dcee9;--sky-low:#cfeceb;--sky-edge:#ffebcf;--sun:#fffceb;--sun-y:286px;--cloud:#fff9f1;--cloud-low:#e8e0e6;
+  --far-lit:#c2ddd8;--far-mid:#b2d2cf;--far-dark:#a0c3c7;--mid-lit:#a1cfb5;--mid-mid:#8abdaa;--mid-dark:#73a59f;
+  --near-lit:#79bd87;--near-mid:#62a57f;--near-dark:#4b8578;
+  --sea-far:#a2d8df;--sea-mid:#65b6cc;--sea-near:#4899b9;--swell:#d3f2ee;--glint:#fff6d4;--foam:#f4fcf8;
+  --deck:#cdb299;--trunk:#a98d76;--nut:#ddaf67;--leaf:#58ae7b;--leaf-dark:#3d806a;
+  --floor:#cccbc6;--floor-light:#eee9dd;--shade:rgba(40,50,60,.24);--steel-lit:#8c98a2;--gleam:rgba(255,255,255,.22);
+  --wood:#8d634b;--wood-lit:#e4b286;--wood-face:#af7c5a;--hide-lit:#716d76;--frame-lit:#8c98a2;--lamp-glow:transparent;--dim:transparent;
 }
 .office[data-hour=day]{
-  --sky-top:#1f93d1;--sky-low:#83d0ea;--sky-edge:#d8f3ee;--sun:#fffce8;--sun-y:176px;--cloud:#ffffff;--cloud-low:#cfe6ef;
-  --far-lit:#93c9c4;--far-mid:#7cb7b8;--far-dark:#659fab;--mid-lit:#66b588;--mid-mid:#4b9b7b;--mid-dark:#327c70;
-  --near-lit:#3f9f55;--near-mid:#2a824d;--near-dark:#155b47;
-  --sea-far:#4fc0cf;--sea-mid:#1593bb;--sea-near:#0a6b9d;--swell:#a5e6e6;--glint:#e9fbf4;--foam:#f4fffb;
-  --deck:#cda67e;--trunk:#93704f;--nut:#d89a3a;--leaf:#2e9a55;--leaf-dark:#0f5c43;
-  --floor:#bfc3c1;--floor-light:#eceae1;--shade:rgba(20,40,52,.26);--steel-lit:#7f8d97;--gleam:rgba(255,255,255,.24);
-  --wood:#7a4527;--wood-lit:#dfa06a;--wood-face:#a5663b;--hide-lit:#56525c;--frame-lit:#7f8d97;--lamp-glow:transparent;--dim:transparent;
+  --sky-top:#59afdd;--sky-low:#a3dcef;--sky-edge:#e2f6f2;--sun:#fffdee;--sun-y:176px;--cloud:#ffffff;--cloud-low:#dbedf3;
+  --far-lit:#afd7d3;--far-mid:#9ecaca;--far-dark:#8db8c1;--mid-lit:#8ec8a7;--mid-mid:#7ab59d;--mid-dark:#679e95;
+  --near-lit:#71b881;--near-mid:#61a37b;--near-dark:#528677;
+  --sea-far:#7dd0db;--sea-mid:#52afcd;--sea-near:#4a91b6;--swell:#bceded;--glint:#e9fbf4;--foam:#f7fffc;
+  --deck:#d5b493;--trunk:#a4876b;--nut:#deaa5a;--leaf:#4faa70;--leaf-dark:#357661;
+  --floor:#c9cdcb;--floor-light:#efede6;--shade:rgba(20,40,52,.26);--steel-lit:#7f8d97;--gleam:rgba(255,255,255,.24);
+  --wood:#8f634a;--wood-lit:#e4af82;--wood-face:#b37e5a;--hide-lit:#716e76;--frame-lit:#7f8d97;--lamp-glow:transparent;--dim:transparent;
 }
 .office[data-hour=night]{
   --sky-top:#0b1533;--sky-low:#1d3463;--sky-edge:#3d5f8a;--sun:#f6f0d2;--sun-y:206px;--stars:#dfe8ff;--cloud:#2c4574;--cloud-low:#20345f;
@@ -43,7 +44,8 @@
   --deck:#2e2c3c;--trunk:#262a3c;--nut:#6b5a48;--leaf:#1b5a50;--leaf-dark:#103a40;
   --floor:#4a4348;--floor-light:#5d5454;--shade:rgba(4,6,18,.46);--steel:#14161d;--steel-lit:#a8754a;--gleam:rgba(255,214,150,.09);
   --wood:#55301f;--wood-lit:#e29a55;--wood-face:#7c4a2d;--hide:#1e1c24;--hide-lit:#4c3f45;--quilt-ground:#ecd9bd;
-  --screen:#fdf0d8;--lamp-glow:rgba(255,214,120,.34);--frame-lit:#d99757;--dim:rgba(20,16,40,.1);--roof-line:#b53a14;
+  --screen:#fdf0d8;--lamp-glow:rgba(255,214,120,.34);--frame-lit:#d99757;--dim:rgba(20,16,40,.1);--roof:#ff6b35;--roof-line:#b53a14;
+  --quilt-a:#1f5f95;--quilt-b:#ffd23f;--quilt-c:#c23b2e;--radio:#1f8a86;--radio-lit:#6cc7b8;--radio-face:#f6ead9;--pennant:#1f4f8c;--screen-ink:#23262e;--frame:#23262e;
 }
 .office svg{display:block;width:100%;height:100%}
 .office .frame{cursor:pointer}

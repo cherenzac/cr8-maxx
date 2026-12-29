@@ -1,21 +1,43 @@
+/* The trail: one stop for each project, high then low, over a picture that repeats every two stops (scripts/trail.mjs). */
+.walk{--stop:260px;overflow-x:auto;background:#e4f3f8}
+.trail{--pic:url("trail-day.svg");--post:#8a5436;--board:#fff;display:flex;width:max-content;min-width:100%;height:400px;padding-inline:max(0px,calc((100vw - var(--page))/2 - 40px));background:var(--pic) max(0px,calc((100vw - var(--page))/2 - 40px)) 0/520px 400px repeat-x}
+.trail li{position:relative;flex:none;width:var(--stop);--at:266px;--top:22px}
+.trail li:nth-child(even){--at:314px;--top:70px}
+.trail li::before{content:"";position:absolute;left:calc(50% - 4px);top:var(--top);height:calc(var(--at) - var(--top));width:8px;background:var(--post)}
+.trail li::after{content:"";position:absolute;left:calc(50% - 9px);top:calc(var(--at) - 9px);width:18px;height:18px;border-radius:50%;background:var(--post);border:4px solid var(--board)}
+.trail a,.trail div{position:absolute;left:26px;right:26px;top:var(--top);z-index:1;display:grid;background:var(--board);color:#1d1f26;border-radius:var(--round);padding:6px 6px 0;text-decoration:none;box-shadow:4px 5px 0 rgba(11,79,125,.22)}
+.trail a:hover b{text-decoration:underline;text-underline-offset:.2em}
+.trail a:focus-visible{--focus:#0b4f7d}
+.trail img{border-radius:3px}
+.trail b{display:flex;align-items:center;min-height:42px;padding-inline:.35rem;line-height:1.15}
+.trail :is(time,span){position:absolute;left:0;right:0;top:calc(var(--at) + 16px);text-align:center;font-weight:650;color:#1d1f26}
+.trail .ahead::after{background:var(--board);border-color:var(--post)}
+.trail .ahead div{background:#ffe08a;top:calc(var(--at) - 100px);padding-top:0;justify-content:center}
+.trail .ahead::before{top:calc(var(--at) - 100px);height:100px}
+@media (prefers-color-scheme:dark){.walk{background:#14223f}.trail{--pic:url("trail-night.svg");--post:#c98a4a}.trail :is(time,span){color:#f0f1ec}}
+.show{padding-top:2rem;max-width:36rem}
+.show legend{margin-bottom:.4rem}
+[hidden]{display:none!important}
 .soon{padding-top:2rem;max-width:none}
 .night{display:grid;grid-template-columns:minmax(0,15rem) minmax(0,1fr);gap:1.5rem clamp(1.5rem,5vw,4.5rem);padding-block:2.4rem;border-top:1px solid var(--rule)}
 .soon+.nights{margin-top:2rem}
 .when{display:grid;gap:1rem;align-content:start;position:sticky;top:1.4rem;align-self:start}
 .print{display:block;width:min(100%,11.5rem);aspect-ratio:3/4;background:#f2f3ef;box-shadow:0 0 0 7px #23262e,0 0 0 8px var(--edge);margin:8px}
 .print svg{display:block;width:100%;height:100%}
-.what{display:grid;gap:1.1rem}
-.group{font-size:1.15rem}
+.what{display:grid;gap:1.6rem;align-content:start}
+.group{font-size:1.15rem;margin-bottom:.7rem}
 .things{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,17rem),1fr));gap:1.8rem 1.6rem}
-.group+.things{margin-bottom:1.2rem}
 .things li{display:grid;gap:.35rem;align-content:start}
 .things img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:var(--round);margin-bottom:.4rem}
 .things h4{margin:0;font-size:1.2rem;line-height:1.2}
 .when span{display:block;font-size:var(--h3);margin-top:.3rem}
-.group+.learned{margin:-.7rem 0 .4rem}
+.learned{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,17rem),1fr));gap:.9rem 1.6rem}
+.learned h4{margin:0;font-size:1.1rem;line-height:1.25}
 .learned a{display:inline-flex;align-items:center;min-height:44px}
 .files{display:flex;flex-wrap:wrap;gap:0 1.1rem}
 .files a{min-height:44px;display:inline-flex;align-items:center}
 summary{cursor:pointer;font-weight:650;min-height:44px;display:list-item;padding-block:.6rem;width:fit-content}
 details ul,.only ul{display:grid;gap:.6rem}
 @media (max-width:760px){.night{grid-template-columns:minmax(0,1fr)}.when{position:static;grid-template-columns:1fr auto;align-items:start}.print{width:6.4rem}}
+@media (min-width:1000px){.one{grid-template-columns:minmax(0,1fr)}.one li{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:.3rem 1.6rem;grid-template-rows:auto 1fr}.one img{grid-row:1/9;margin:0}.one h4{font-size:var(--h3)}}
+@media (max-width:480px){.show .choices span{padding-inline:.2rem;font-size:var(--small)}}

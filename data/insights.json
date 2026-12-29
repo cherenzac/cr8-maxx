@@ -1,5 +1,16 @@
 [
   {
+    "id": "private-notes-stay-out-of-the-link",
+    "title": "Private notes stay out of the link",
+    "short": "A link is easy to pass on, so it is the wrong place for things people saved for themselves.",
+    "text": [
+      "The first four projects keep everything in the page's link. Card Stack holds notes and links people saved for themselves, and a shared link would have shared all of them.",
+      "So the cards stay in the browser on one device, and the page has no Copy link button. The cost is that they do not follow you to another device, and clearing the browser's data deletes them. A download button makes a copy you can paste back in."
+    ],
+    "seen": ["projects/card-stack/"],
+    "added": "2026-12-28"
+  },
+  {
     "id": "keep-the-result-in-view",
     "title": "Keep the result in view",
     "short": "People change a setting to see what it does, so the picture has to stay on the screen.",
@@ -38,7 +49,7 @@
     "title": "A link can hold the whole thing you made",
     "short": "No account, no database and nothing to delete later. The settings travel in the address.",
     "text": [
-      "Copy a link from any project here and it carries every setting, so the person who opens it sees the same sign, print or card. Nothing is stored anywhere else, which keeps the site small and private.",
+      "Copy a link from Sign Shop, Night Press, Title Cards or Place Cards and it carries every setting, so the person who opens it sees the same sign, print or card. Nothing is stored anywhere else, which keeps the site small and private.",
       "There are two limits. Anyone with the link can read the words in it, so each project says so at the bottom of its page. And if you lose the link, the work is gone."
     ],
     "seen": ["projects/place-cards/", "projects/night-press/"],

@@ -1,29 +1,36 @@
 [
   {
+    "name": "Card Stack",
+    "path": "projects/card-stack/",
+    "what": "Paste in the notes and links you saved. It shows you five a day, and you keep each one or let it go.",
+    "alt": "Index cards in a pile, with the top card swiped to one side",
+    "added": "2026-12-28"
+  },
+  {
     "name": "Title Cards",
     "path": "projects/title-cards/",
-    "what": "Set a headline beside a two-ink print, sized for a slide, a video or a post.",
+    "what": "Type a headline and get a finished picture for a slide, a video or a post.",
     "alt": "Three title cards in different sizes, each with a headline and a two-ink print",
     "added": "2026-12-27"
   },
   {
     "name": "Place Cards",
     "path": "projects/place-cards/",
-    "what": "Make a link for each place you work or rest. Open it there and it gives you one step at a time.",
+    "what": "Make a link for a place, like your desk. Open it there and it shows you one step at a time.",
     "alt": "Three phones, each showing one step over a rising sun",
     "added": "2026-12-27"
   },
   {
     "name": "Sign Shop",
     "path": "projects/sign-shop/",
-    "what": "Write a few lines and get a wooden trail sign, with arrows and distances, to print or post.",
+    "what": "Type a few lines and get a picture of a wooden trail sign, with arrows and distances.",
     "alt": "A wooden trail sign by the sea with arrows to Lookout Trail, Tide Pools and Picnic Tables",
     "added": "2026-12-27"
   },
   {
     "name": "Night Press",
     "path": "projects/night-press/",
-    "what": "Type a word and get a two-ink print. Download it as a poster, a phone wallpaper or a slide background.",
+    "what": "Type a word and get a poster: a two-color picture you can print or use as a wallpaper.",
     "alt": "Three Night Press prints side by side: waves, quarter circles and hills",
     "added": "2026-12-27"
   }

@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; base-uri 'none'; form-action 'none'">
+<title>Card Stack: five saved things a day</title>
+<meta name="description" content="Paste the notes and links you saved and go through five a day. Keep each one or let it go.">
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="page.css">
+</head>
+<body>
+<a class="skip" href="#paper">Skip to the card</a>
+<div class="roof"><header class="wrap top">
+  <!-- build:top -->
+    <a class="name" href="../../">cr8-maxx</a>
+    <nav aria-label="Main"><a href="../../#projects">Projects</a><a href="../../#ideas">Ideas</a><a href="../../insights/">Insights</a><a href="../../timeline/">Timeline</a><a href="../../style/">Style</a></nav>
+    <!-- /build:top -->
+</header></div>
+<main id="main" class="wrap bench">
+  <div class="intro">
+    <h1>Card Stack</h1>
+    <p>Paste in the notes and links you saved. It shows you five a day, and you keep each one or let it go.</p>
+  </div>
+  <div class="result">
+    <div class="sheet desk">
+      <div class="under" id="under" aria-hidden="true"><i></i><i></i></div>
+      <div class="paper" id="paper" tabindex="-1" role="group" aria-label="Today’s card" aria-live="polite">
+        <p class="count" id="count"></p>
+        <div class="text" id="text"></div>
+      </div>
+    </div>
+    <div class="actions" id="moves">
+      <button class="button plain" type="button" id="go">Let go</button>
+      <button class="button" type="button" id="keep">Keep</button>
+      <button class="button" type="button" id="more" hidden>See more</button>
+      <button class="button" type="button" id="again" hidden>Go through them again</button>
+      <button class="button" type="button" id="examples" hidden>Show the examples</button>
+    </div>
+    <div class="told"><p id="said" class="soft" role="status"><span class="touch">Swipe right to keep, left to let go.</span><span class="keys">You can also press the right arrow key to keep and the left one to let go.</span></p><button class="word" type="button" id="undo" hidden>Undo</button></div>
+  </div>
+  <div class="rest">
+    <form id="controls" autocomplete="off">
+      <div class="field"><label for="notes">Notes or links</label><textarea id="notes" name="notes" rows="7" aria-describedby="tally"></textarea><small id="tally"></small></div>
+      <fieldset><legend>Make a card from</legend><div class="choices two">
+        <label><input type="radio" name="by" value="line" checked><span>Each line</span></label>
+        <label><input type="radio" name="by" value="paragraph"><span>Each paragraph</span></label>
+      </div></fieldset>
+      <button class="button plain" type="submit" id="add">Add cards</button>
+      <p id="added" class="soft" role="status"></p>
+      <noscript><p>This tool needs JavaScript.</p></noscript>
+    </form>
+    <p id="unsaved" hidden><strong>Your browser is not saving these cards.</strong> They last until you close this page, so download them first.</p>
+    <section class="kept" id="kept" aria-labelledby="kept-title">
+      <h2 id="kept-title">Your cards</h2>
+      <p id="none" class="soft">Cards you keep are listed here.</p>
+      <ul id="list"></ul>
+      <div class="actions">
+        <button class="button plain" type="button" id="copy">Copy kept</button>
+        <button class="button plain" type="button" id="save">Download all</button>
+        <button class="button plain" type="button" id="clear">Delete all</button>
+      </div>
+      <p id="did" class="soft" role="status"></p>
+    </section>
+  </div>
+</main>
+<div class="sea"><footer class="wrap foot">
+  <p>Your cards stay in this browser, on this device, and are sent nowhere. Anyone who uses this browser can see them. Letting go of a card deletes it, and clearing the browser’s data deletes them all.</p>
+  <!-- build:foot -->
+    <p><a href="https://github.com/cherenzac/cr8-maxx/tree/main/projects/card-stack/">See the code for this page</a></p>
+    <!-- /build:foot -->
+</footer></div>
+<script src="../../assets/save.js"></script>
+<script src="stack.js"></script>
+<script src="page.js"></script>
+</body>
+</html>

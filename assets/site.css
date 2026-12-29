@@ -4,14 +4,15 @@
 @font-face{font-family:"National Park";src:url("fonts/national-park-latin-wght-normal.woff2") format("woff2");font-weight:200 800;font-display:swap}
 :root{
   color-scheme:light dark;
-  /* raw colors, taken from the front page picture */
-  --roof-orange:#ff6b35;--deep-water:#0b4f7d;--pool:#7fd0ee;--sun-yellow:#ffd23f;--lava:#1d1f26;--cloud-white:#fbfcfa;--salt:#ffffff;
+  /* raw colors, taken from the front page picture: lighter ones for the day, stronger ones for the night */
+  --apricot:#ffb98f;--shallows:#d3eaf4;--butter:#ffe08a;--deep-water:#0b4f7d;--lava:#1d1f26;--cloud-white:#fbfcfa;--salt:#ffffff;
+  --roof-orange:#ff6b35;--night-water:#0c3552;--sun-yellow:#ffd23f;--pool:#7fd0ee;
   /* what they mean */
   --ground:var(--cloud-white);--surface:var(--salt);--ink:var(--lava);--soft:#525a66;--rule:#d4dadd;--edge:#7d8791;
   --act:var(--deep-water);--on-act:#fff;--focus:#0b6fb5;
-  --roof:var(--roof-orange);--on-roof:var(--lava);
-  --sea:var(--deep-water);--on-sea:#fff;--on-sea-soft:#cfe5f1;
-  --mark:var(--sun-yellow);--on-mark:var(--lava);
+  --roof:var(--apricot);--on-roof:var(--lava);
+  --sea:var(--shallows);--on-sea:var(--lava);--on-sea-soft:#3d4f5c;--sea-focus:var(--deep-water);
+  --mark:var(--butter);--on-mark:var(--lava);
   /* type, space, shape */
   --text:1.0625rem;--small:.95rem;--h1:clamp(2.1rem,4.4vw,3.5rem);--h2:clamp(1.7rem,2.6vw,2.2rem);--h3:1.3rem;
   --gap-s:.5rem;--gap:1rem;--gap-l:2rem;--gap-xl:clamp(3rem,6vw,5rem);--gutter:clamp(1rem,4vw,3rem);--page:78rem;
@@ -19,7 +20,8 @@
 }
 @media (prefers-color-scheme:dark){:root{
   --ground:#16181d;--surface:#21242b;--ink:#f0f1ec;--soft:#b2b9c0;--rule:#393e47;--edge:#8a939d;
-  --act:var(--pool);--on-act:var(--lava);--focus:var(--sun-yellow);--sea:#0c3552;
+  --act:var(--pool);--on-act:var(--lava);--focus:var(--sun-yellow);
+  --roof:var(--roof-orange);--mark:var(--sun-yellow);--sea:var(--night-water);--on-sea:#fff;--on-sea-soft:#cfe5f1;--sea-focus:var(--sun-yellow);
 }}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
@@ -40,7 +42,7 @@ img{max-width:100%;height:auto;display:block}
 .head{display:grid;gap:var(--gap-s);margin-bottom:1.6rem}
 .skip{position:absolute;left:-99rem}.skip:focus{left:1rem;top:1rem;background:var(--surface);color:var(--ink);padding:.6rem 1rem;z-index:2}
 
-/* the orange roof: site name and links, then the page title */
+/* the roof: site name and links, then the page title */
 .roof{background:var(--roof);color:var(--on-roof);--focus:var(--lava)}
 .top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 1.5rem;padding-block:.6rem}
 .top nav{display:flex;flex-wrap:wrap;gap:0 clamp(1.05rem,2vw,1.4rem);font-weight:600}
@@ -105,7 +107,7 @@ small{color:var(--soft);font-size:var(--small)}
   .bench form :is(input,select,textarea,button){scroll-margin:calc(30vh + 8rem) 0 2rem}
 }
 
-.sea{background:var(--sea);color:var(--on-sea);margin-top:var(--gap-xl);--focus:var(--sun-yellow)}
+.sea{background:var(--sea);color:var(--on-sea);margin-top:var(--gap-xl);--focus:var(--sea-focus)}
 .foot{display:grid;gap:.5rem;padding-block:1.6rem 2.4rem;color:var(--on-sea-soft)}
 .foot a{color:var(--on-sea)}
 /* a page title that sits on the roof */

@@ -5,6 +5,7 @@ import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import { office, officePicture, dayPrint } from './scene.mjs';
+import { trail } from './trail.mjs';
 import { contrast, tokens } from './colors.mjs';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
@@ -60,17 +61,25 @@ const added = (date) => [
 ];
 const thing = (t) => `<li><img src="../${escape(t.cover)}" width="1200" height="800" loading="lazy" alt="${escape(t.alt)}">
           <h3><a href="../${escape(t.path)}">${escape(t.name)}</a></h3><p>${escape(t.what)}</p>${t.files ? `<p class="files">${t.files.map(([name, path]) => `<a href="../${escape(path)}">${escape(name)}</a>`).join(' ')}</p>` : ''}</li>`;
+// The trail runs from the first project to the newest, then to the one that is up next.
+const first = [...projects].reverse().sort((a, b) => (a.added < b.added ? -1 : a.added > b.added ? 1 : 0));
+const short = (iso) => new Date(`${iso}T12:00:00Z`).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
+const upNext = ideas.find((i) => i.state === 'next');
 const timeline = {
+  trail: `<ol class="trail">
+      ${first.map((p) => `<li><a href="../${escape(p.path)}"><img src="../${escape(p.path)}cover.svg" width="1200" height="800" alt=""><b>${escape(p.name)}</b></a><time datetime="${p.added}">${short(p.added)}</time></li>`).join('\n      ')}${upNext ? `
+      <li class="ahead"><div><b>${escape(upNext.name)}</b></div><span>Up next</span></li>` : ''}
+    </ol>`,
   nights: nights.map(({ date, changes }) => {
     const things = added(date);
     const learned = insights.filter((note) => note.added === date);
     const groups = [['Projects', things.filter((t) => t.kind === 'Project')], ['Assets', things.filter((t) => t.kind !== 'Project')]].filter(([, g]) => g.length);
-    return `<li class="night">
+    return `<li class="night" data-has="${[groups.some(([name]) => name === 'Projects') && 'projects', learned.length && 'insights', groups.some(([name]) => name === 'Assets') && 'assets'].filter(Boolean).join(' ')}">
       <div class="when"><h2><time datetime="${date}">${day(date)} <span>${date.slice(0, 4)}</span></time></h2>
-        <a href="../${escape(PRESS + press.toHash(press.forDate(date)))}" class="print" data-date="${date}" aria-label="The Night Press print for ${day(date)}"></a></div>
+        <a href="../${escape(PRESS + press.toHash(press.forDate(date)))}" class="print" data-date="${date}" aria-label="The Night Press poster for ${day(date)}"></a></div>
       <div class="what">
-        ${groups.map(([name, g]) => `<h3 class="group">${name}</h3><ul class="things">${g.map(thing).join('\n        ').replace(/<(\/?)h3>/g, '<$1h4>')}</ul>`).join('\n        ')}
-        ${learned.length ? `<h3 class="group">Insights</h3><ul class="learned">${learned.map((note) => `<li><a href="../insights/#${escape(note.id)}">${escape(note.title)}</a></li>`).join('')}</ul>` : ''}
+        ${groups.map(([name, g]) => `<div data-kind="${name.toLowerCase()}"><h3 class="group">${name}</h3><ul class="things${g.length === 1 ? ' one' : ''}">${g.map(thing).join('\n        ').replace(/<(\/?)h3>/g, '<$1h4>')}</ul></div>`).join('\n        ')}
+        ${learned.length ? `<div data-kind="insights"><h3 class="group">Insights</h3><ul class="learned">${learned.map((note) => `<li><h4><a href="../insights/#${escape(note.id)}">${escape(note.title)}</a></h4><p>${escape(note.short)}</p></li>`).join('')}</ul></div>` : ''}
         ${things.length || learned.length ? `<details><summary>${changes.length} ${changes.length === 1 ? 'change' : 'changes'} that day</summary>${list(changes)}</details>` : `<div class="only">${list(changes)}</div>`}
       </div>
     </li>`;
@@ -124,6 +133,8 @@ function fill(path, own = {}) {
 const officeCss = read('assets/office.css');
 const wall = [{ w: 171, h: 228, x: 760, print: dayPrint('2026-12-27') }]; // fixed, so the saved pictures do not change each night
 const files = {
+  'timeline/trail-day.svg': trail('day'),
+  'timeline/trail-night.svg': trail('night'),
   'index.html': fill('index.html', home),
   'timeline/index.html': fill('timeline/index.html', timeline),
   'insights/index.html': fill('insights/index.html', notes),

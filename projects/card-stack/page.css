@@ -1,0 +1,35 @@
+/* An index card on a blue desk: red line on top, blue lines under it, one flat shadow. */
+.desk{--ratio:1.42;--paper:#fff;--pen:#1d1f26;--pencil:#4c5561;position:relative;border-radius:var(--round);background:#b4e0f2;overflow:hidden;container-type:inline-size}
+.desk,.desk *{touch-action:pan-y}
+.paper,.under i{position:absolute;inset:9% 8% 11%;background:var(--paper);border-radius:5px;box-shadow:5px 7px 0 rgba(11,79,125,.28)}
+.under i:first-child{transform:rotate(-2.6deg)}
+.under i:last-child{transform:rotate(1.8deg)}
+.under i{background:#eef4f8}
+.under[data-left="0"] i,.under[data-left="1"] i:first-child{display:none}
+.paper{display:grid;grid-template-rows:auto minmax(0,1fr);color:var(--pen);--focus:#0b4f7d}
+.count{margin:0 5cqw;padding:2.6cqw 0 1.6cqw;font-weight:650;font-size:max(1rem,2.5cqw);line-height:1.2;color:var(--pencil);font-variant-numeric:tabular-nums;min-height:2.8em}
+.text{--line:clamp(2rem,7.4cqw,3.6rem);overflow:auto;padding:0 5cqw;border-top:2px solid #d8432b;font-weight:600;font-size:clamp(1.35rem,5.2cqw,2.6rem);line-height:var(--line);overflow-wrap:anywhere;white-space:pre-line;background:repeating-linear-gradient(transparent 0 calc(var(--line) - 1px),#c9e2ef calc(var(--line) - 1px) var(--line)) local}
+.text.some{--line:clamp(1.75rem,5.4cqw,2.6rem);font-size:clamp(1.15rem,3.7cqw,1.8rem)}
+.text.long{--line:1.75rem;font-size:1.1rem;font-weight:500}
+.text p{max-width:none;text-wrap:wrap}
+.text a{color:#0b4f7d}
+.text .path{font-size:max(1.05rem,.55em);font-weight:500;color:var(--pencil)}
+.result .button{min-width:7.5rem}
+.keys{display:none}
+@media (hover:hover) and (pointer:fine){.keys{display:inline}.touch{display:none}}
+.told{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:0 .8rem;min-height:44px}
+.told .soft{min-height:0}
+.word,.drop{min-height:44px;padding:0 .3rem;border:0;background:none;color:var(--ink);font:inherit;font-weight:700;text-decoration:underline;text-underline-offset:.2em;cursor:pointer}
+[hidden]{display:none!important}
+textarea{line-height:1.6;resize:vertical}
+#add{justify-self:start}
+.kept{margin-top:2.4rem;display:grid;gap:.9rem}
+.kept h2{font-size:var(--h3)}
+.kept li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.2rem 1rem;align-items:start;border-top:1px solid var(--rule);padding:.35rem 0}
+.kept li div{padding:.55rem 0;overflow-wrap:anywhere;white-space:pre-line;line-height:1.4}
+.kept .path{color:var(--soft);font-size:var(--small)}
+@media (max-width:900px){
+  .bench{--most:100vh}
+  .result{position:static}
+  .desk{--ratio:1.12;max-width:34rem}
+}

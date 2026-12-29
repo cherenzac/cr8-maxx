@@ -15,6 +15,7 @@
   const clock = document.getElementById('clock');
   const picks = document.getElementById('light');
   let chosen = false;
+  const setLight = (name) => { office.dataset.hour = name; document.documentElement.dataset.hour = name; };
   function tick() {
     const at = new Date();
     const [hour, minute] = at.toLocaleTimeString('en-GB', { timeZone: 'Pacific/Honolulu', hour: '2-digit', minute: '2-digit' }).split(':').map(Number);
@@ -22,11 +23,11 @@
     const light = time >= 6 && time < 9.5 ? 'morning' : time >= 9.5 && time < 16.75 ? 'day' : time >= 16.75 && time < 19 ? 'sunset' : 'night';
     clock.textContent = `This office is in Hawaii, where it is ${at.toLocaleTimeString('en-US', { timeZone: 'Pacific/Honolulu', hour: 'numeric', minute: '2-digit' })}.`;
     if (chosen) return;
-    office.dataset.hour = light;
+    setLight(light);
     picks.elements.light.value = light;
   }
   picks.hidden = false;
-  picks.addEventListener('change', () => { chosen = true; office.dataset.hour = picks.elements.light.value; });
+  picks.addEventListener('change', () => { chosen = true; setLight(picks.elements.light.value); });
   tick();
   setInterval(tick, 20000);
 })();
