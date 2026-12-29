@@ -5,6 +5,16 @@
     "state": "next"
   },
   {
+    "name": "Wave Lab",
+    "what": "Draw a wave and hear it. Then add a second one, and find out why some notes sound good together.",
+    "state": "idea"
+  },
+  {
+    "name": "Chance Room",
+    "what": "Flip a coin 10,000 times in a second, and see what luck looks like when there is enough of it.",
+    "state": "idea"
+  },
+  {
     "name": "Ticket Booth",
     "what": "Type the name of an event and get a page of numbered tickets to print and cut out.",
     "state": "idea"

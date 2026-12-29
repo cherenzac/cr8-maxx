@@ -8,6 +8,7 @@
     document.body.append(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(url), 10000);
     say(`Saved ${name}.`);
+    if (globalThis.Cr8) Cr8.done();
   }
   const toBlob = (svg) => new Blob([svg], { type: 'image/svg+xml' });
   function downloadPng(svg, width, height, name, say) {
@@ -24,7 +25,7 @@
     image.src = url;
   }
   async function copyLink(say) {
-    try { await navigator.clipboard.writeText(location.href); say('Link copied.'); }
+    try { await navigator.clipboard.writeText(location.href); say('Link copied.'); if (globalThis.Cr8) Cr8.done(); }
     catch { say('Copying is blocked here. The link is in your address bar.'); }
   }
   globalThis.Save = { download, downloadSvg: (svg, name, say) => download(toBlob(svg), name, say), downloadPng, copyLink };

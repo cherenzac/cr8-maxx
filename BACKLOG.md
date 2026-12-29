@@ -7,6 +7,9 @@ or something better that turned up while working. Finished items leave this list
 - January 1: the five checks from the style guide on every page, instead of a new project.
 - Agent Walkthrough, first night: one job, like booking a trip, shown step by step from `data/`, with a stop at each point where a person decides.
 - Agent Walkthrough, second night: choose a different answer at each stop and see what the agent does next.
+- Wave Lab: draw one wave and hear it, add a second, and see when two notes fit. The sounds in `assets/site.js` are a start.
+- Chance Room: coins, dice and birthdays, 10,000 at a time, with a guess before each run.
+- Word of Mouth: a second lesson on why people stop using things, with a slider for how many come back.
 - Ticket Booth: an event name, a date and a place in, a printable sheet of ten numbered tickets out. Start from Pocket Zine's print layout.
 - Patch Maker: a word and a picture as an embroidered patch, with stitches drawn along the edge. PNG with a clear background.
 - AI Sketchbook: a page for the whole word list that prints on two sheets.
@@ -23,6 +26,7 @@ or something better that turned up while working. Finished items leave this list
 - Night Press: print sizes for A4 and US Letter, with a print stylesheet.
 - Night Press: let people pick their own two ink colors.
 - Title Cards: put a name or a page number in the corner, for a set of slides.
+- Patterns: a tenth piece when a project needs one, like a date you can drag.
 - Front page: a search box once there are more than twelve projects.
 
 Waiting for a yes before anyone builds them:

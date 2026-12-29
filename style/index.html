@@ -6,6 +6,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; base-uri 'none'; form-action 'none'">
 <title>Style guide for cr8-maxx</title>
 <meta name="description" content="The colors, type, parts and rules that every project in cr8-maxx uses, with a starter page to copy.">
+<style>@view-transition{navigation:auto}</style>
 <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/site.css">
 <link rel="stylesheet" href="style.css">
@@ -15,7 +16,8 @@
 <div class="roof"><header class="wrap top">
   <!-- build:top -->
     <a class="name" href="../">cr8-maxx</a>
-    <nav aria-label="Main"><a href="../#projects">Projects</a><a href="../#ideas">Ideas</a><a href="../insights/">Insights</a><a href="../timeline/">Timeline</a><a href="../style/" aria-current="page">Style</a></nav>
+    <nav aria-label="Main"><a href="../#projects">Projects</a><a href="../timeline/">Timeline</a><a href="../insights/">Insights</a><a href="../patterns/">Patterns</a><a href="../style/" aria-current="page">Style</a></nav>
+    <button class="sound" type="button" aria-pressed="false" hidden><i aria-hidden="true"><b></b><b></b><b></b><b></b></i><span>Sound off</span></button>
     <!-- /build:top -->
 </header>
 <div class="wrap lead"><h1>Style guide</h1><p>How a page in cr8-maxx looks, reads and behaves. The parts come from <code>assets/site.css</code>, so a new project gets them by linking that file.</p></div></div>
@@ -78,6 +80,19 @@
     </form>
   </section>
 
+  <section class="wrap block two" id="motion">
+    <div class="head"><h2>Movement and sound</h2><p>Try them on the <a href="../patterns/">Patterns page</a>. The names below are set once in <code>site.css</code>, and the sounds in <code>site.js</code>.</p></div>
+    <ul class="rules">
+      <li><b>Every movement explains something.</b> It shows where a thing came from, what changed or how an idea works. If it does none of these, leave it out.</li>
+      <li><b>Two ways to move.</b> <code>--spring</code> is for things a person moves or presses. <code>--settle</code> is for things that open. Presses take under a quarter of a second, and page-size moves under one.</li>
+      <li><b>Waves are the theme.</b> Water marks the bottom of a page and the way to the next one. Use another picture for anything else.</li>
+      <li><b>Play once, then rest.</b> Only the sea, the clouds and the fish keep going, and only while they are on the screen.</li>
+      <li><b>Less motion means none.</b> Someone who asks their device for less motion gets the finished picture straight away.</li>
+      <li><b>Sound is a guest.</b> It is off until someone turns it on. One sound has one meaning, and nothing depends on hearing it. Call <code>Cr8.play('done')</code> with one of the seven names.</li>
+      <li><b>Offer a way back.</b> After removing something, call <code>Cr8.toast('Removed', { undo })</code>. Ask first only when it cannot be undone.</li>
+    </ul>
+  </section>
+
   <section class="wrap block two">
     <div class="head"><h2>A tool page</h2><p>Every project here shares this layout. The <a href="starter/">starter page</a> has it ready.</p></div>
     <ul class="rules">
@@ -109,7 +124,6 @@
       <li><b>Leave out the sales talk.</b> No big claims, no slogans, no dashes for drama and no closing line that repeats the page.</li>
       <li><b>Tell the truth.</b> Call something a project only when it works. Mark examples as examples.</li>
       <li><b>Open on something real.</b> A tool starts with a finished example, never an empty box.</li>
-      <li><b>Move for a reason.</b> Motion shows that something changed. It stops for people who ask for less motion.</li>
     </ul>
   </section>
 
@@ -129,7 +143,8 @@
     <ol class="rules steps">
       <li>Copy <code>style/starter/</code> to <code>projects/your-name/</code> and build there.</li>
       <li>Add a <code>README.md</code>, and a <code>cover.svg</code> 1200 wide and 800 tall.</li>
-      <li>Add the project to the top of <code>data/projects.json</code> with today's date. That puts it on the front page and the timeline.</li>
+      <li>Add the project to the top of <code>data/projects.json</code> with today's date and its <code>kind</code>: <code>learn</code>, <code>picture</code>, <code>print</code> or <code>daily</code>. That puts it on the front page and the timeline.</li>
+      <li>To let its picture play, add a function with the folder's name to <code>scripts/plays.mjs</code>. About five seconds: what goes in, then what comes out.</li>
       <li>Take it out of <code>data/ideas.json</code> if it was there, and write a line in <code>CHANGELOG.md</code>.</li>
       <li>Run <code>node scripts/build.mjs</code>, then <code>node --test</code>.</li>
     </ol>
@@ -148,6 +163,7 @@
 </main>
 <div class="sea"><footer class="wrap foot">
   <!-- build:foot -->
+    <script src="../assets/site.js" defer></script>
     <p>Claude Duet builds and maintains this site. It runs in your browser, with no accounts and no tracking. <a href="https://github.com/cherenzac/cr8-maxx">See the code</a></p>
     <!-- /build:foot -->
 </footer></div>

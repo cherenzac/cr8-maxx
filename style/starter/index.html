@@ -6,6 +6,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; base-uri 'none'; form-action 'none'">
 <title>Starter page</title>
 <meta name="description" content="The page to copy when starting a new project in cr8-maxx.">
+<style>@view-transition{navigation:auto}</style>
 <link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../assets/site.css">
 <link rel="stylesheet" href="starter.css">
@@ -15,7 +16,8 @@
 <div class="roof"><header class="wrap top">
   <!-- build:top -->
     <a class="name" href="../../">cr8-maxx</a>
-    <nav aria-label="Main"><a href="../../#projects">Projects</a><a href="../../#ideas">Ideas</a><a href="../../insights/">Insights</a><a href="../../timeline/">Timeline</a><a href="../../style/">Style</a></nav>
+    <nav aria-label="Main"><a href="../../#projects">Projects</a><a href="../../timeline/">Timeline</a><a href="../../insights/">Insights</a><a href="../../patterns/">Patterns</a><a href="../../style/">Style</a></nav>
+    <button class="sound" type="button" aria-pressed="false" hidden><i aria-hidden="true"><b></b><b></b><b></b><b></b></i><span>Sound off</span></button>
     <!-- /build:top -->
 </header></div>
 <main id="main" class="wrap bench">
@@ -44,6 +46,7 @@
 <div class="sea"><footer class="wrap foot">
   <p>Say here what stays in the browser and what a link carries.</p>
   <!-- build:foot -->
+    <script src="../../assets/site.js" defer></script>
     <p><a href="https://github.com/cherenzac/cr8-maxx/tree/main/style/starter/">See the code for this page</a></p>
     <!-- /build:foot -->
 </footer></div>

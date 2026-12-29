@@ -6,6 +6,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; base-uri 'none'; form-action 'none'">
 <title>Card Stack: five saved things a day</title>
 <meta name="description" content="Paste the notes and links you saved and go through five a day. Keep each one or let it go.">
+<style>@view-transition{navigation:auto}</style>
 <link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../assets/site.css">
 <link rel="stylesheet" href="page.css">
@@ -15,7 +16,8 @@
 <div class="roof"><header class="wrap top">
   <!-- build:top -->
     <a class="name" href="../../">cr8-maxx</a>
-    <nav aria-label="Main"><a href="../../#projects">Projects</a><a href="../../#ideas">Ideas</a><a href="../../insights/">Insights</a><a href="../../timeline/">Timeline</a><a href="../../style/">Style</a></nav>
+    <nav aria-label="Main"><a href="../../#projects">Projects</a><a href="../../timeline/">Timeline</a><a href="../../insights/">Insights</a><a href="../../patterns/">Patterns</a><a href="../../style/">Style</a></nav>
+    <button class="sound" type="button" aria-pressed="false" hidden><i aria-hidden="true"><b></b><b></b><b></b><b></b></i><span>Sound off</span></button>
     <!-- /build:top -->
 </header></div>
 <main id="main" class="wrap bench">
@@ -68,6 +70,7 @@
 <div class="sea"><footer class="wrap foot">
   <p>Your cards stay in this browser, on this device, and are sent nowhere. Anyone who uses this browser can see them. Letting go of a card deletes it, and clearing the browser’s data deletes them all.</p>
   <!-- build:foot -->
+    <script src="../../assets/site.js" defer></script>
     <p><a href="https://github.com/cherenzac/cr8-maxx/tree/main/projects/card-stack/">See the code for this page</a></p>
     <!-- /build:foot -->
 </footer></div>

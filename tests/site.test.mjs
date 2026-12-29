@@ -10,7 +10,7 @@ test('every page matches the data files', () => {
   execFileSync(process.execPath, [join(root, 'scripts/build.mjs'), '--check']);
 });
 
-const pages = ['index.html', 'insights/index.html', 'timeline/index.html', 'style/index.html', 'style/starter/index.html', ...readdirSync(join(root, 'projects')).map((name) => `projects/${name}/index.html`),
+const pages = ['index.html', 'insights/index.html', 'patterns/index.html', 'timeline/index.html', 'style/index.html', 'style/starter/index.html', ...readdirSync(join(root, 'projects')).map((name) => `projects/${name}/index.html`),
   ...readdirSync(join(root, 'projects/ai-sketchbook/lessons')).map((file) => `projects/ai-sketchbook/${file.replace('.mjs', '')}/index.html`)];
 for (const page of pages) {
   test(`${page}: local links point at files, and nothing loads from another site`, () => {
@@ -22,6 +22,7 @@ for (const page of pages) {
       assert.ok(existsSync(file) && (!path.endsWith('/') || !path.includes('/') || existsSync(join(file, 'index.html'))), `${url} is missing`);
     }
     assert.doesNotMatch(html, /<(script|img|link|iframe)[^>]+(src|href)="(https?:)?\/\//);
+    assert.match(html, /<style>@view-transition\{navigation:auto\}<\/style>/, 'the wave from page to page needs this rule in the head');
     assert.match(html, /Content-Security-Policy/);
     assert.match(html, /<title>[^<]+<\/title>/);
   });
@@ -99,5 +100,17 @@ test('every tool keeps its result and main button before its settings', () => {
     if (!html.includes('wrap bench')) continue;
     const at = ['class="intro"', 'class="result"', 'class="button"', '<form'].map((part) => html.indexOf(part));
     assert.ok(at.every((place, i) => place > 0 && (i === 0 || place > at[i - 1])), `${page} is out of order`);
+  }
+});
+
+test('every project has a kind, and its play draws with sound numbers and loads nothing', () => {
+  for (const p of JSON.parse(readFileSync(join(root, 'data/projects.json'), 'utf8'))) {
+    assert.match(p.kind, /^(learn|picture|print|daily)$/, `${p.name} needs a kind`);
+    const file = join(root, p.path, 'play.svg');
+    if (!existsSync(file)) continue;
+    const svg = readFileSync(file, 'utf8');
+    assert.doesNotMatch(svg, /NaN|undefined|Infinity|<script/, p.name);
+    assert.doesNotMatch(svg, /(href|src)="https?:|url\(["']?https?:/, `${p.name} loads something`);
+    assert.ok(svg.length < 200_000, `${p.name}'s play is over 200 KB`);
   }
 });

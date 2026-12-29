@@ -12,18 +12,25 @@
   --act:var(--deep-water);--on-act:#fff;--focus:#0b6fb5;
   --roof:var(--apricot);--on-roof:var(--lava);
   --sea:var(--shallows);--on-sea:var(--lava);--on-sea-soft:#3d4f5c;--sea-focus:var(--deep-water);
+  --deep:var(--deep-water);--on-deep:#ffffff;
   --mark:var(--butter);--on-mark:var(--lava);
   /* type, space, shape */
   --text:1.0625rem;--small:.95rem;--h1:clamp(2.1rem,4.4vw,3.5rem);--h2:clamp(1.7rem,2.6vw,2.2rem);--h3:1.3rem;
   --gap-s:.5rem;--gap:1rem;--gap-l:2rem;--gap-xl:clamp(3rem,6vw,5rem);--gutter:clamp(1rem,4vw,3rem);--page:78rem;
   --round:6px;
+  /* motion: a spring for things that move, a soft stop for things that open */
+  --spring:linear(0,.05,.167,.313,.463,.602,.721,.818,.893,.947,.984,1.008,1.021,1.027,1.028,1.026,1.023,1.019,1.014,1.011,1.007,1.005,1.003,1.001,1);
+  --settle:cubic-bezier(.22,1,.36,1);--quick:.16s;--calm:.55s;
+  --wave:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='24' viewBox='0 0 240 24'%3E%3Cpath d='M0 13C30 13 34 3 62 3S96 13 120 13 154 21 182 21 210 13 240 13V24H0Z'/%3E%3C/svg%3E");
 }
 @media (prefers-color-scheme:dark){:root{
   --ground:#16181d;--surface:#21242b;--ink:#f0f1ec;--soft:#b2b9c0;--rule:#393e47;--edge:#8a939d;
   --act:var(--pool);--on-act:var(--lava);--focus:var(--sun-yellow);
+  --deep:#071f33;
   --roof:var(--roof-orange);--mark:var(--sun-yellow);--sea:var(--night-water);--on-sea:#fff;--on-sea-soft:#cfe5f1;--sea-focus:var(--sun-yellow);
 }}
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--ground);color:var(--ink);font:400 var(--text)/1.55 "National Park",system-ui,sans-serif}
 a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.2em}
@@ -115,3 +122,58 @@ small{color:var(--soft);font-size:var(--small)}
 .lead{display:grid;gap:.6rem;padding-block:.6rem 1.8rem}
 .lead p{font-size:1.15rem;font-weight:500}
 code{font:.92em/1.4 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow-wrap:anywhere}
+
+@media (min-width:561px){.top nav{margin-left:auto}}
+/* the sound switch: off until someone turns it on (assets/site.js) */
+.top .sound{display:inline-flex;align-items:center;gap:.5rem;min-height:44px;padding:0 .2rem;border:0;background:none;color:inherit;font:inherit;font-weight:600;cursor:pointer}
+.sound i{display:inline-flex;align-items:flex-end;gap:2px;height:16px}
+.sound i b{width:3px;height:100%;background:currentColor;border-radius:2px;transform:scaleY(.22);transform-origin:bottom;transition:transform .3s var(--settle)}
+.sound[aria-pressed=true] i b{animation:bars 1.1s ease-in-out infinite alternate}
+.sound i b:nth-child(2){animation-delay:-.4s!important}.sound i b:nth-child(3){animation-delay:-.8s!important}.sound i b:nth-child(4){animation-delay:-.2s!important}
+@keyframes bars{from{transform:scaleY(.25)}to{transform:scaleY(1)}}
+
+/* buttons give a little under a finger, and show a tick when the thing they did is done */
+.button{position:relative;transition:transform .35s var(--spring),background-color var(--quick),box-shadow var(--quick)}
+.button:active:not(:disabled){transform:scale(.965);transition-duration:.06s}
+.button.did::after{content:"";position:absolute;right:-9px;top:-9px;width:26px;height:26px;border-radius:50%;background:var(--mark) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Cpath d='M7.5 13.500l4 4 7.500-8.500' fill='none' stroke='%231d1f26' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");animation:pop .5s var(--spring)}
+@keyframes pop{from{transform:scale(0)}}
+.choices span{transition:background-color var(--quick),transform .35s var(--spring)}
+.choices label:active span{transform:scale(.95)}
+
+/* short messages that leave by themselves */
+.toasts{position:fixed;inset:auto 0 max(1.1rem,env(safe-area-inset-bottom)) 0;display:grid;justify-items:center;gap:.5rem;pointer-events:none;z-index:9}
+.toast{display:flex;align-items:center;gap:.9rem;max-width:min(92vw,30rem);min-height:48px;padding:.35rem .5rem .35rem 1.1rem;border-radius:999px;background:var(--lava);color:#fff;font-weight:600;box-shadow:0 10px 30px rgba(6,20,40,.28);pointer-events:auto;animation:rise .55s var(--spring);transition:opacity .25s,transform .25s}
+.toast:not(:has(button)){padding-right:1.1rem}
+.toast.gone{opacity:0;transform:translateY(12px)}
+.toast button{min-height:38px;border:0;border-radius:999px;padding:0 1rem;background:var(--mark);color:var(--on-mark);font:inherit;font-weight:700;cursor:pointer}
+@keyframes rise{from{transform:translateY(120%)}}
+@media (prefers-color-scheme:dark){.toast{background:#f0f1ec;color:#1d1f26}}
+
+/* digits that roll to a new number: <span class="roll">12</span>, moved by Cr8.roll */
+.roll{display:inline-flex;line-height:1.1;vertical-align:-.12em}
+.roll .reel{display:inline-block;height:1.1em;overflow:hidden;width:var(--w,auto);transition:width .9s var(--settle)}
+.roll .reel>span{display:grid;transform:translateY(calc(var(--d)*-1.1em));transition:transform .9s var(--settle)}
+.roll .reel b{font-weight:inherit;height:1.1em;display:block;width:max-content}
+.hush{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* the water at the bottom of a page has a moving edge */
+.sea{position:relative}
+.sea::before{content:"";position:absolute;left:0;right:0;bottom:calc(100% - 1px);height:24px;background:inherit;-webkit-mask:var(--wave) 0 0/240px 24px repeat-x;mask:var(--wave) 0 0/240px 24px repeat-x;pointer-events:none}
+
+/* from page to page: the next page comes in like a tide, and the picture you pressed grows into the tool */
+/* the rule that turns this on, @view-transition, is in the head of every page: browsers look for it before this file arrives */
+@media (prefers-reduced-motion:no-preference){
+  .sea::before{animation:swell 7s linear infinite}
+  ::view-transition-old(root){animation:none}
+  ::view-transition-new(root){animation:tide .75s var(--settle) both;-webkit-mask:linear-gradient(#000 0 0) 0 0/100% 100% no-repeat,var(--wave) 0 0/240px 24px repeat-x;mask:linear-gradient(#000 0 0) 0 0/100% 100% no-repeat,var(--wave) 0 0/240px 24px repeat-x}
+  .result .sheet{view-transition-name:thing}
+  ::view-transition-group(thing){animation-duration:.6s;animation-timing-function:var(--settle)}
+}
+@keyframes swell{to{-webkit-mask-position:240px 0;mask-position:240px 0}}
+@keyframes tide{from{-webkit-mask-position:0 100vh,0 calc(100vh - 23px);mask-position:0 100vh,0 calc(100vh - 23px)}to{-webkit-mask-position:0 0,300px -24px;mask-position:0 0,300px -24px}}
+@media (prefers-reduced-motion:reduce){
+  ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+@media (max-width:560px){.top nav{order:3;width:100%;justify-content:space-between;gap:0 .6rem}}
+@media print{.toasts,.sound{display:none!important}}

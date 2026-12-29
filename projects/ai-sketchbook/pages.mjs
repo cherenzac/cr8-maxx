@@ -75,6 +75,7 @@ function head({ title, about, up, path, image, scripts }) {
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<style>@view-transition{navigation:auto}</style>
 <link rel="icon" href="${up}../../assets/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="${up}../../assets/site.css">
 <link rel="stylesheet" href="${up}page.css">

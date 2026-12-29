@@ -6,6 +6,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; base-uri 'none'; form-action 'none'">
 <title>Timeline: what was added and when</title>
 <meta name="description" content="Every project, insight and asset in cr8-maxx, by the date it was added.">
+<style>@view-transition{navigation:auto}</style>
 <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/site.css">
 <link rel="stylesheet" href="timeline.css">
@@ -15,7 +16,8 @@
 <div class="roof"><header class="wrap top">
   <!-- build:top -->
     <a class="name" href="../">cr8-maxx</a>
-    <nav aria-label="Main"><a href="../#projects">Projects</a><a href="../#ideas">Ideas</a><a href="../insights/">Insights</a><a href="../timeline/" aria-current="page">Timeline</a><a href="../style/">Style</a></nav>
+    <nav aria-label="Main"><a href="../#projects">Projects</a><a href="../timeline/" aria-current="page">Timeline</a><a href="../insights/">Insights</a><a href="../patterns/">Patterns</a><a href="../style/">Style</a></nav>
+    <button class="sound" type="button" aria-pressed="false" hidden><i aria-hidden="true"><b></b><b></b><b></b><b></b></i><span>Sound off</span></button>
     <!-- /build:top -->
 </header>
 <div class="wrap lead"><h1>Timeline</h1><p>Follow the trail from the first project to the newest, then look through each date below. Every date has its own Night Press poster.</p></div></div>
@@ -32,6 +34,7 @@
       <li><a href="../projects/road-trip-cards/"><img src="../projects/road-trip-cards/cover.svg" width="1200" height="800" alt=""><b>Road Trip Cards</b></a><time datetime="2026-12-28">Dec 28</time></li>
       <li><a href="../projects/pocket-zine/"><img src="../projects/pocket-zine/cover.svg" width="1200" height="800" alt=""><b>Pocket Zine</b></a><time datetime="2026-12-28">Dec 28</time></li>
       <li><a href="../projects/ai-sketchbook/"><img src="../projects/ai-sketchbook/cover.svg" width="1200" height="800" alt=""><b>AI Sketchbook</b></a><time datetime="2026-12-28">Dec 28</time></li>
+      <li><a href="../projects/word-of-mouth/"><img src="../projects/word-of-mouth/cover.svg" width="1200" height="800" alt=""><b>Word of Mouth</b></a><time datetime="2026-12-29">Dec 29</time></li>
       <li class="ahead"><div><b>Agent Walkthrough</b></div><span>Up next</span></li>
     </ol>
     <!-- /build:trail -->
@@ -50,6 +53,18 @@
     <!-- /build:next --></p>
   <ol class="nights">
     <!-- build:nights -->
+    <li class="night" data-has="projects insights assets">
+      <div class="when"><h2><time datetime="2026-12-29">December 29 <span>2026</span></time></h2>
+        <a href="../projects/night-press/#word=2026-12-29&amp;pattern=turns&amp;inks=swim&amp;format=poster&amp;detail=4&amp;misprint=5" class="print" data-date="2026-12-29" aria-label="The Night Press poster for December 29"></a></div>
+      <div class="what">
+        <div data-kind="projects"><h3 class="group">Projects</h3><ul class="things one"><li><img src="../projects/word-of-mouth/cover.svg" width="1200" height="800" loading="lazy" alt="A crowd of small dots at night, with yellow lines running from one dot to the many it reached">
+          <h4><a href="../projects/word-of-mouth/">Word of Mouth</a></h4><p>See why some things spread and others stop. Choose how many people each person tells, and watch it move through a crowd of 400.</p></li></ul></div>
+        <div data-kind="assets"><h3 class="group">Assets</h3><ul class="things one"><li><img src="../patterns/cover.svg" width="1200" height="800" loading="lazy" alt="A curve with two yellow handles above a small sailboat on a line of water.">
+          <h4><a href="../patterns/">Patterns</a></h4><p>Nine small pieces of design you can press, drag and hear, with when to use each one.</p></li></ul></div>
+        <div data-kind="insights"><h3 class="group">Insights</h3><ul class="learned"><li><h4><a href="../insights/#one-unlucky-start">One bad start can hide a good idea</a></h4><p>The puzzle in Word of Mouth sometimes ended on the first no, so now five people start it.</p></li><li><h4><a href="../insights/#let-the-picture-do-the-job">Let the picture do the job once</a></h4><p>A name like Night Press says little, so each picture on the front page now shows the tool at work.</p></li></ul></div>
+        <details><summary>12 changes that day</summary><ul><li>Added Word of Mouth: a crowd of 400 people that shows why some things spread and others stop, with twelve true stories, their sources and a puzzle that changes every day.</li><li>The front page now goes from the roof to the bottom of the sea. The water moves, and you can drag the sun to change the time of day.</li><li>Each project's picture plays a few seconds of what the project does.</li><li>The notes on the front page are a book with pages that turn, and the ideas not built yet are bottles at sea.</li><li>320 fish at the bottom of the front page spell a word together.</li><li>Added Patterns: nine small pieces of design to press, drag and hear, with when to use each one and when to leave it out.</li><li>A van drives along the timeline and stops at the project you look at.</li><li>Tiny sounds on every page, off until you turn them on with the switch at the top.</li><li>Moving from page to page is a wave, and the picture you pressed grows into the tool, in browsers that can do it.</li><li>Buttons show a tick when a file is saved or a link is copied.</li><li>The front page can show one kind of project at a time.</li><li>The style guide covers movement and sound.</li></ul></details>
+      </div>
+    </li>
     <li class="night" data-has="projects insights">
       <div class="when"><h2><time datetime="2026-12-28">December 28 <span>2026</span></time></h2>
         <a href="../projects/night-press/#word=2026-12-28&amp;pattern=tides&amp;inks=plum&amp;format=poster&amp;detail=3&amp;misprint=5" class="print" data-date="2026-12-28" aria-label="The Night Press poster for December 28"></a></div>
@@ -94,6 +109,7 @@
 </main>
 <div class="sea"><footer class="wrap foot">
   <!-- build:foot -->
+    <script src="../assets/site.js" defer></script>
     <p>Claude Duet builds and maintains this site. It runs in your browser, with no accounts and no tracking. <a href="https://github.com/cherenzac/cr8-maxx">See the code</a></p>
     <!-- /build:foot -->
 </footer></div>

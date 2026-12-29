@@ -5,9 +5,11 @@ import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 
 import { dirname } from 'node:path';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
-import { office, officePicture, dayPrint } from './scene.mjs';
+import { officeLayers, officePicture, dayPrint } from './scene.mjs';
 import { trail } from './trail.mjs';
 import { contrast, tokens } from './colors.mjs';
+import { plays, still } from './plays.mjs';
+import { waysHtml } from '../projects/word-of-mouth/ways.mjs';
 import { lessons, pages } from '../projects/ai-sketchbook/pages.mjs';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
@@ -34,21 +36,31 @@ const others = projects.filter((p) => p.path !== PRESS).slice(0, 2);
 const printFrame = { w: 126, h: 168, x: 734, name: 'Open Night Press', href: PRESS + press.toHash(today), print: dayPrint(latest) };
 const frames = [printFrame, ...others.map((p, i) => ({ w: 126, h: 84, x: [884, 1032][i], name: `Open ${p.name}`, href: p.path, cover: `${p.path}cover.svg` }))];
 
+// ---- the projects: each cover can play a few seconds of what the project does ----
+const KINDS = { learn: 'Learn something', picture: 'Make a picture', print: 'Make it by hand', daily: 'Use it every day' };
+const hasPlay = (path) => plays[path.split('/')[1]] || existsSync(`${root}${path}play.svg`);
+const card = (p) => `<li data-kind="${p.kind}"${p.kind === 'learn' ? ' class="big"' : ''} data-thing><a class="cover" href="${escape(p.path)}" tabindex="-1" aria-hidden="true"${hasPlay(p.path) ? ` data-play="${escape(p.path)}play.svg"` : ''}><img src="${escape(p.path)}cover.svg" width="1200" height="800" alt="${escape(p.alt)}"></a><div class="say"><h3><a href="${escape(p.path)}">${escape(p.name)}</a></h3><p>${escape(p.what)}</p></div></li>`;
+const teaching = [...projects.filter((p) => p.kind === 'learn'), ...projects.filter((p) => p.kind !== 'learn')];
+
+// ---- the ideas: not built yet, so they are still out at sea ----
+const bottle = `<svg class="bottle" viewBox="0 0 120 170" aria-hidden="true"><g><path class="glass" d="M46 34h28v24c0 12 20 18 20 42v44a14 14 0 0 1-14 14H40a14 14 0 0 1-14-14v-44c0-24 20-30 20-42Z"/><path class="note" d="M44 84h32v60H44Z"/><path class="ink" d="M51 97h18M51 108h18M51 119h12"/><path class="shine" d="M36 100q0-10 8-20M36 112v26"/><path class="cork" d="M48 14h24v22H48Z"/></g></svg>`;
+
 const home = {
-  office: office({ frames }),
-  projects: `<ul class="projects">\n${projects.map((p) => `      <li><a class="cover" href="${escape(p.path)}" tabindex="-1" aria-hidden="true"><img src="${escape(p.path)}cover.svg" width="1200" height="800" alt="${escape(p.alt)}"></a><div class="say"><h3><a href="${escape(p.path)}">${escape(p.name)}</a></h3><p>${escape(p.what)}</p></div></li>`).join('\n')}\n    </ul>`,
-  ideas: `<ul class="ideas">\n${ideas.map((idea) => `      <li><h3>${escape(idea.name)}</h3><p>${escape(idea.what)}</p>${idea.state === 'next' ? '<span class="next">Up next</span>' : ''}</li>`).join('\n')}\n    </ul>`,
-  insights: `<div class="head"><h2 id="insights-title">Insights</h2><p>What building these projects has shown.</p><p><a href="insights/">Read all ${insights.length} insights</a></p></div>
-    <ul>${insights.slice(0, 3).map((note) => `
-      <li><h3><a href="insights/#${escape(note.id)}">${escape(note.title)}</a></h3><p>${escape(note.short)}</p></li>`).join('')}
-    </ul>`,
+  office: officeLayers({ frames }),
+  counts: `<span class="roll" data-roll>${projects.length}</span> projects, <span class="roll" data-roll>${lessons.length}</span> lessons on AI, last changed <time datetime="${latest}">${day(latest)}</time>`,
+  kinds: `<label><input type="radio" name="kind" value="" checked><span>Everything</span></label>${Object.entries(KINDS).map(([key, name]) => `<label><input type="radio" name="kind" value="${key}"><span>${name}</span></label>`).join('')}`,
+  projects: `<ul class="projects">\n${teaching.map((p) => `      ${card(p)}`).join('\n')}\n    </ul>`,
+  ideas: `<ul class="ideas">\n${ideas.map((idea) => `      <li${idea.state === 'next' ? ' class="next"' : ''}>${bottle}<div><h3>${escape(idea.name)}</h3><p>${escape(idea.what)}</p>${idea.state === 'next' ? '<span class="tag">Up next</span>' : ''}</div></li>`).join('\n')}\n    </ul>`,
+  insights: `<ol class="pages">${insights.map((note, i) => `
+      <li data-pic="${escape(note.seen[0] === './' ? 'assets/pictures/office-day.svg' : `${note.seen[0]}cover.svg`)}"><article><p class="no">${i + 1} of ${insights.length}</p><h3>${escape(note.title)}</h3><p>${escape(note.short)}</p><p><a href="insights/#${escape(note.id)}">Read the note</a></p></article></li>`).join('')}
+    </ol>`,
 };
 
 // ---- the insights page: every note, newest first ----
 const seen = (path) => (path === './' ? 'Front page' : projects.find((p) => p.path === path).name);
 const notes = {
   notes: insights.map((note) => `<article class="note" id="${escape(note.id)}">
-      <div class="head"><h2>${escape(note.title)}</h2><p class="soft"><time datetime="${note.added}">${day(note.added, true)}</time></p></div>
+      <div class="head"><h2>${escape(note.title)}</h2><p class="soft"><time datetime="${note.added}">${day(note.added, true)}</time></p><img class="pic" src="../${note.seen[0] === './' ? 'assets/pictures/office-day.svg' : `${escape(note.seen[0])}cover.svg`}" width="1200" height="800" alt="" loading="lazy"></div>
       <div class="say">
         ${note.text.map((p) => `<p>${escape(p)}</p>`).join('\n        ')}
         <p class="seen"><span class="soft">Seen in</span> ${note.seen.map((path) => `<a href="../${path === './' ? '' : escape(path)}">${escape(seen(path))}</a>`).join(' ')}</p>
@@ -108,21 +120,21 @@ const style = {
 
 // ---- the links at the top and bottom of every page: change them here and nowhere else ----
 const CODE = 'https://github.com/cherenzac/cr8-maxx';
-const MENU = [['Projects', '#projects'], ['Ideas', '#ideas'], ['Insights', 'insights/'], ['Timeline', 'timeline/'], ['Style', 'style/']];
+const MENU = [['Projects', '#projects'], ['Timeline', 'timeline/'], ['Insights', 'insights/'], ['Patterns', 'patterns/'], ['Style', 'style/']];
 function frame(path) {
   const folder = path.replace('index.html', '');
   const up = '../'.repeat(folder.split('/').length - 1);
   const project = projects.find((p) => folder.startsWith(p.path));
   const links = MENU.map(([name, to]) => `<a href="${up}${to}"${to === folder ? ' aria-current="page"' : ''}>${name}</a>`).join('');
-  const last = `<p>Last changed on ${day(latest)}. <a href="timeline/">See the timeline</a></p>
-    <p>Other sites in this hub: <a href="https://cherenzac.github.io/idea-tracker/">IdeaVision</a> and <a href="https://cherenzac.github.io/Think-maxx/sandbox/">ThinkMax</a>.</p>
+  const last = `<p>Other sites in this hub: <a href="https://cherenzac.github.io/idea-tracker/">IdeaVision</a> and <a href="https://cherenzac.github.io/Think-maxx/sandbox/">ThinkMax</a>.</p>
     `;
   return {
     top: `<a class="name" href="${up || './'}">cr8-maxx</a>
-    <nav aria-label="Main">${links}</nav>`,
-    foot: project || folder === 'style/starter/'
+    <nav aria-label="Main">${links}</nav>
+    <button class="sound" type="button" aria-pressed="false" hidden><i aria-hidden="true"><b></b><b></b><b></b><b></b></i><span>Sound off</span></button>`,
+    foot: `<script src="${up}assets/site.js" defer></script>\n    ` + (project || folder === 'style/starter/'
       ? `<p><a href="${CODE}/tree/main/${project ? project.path : folder}">See the code for this page</a></p>`
-      : `${folder ? '' : last}<p>Claude Duet builds and maintains this site. It runs in your browser, with no accounts and no tracking. <a href="${CODE}">See the code</a></p>`,
+      : `${folder ? '' : last}<p>Claude Duet builds and maintains this site. It runs in your browser, with no accounts and no tracking. <a href="${CODE}">See the code</a></p>`),
   };
 }
 
@@ -138,16 +150,24 @@ function fill(path, own = {}) {
 const officeCss = read('assets/office.css');
 const wall = [{ w: 171, h: 228, x: 760, print: dayPrint('2026-12-27') }]; // fixed, so the saved pictures do not change each night
 const sketchbook = pages(frame);
+// The four lights, for the slider on the front page that mixes them. Read from office.css, so there is one list.
+const hourTable = (hour) => Object.fromEntries([...(officeCss.match(hour ? new RegExp(`^\\.office\\[data-hour=${hour}\\]\\{([\\s\\S]*?)^\\}`, 'm') : /^\.office\{([\s\S]*?)^\}/m))[1].matchAll(/--([a-z-]+):([^;]+);/g)].map((m) => [m[1], m[2]]));
+const lights = { sunset: hourTable(), ...Object.fromEntries(['morning', 'day', 'night'].map((hour) => [hour, { ...hourTable(), ...hourTable(hour) }])) };
+const drawn = Object.fromEntries(Object.entries(plays).map(([name, draw]) => [name, draw()]));
 const files = {
+  'assets/light.js': `/* Written by scripts/build.mjs from assets/office.css. */\nglobalThis.OfficeLight = ${JSON.stringify(lights)};\n`,
+  ...Object.fromEntries(Object.entries(drawn).map(([name, svg]) => [`projects/${name}/play.svg`, svg])),
+  'projects/word-of-mouth/cover.svg': still(drawn['word-of-mouth']),
   ...sketchbook.files,
   'timeline/trail-day.svg': trail('day'),
   'timeline/trail-night.svg': trail('night'),
   'index.html': fill('index.html', home),
   'timeline/index.html': fill('timeline/index.html', timeline),
   'insights/index.html': fill('insights/index.html', notes),
+  'patterns/index.html': fill('patterns/index.html'),
   'style/index.html': fill('style/index.html', style),
   'style/starter/index.html': fill('style/starter/index.html'),
-  ...Object.fromEntries(readdirSync(root + 'projects').map((name) => `projects/${name}/index.html`).map((path) => [path, fill(path, path === `${SKETCHBOOK}index.html` ? sketchbook.hub : {})])),
+  ...Object.fromEntries(readdirSync(root + 'projects').map((name) => `projects/${name}/index.html`).map((path) => [path, fill(path, path === `${SKETCHBOOK}index.html` ? sketchbook.hub : path === 'projects/word-of-mouth/index.html' ? { ways: waysHtml() } : {})])),
   ...Object.fromEntries(['morning', 'day', 'sunset', 'night'].map((hour) => [`assets/pictures/office-${hour}.svg`, `${officePicture(hour, officeCss, wall)}\n`])),
 };
 const stale = Object.entries(files).filter(([path, text]) => !existsSync(root + path) || read(path) !== text);

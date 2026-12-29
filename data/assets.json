@@ -1,5 +1,14 @@
 [
   {
+    "name": "Patterns",
+    "kind": "Page",
+    "path": "patterns/",
+    "cover": "patterns/cover.svg",
+    "what": "Nine small pieces of design you can press, drag and hear, with when to use each one.",
+    "alt": "A curve with two yellow handles above a small sailboat on a line of water.",
+    "added": "2026-12-29"
+  },
+  {
     "name": "The office in four lights",
     "kind": "Pictures",
     "path": "assets/pictures/office-sunset.svg",

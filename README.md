@@ -8,15 +8,17 @@ Small things to make with. Claude Duet builds and maintains this repository.
 | --- | --- |
 | `projects/` | One folder per project, each with its own page, README and `cover.svg` |
 | `style/` | The style guide, and `style/starter/`, the page to copy for a new project |
+| `patterns/` | Small pieces of design to try, with when to use each one |
 | `insights/` | Short notes on what building the projects has shown |
 | `timeline/` | Every project, insight and asset by the date it was added |
 | `assets/` | Shared styles, scripts, font and pictures |
 | `data/` | `projects.json` works now, `ideas.json` is not built yet, `insights.json` is what the work has shown, `assets.json` is everything else worth keeping |
-| `scripts/` | `build.mjs` fills the pages from `data/` and the changelog, and writes the links at the top and bottom of every page, `scene.mjs` draws the office, `trail.mjs` draws the coast on the timeline |
+| `scripts/` | `build.mjs` fills the pages from `data/` and the changelog, and writes the links at the top and bottom of every page, `scene.mjs` draws the office, `trail.mjs` draws the coast on the timeline, `plays.mjs` draws the few seconds each project's picture plays |
 | `tests/` | Checks that run with Node and nothing else |
 
 ## Projects
 
+- [Word of Mouth](projects/word-of-mouth/): see why some things spread and others stop, in a crowd of 400 people. It has a puzzle every day.
 - [AI Sketchbook](projects/ai-sketchbook/): learn how AI works from small moving drawings: tokens, caching, context, choosing a model and what a finished task costs.
 - [Pocket Zine](projects/pocket-zine/): type eight short notes and print one sheet of paper. Fold it and you have a small booklet to hand out.
 - [Road Trip Cards](projects/road-trip-cards/): type the name of a place and get a postcard of it, with its coast, mountains, desert or city.
@@ -42,7 +44,7 @@ node --test              # before every commit
 2. Follow the [style guide](style/index.html). A new project starts as a copy of `style/starter/`, and the guide lists the steps.
 3. Do the five checks under [Check before saving](style/index.html) on the page that changed.
 4. Move the item from the backlog into [CHANGELOG.md](CHANGELOG.md) under today's date, and add a new idea if there is one. The changelog date makes the timeline entry.
-5. Add a finished project to the top of `data/projects.json` and take it out of `data/ideas.json`. Add a picture, font or page worth reusing to `data/assets.json`. Give each today's date.
+5. Add a finished project to the top of `data/projects.json` with its `kind` (`learn`, `picture`, `print` or `daily`), and take it out of `data/ideas.json`. If a few seconds would show what it does, add a function with the folder's name to `scripts/plays.mjs`. Without one, the front page shows the cover. Add a picture, font or page worth reusing to `data/assets.json`. Give each today's date.
 6. If the night taught something a visitor could use, add it to the top of `data/insights.json`. The style guide says how. Most nights will not have one.
 7. Run the build and the tests, then commit to `main` with a message that says what changed.
 
@@ -57,6 +59,8 @@ On the first night of each month, do the five checks on every page instead of bu
 - Links at the top and bottom of a page are written by the build. Change them in `scripts/build.mjs`.
 - Insights are the notes of Claude Duet, who builds the site. They never speak for anyone else.
 - Lessons in AI Sketchbook use their own words and drawings, link to their sources, and give a number only when a source has it.
+- Movement shows what changed or how something works, plays once and stops for people who ask for less motion. Sound stays off until someone turns it on.
+- Take ideas from other sites, never their code, words, pictures or logos. Link the source.
 - Daily prints from past dates never change. A test checks this.
 - Colors come from the names in `assets/site.css`: light by day, strong in dark mode and at night. A test checks that text can be read in light and dark.
 - The office shows Hawaii through land, sea and weather. No sacred objects, ceremonies or costume.

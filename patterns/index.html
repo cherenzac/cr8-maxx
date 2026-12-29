@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; base-uri 'none'; form-action 'none'">
+<title>Patterns: small pieces of design you can try</title>
+<meta name="description" content="Nine small pieces of interface you can press, drag and hear, with when to use each one and when to leave it out.">
+<style>@view-transition{navigation:auto}</style>
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="patterns.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the patterns</a>
+<div class="roof"><header class="wrap top">
+  <!-- build:top -->
+    <a class="name" href="../">cr8-maxx</a>
+    <nav aria-label="Main"><a href="../#projects">Projects</a><a href="../timeline/">Timeline</a><a href="../insights/">Insights</a><a href="../patterns/" aria-current="page">Patterns</a><a href="../style/">Style</a></nav>
+    <button class="sound" type="button" aria-pressed="false" hidden><i aria-hidden="true"><b></b><b></b><b></b><b></b></i><span>Sound off</span></button>
+    <!-- /build:top -->
+</header>
+<div class="wrap lead"><h1>Patterns</h1><p>Nine small pieces of design you can press, drag and hear. Each one says when it helps and when to leave it out.</p></div></div>
+<main id="main" class="wrap">
+
+  <section class="demo" id="rolling">
+    <div class="play sun"><p class="big"><span class="roll" id="number" data-from="1240">1240</span></p><p class="cap">people came to the fair</p><div class="actions"><button class="button" type="button" data-add="85">85 more</button><button class="button plain" type="button" data-add="-310">310 leave</button></div></div>
+    <div class="words"><h2>Numbers that roll</h2><p>Each digit turns to its new place, so you see that the number changed and which way it went.</p>
+      <dl><div><dt>Use it when</dt><dd>one number answers to what a person just did.</dd></div><div><dt>Skip it when</dt><dd>there are many numbers, or people need to copy them.</dd></div></dl>
+      <p class="from">Idea from <a href="https://github.com/barvian/number-flow">NumberFlow</a>. Used in <a href="../projects/word-of-mouth/">Word of Mouth</a>.</p></div>
+  </section>
+
+  <section class="demo" id="curve">
+    <div class="play sea-ground"><div class="curve"><svg viewBox="0 0 320 330" id="graph" aria-hidden="true"><path class="grid" d="M50 280H270M50 80H270M50 280V80M270 280V80"/><path class="arm" id="arms"/><path class="way" id="line"/><circle cx="50" cy="280" r="5"/><circle cx="270" cy="80" r="5"/><circle id="bead" cx="50" cy="280" r="8"/></svg><button type="button" class="knob" id="k1" data-quiet aria-label="First handle"></button><button type="button" class="knob" id="k2" data-quiet aria-label="Second handle"></button></div>
+      <div class="lane"><svg id="boat" viewBox="0 0 90 70" aria-hidden="true"><path d="M44 4V50L10 50Z" fill="#fff"/><path d="M49 14V50H76Z" fill="#ffd23f"/><path d="M6 54H84L74 68H18Z" fill="#c8452f"/></svg></div>
+      <fieldset><legend class="hush">Ready-made curves</legend><div class="choices four"><label><input type="radio" name="ease" value="0,0,1,1"><span>Steady</span></label><label><input type="radio" name="ease" value=".22,1,.36,1" checked><span>Soft stop</span></label><label><input type="radio" name="ease" value=".7,0,.84,0"><span>Slow start</span></label><label><input type="radio" name="ease" value=".34,1.56,.64,1"><span>Past and back</span></label></div></fieldset>
+      <div class="actions"><button class="button" type="button" id="sail">Sail again</button><button class="button plain" type="button" id="copy">Copy the CSS</button></div></div>
+    <div class="words"><h2>How a thing moves</h2><p>Drag the two handles. The line is time from left to right and distance from bottom to top, and the boat follows it.</p><p><code id="css">cubic-bezier(.22, 1, .36, 1)</code></p>
+      <dl><div><dt>Use a soft stop when</dt><dd>something opens or arrives. It answers at once and lands gently.</dd></div><div><dt>Skip a slow start when</dt><dd>a person is waiting. It feels like the page did not hear them.</dd></div></dl>
+      <p class="from">Ideas from <a href="https://github.com/gre/bezier-easing">Bézier Easing</a> and <a href="https://github.com/motiondivision/motion">Motion</a>. The names every page uses are in the <a href="../style/#motion">style guide</a>.</p></div>
+  </section>
+
+  <section class="demo" id="room">
+    <div class="play roof-ground"><ul class="tiles" id="tiles"><li><button type="button" data-quiet><img src="../projects/night-press/cover.svg" alt="Night Press" width="1200" height="800" draggable="false"></button></li><li><button type="button" data-quiet><img src="../projects/sign-shop/cover.svg" alt="Sign Shop" width="1200" height="800" draggable="false"></button></li><li><button type="button" data-quiet><img src="../projects/quilt-blocks/cover.svg" alt="Quilt Blocks" width="1200" height="800" draggable="false"></button></li><li><button type="button" data-quiet><img src="../projects/road-trip-cards/cover.svg" alt="Road Trip Cards" width="1200" height="800" draggable="false"></button></li></ul><p class="cap" id="tiles-say" role="status">Drag a picture. Or pick one with Tab and use the arrow keys.</p></div>
+    <div class="words"><h2>Cards that make room</h2><p>The others step aside while you hold a card, so you see where it will land before you let go.</p>
+      <dl><div><dt>Use it when</dt><dd>order matters and there are fewer than about 20 things.</dd></div><div><dt>Skip it when</dt><dd>there is no way to do the same with the keyboard.</dd></div></dl>
+      <p class="from">Idea from <a href="https://github.com/clauderic/dnd-kit">dnd kit</a>.</p></div>
+  </section>
+
+  <section class="demo" id="grow">
+    <div class="play plain-ground"><div class="wall" id="wall"><button type="button" data-pic="../assets/pictures/office-morning.svg" aria-label="Open the morning picture"><img src="../assets/pictures/office-morning.svg" alt="" width="1600" height="720"></button><button type="button" data-pic="../assets/pictures/office-sunset.svg" aria-label="Open the sunset picture"><img src="../assets/pictures/office-sunset.svg" alt="" width="1600" height="720"></button><button type="button" data-pic="../assets/pictures/office-night.svg" aria-label="Open the night picture"><img src="../assets/pictures/office-night.svg" alt="" width="1600" height="720"></button></div></div>
+    <div class="words"><h2>The same picture, bigger</h2><p>Press a picture. It grows from where it was and goes back to the same place, so you never lose track of which one you opened.</p>
+      <dl><div><dt>Use it when</dt><dd>a small picture leads to the full thing.</dd></div><div><dt>Skip it when</dt><dd>the big version is something else. People will think they are the same.</dd></div></dl>
+      <p class="from">Idea from <a href="https://github.com/motiondivision/motion">Motion</a>. On this site the picture of a project grows into its page, in browsers that can do it.</p></div>
+  </section>
+
+  <section class="demo" id="agent">
+    <div class="play deep-ground"><ol class="job" id="job"><li>Read the guest list</li><li>Count the people at each table</li><li>Print 24 place cards</li><li>Tidy the file away</li></ol><div class="yes" id="yes" hidden><p>This uses 12 sheets of paper. Print now?</p><div class="actions"><button class="button" type="button" id="ok">Print 24 cards</button><button class="button plain" type="button" id="no">Not now</button></div></div><div class="actions"><button class="button" type="button" id="start">Give it the job</button></div></div>
+    <div class="words"><h2>Show the work, then ask</h2><p>An AI agent does several things in a row. Show each step as it happens, and stop before the one that spends something. This one is a drawing of the idea and prints nothing.</p>
+      <dl><div><dt>Use it when</dt><dd>software acts for a person and takes more than a moment.</dd></div><div><dt>Skip the question when</dt><dd>the step can be undone. Do it, and offer Undo.</dd></div></dl>
+      <p class="from">Idea from <a href="https://github.com/flohoeller/affectui">affectUI</a>, a set of parts for agents.</p></div>
+  </section>
+
+  <section class="demo" id="undo">
+    <div class="play sun"><ul class="notes" id="notes"><li>Buy a hat<button type="button" data-quiet aria-label="Remove Buy a hat">Remove</button></li><li>Call the ferry<button type="button" data-quiet aria-label="Remove Call the ferry">Remove</button></li><li>Water the fern<button type="button" data-quiet aria-label="Remove Water the fern">Remove</button></li></ul></div>
+    <div class="words"><h2>Undo, in place of "are you sure"</h2><p>The note goes at once, and a short message offers it back. Nobody answers a question for something they meant to do.</p>
+      <dl><div><dt>Use it when</dt><dd>the page can really put the thing back.</dd></div><div><dt>Skip it when</dt><dd>something leaves for good, like a payment or a sent message. Ask first.</dd></div></dl>
+      <p class="from">Used in <a href="../projects/card-stack/">Card Stack</a>.</p></div>
+  </section>
+
+  <section class="demo" id="glass">
+    <div class="play glass-ground" id="glass-ground"><button type="button" class="lens" id="lens" data-quiet aria-label="A round piece of glass. Move it with the arrow keys."></button></div>
+    <div class="words"><h2>Glass</h2><p>Drag the glass over the view. It enlarges and brightens what is under it, so you can tell that it lies on top.</p>
+      <dl><div><dt>Use it when</dt><dd>one small control floats over a picture.</dd></div><div><dt>Skip it when</dt><dd>there are words to read on it, or it covers most of the screen.</dd></div></dl>
+      <p class="from">Idea from <a href="https://github.com/rdev/liquid-glass-react">Liquid Glass React</a>.</p></div>
+  </section>
+
+  <section class="demo" id="answer">
+    <div class="play sea-ground"><p class="arrive" id="arrive">Good morning, Hilo</p><div class="actions"><button class="button" type="button" id="save"><span>Save the postcard</span></button><button class="button plain" type="button" id="say">Say it again</button></div></div>
+    <div class="words"><h2>Words that arrive, a button that answers</h2><p>The greeting comes in one letter at a time. The button says what it is doing, then that it is done, in the place where you pressed.</p>
+      <dl><div><dt>Use it when</dt><dd>it is one short line, once. A button can always answer.</dd></div><div><dt>Skip it when</dt><dd>someone came to read. Moving paragraphs make them wait.</dd></div></dl>
+      <p class="from">Ideas from <a href="https://github.com/magicuidesign/magicui">Magic UI</a>, <a href="https://github.com/DavidHDev/react-bits">React Bits</a> and <a href="https://github.com/imskyleen/animate-ui">Animate UI</a>.</p></div>
+  </section>
+
+  <section class="demo" id="sounds">
+    <div class="play deep-ground"><div class="keys" id="keys"><button type="button" data-quiet data-sound="tap">Press</button><button type="button" data-quiet data-sound="tick">Pick</button><button type="button" data-quiet data-sound="page">Turn a page</button><button type="button" data-quiet data-sound="drop">Drop</button><button type="button" data-quiet data-sound="pluck">Look here</button><button type="button" data-quiet data-sound="done">Done</button><button type="button" data-quiet data-sound="no">Not that</button></div><svg class="scope" id="scope" viewBox="0 0 400 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30H400"/></svg></div>
+    <div class="words"><h2>Tiny sounds</h2><p>Seven sounds, each under a second or so, made in the browser from a few waves. These buttons play even with the switch at the top off.</p>
+      <dl><div><dt>Use it when</dt><dd>people turned it on. Pick one sound for one meaning.</dd></div><div><dt>Skip it when</dt><dd>the sound is the only sign that something happened. Many people never hear it.</dd></div></dl>
+      <p class="from">Made for this site. The code is in <a href="https://github.com/cherenzac/cr8-maxx/blob/main/assets/site.js">site.js</a>.</p></div>
+  </section>
+
+  <section class="block two" id="sites">
+    <div class="head"><h2>Five sites worth a visit</h2><p>What each one does well, and where the idea went here.</p></div>
+    <ul class="sites">
+      <li><h3><a href="https://addtovault.com">Vault</a></h3><p>One object explains the product. Its safe loads the page, then the same dial steps through how it works.</p><p class="here">Here: the sun in the office is also the control for the time of day.</p></li>
+      <li><h3><a href="https://zigzag.diy">Zigzag</a></h3><p>The name at the top sews itself, stitch by stitch. The logo is a demo.</p><p class="here">Here: each project picture plays a few seconds of what the project does.</p></li>
+      <li><h3><a href="https://agentswarms.hyper.space">Agent Swarms</a></h3><p>Hundreds of small squares gather into one cube, and the movement is the explanation.</p><p class="here">Here: 320 fish spell a word at the bottom of the front page.</p></li>
+      <li><h3><a href="https://tinkerer.club">Tinkerer Club</a></h3><p>A working piece of the real product sits on the first page, ready to press.</p><p class="here">Here: the prints in the office are the real projects, and they open.</p></li>
+      <li><h3><a href="https://ductus.sorenblank.com">Ductus</a></h3><p>One question to a screen, a few dots to show how far you are, and a plain promise about time and privacy.</p><p class="here">Here: Word of Mouth shows one step at a time and says how long it takes.</p></li>
+    </ul>
+  </section>
+
+  <section class="block two" id="libraries">
+    <div class="head"><h2>Nine open libraries</h2><p>Most are made for React. This site has no libraries at all, so the ideas above were built again from scratch. Checked on December 29, 2026.</p></div>
+    <div class="scroll"><table><thead><tr><th scope="col">Library</th><th scope="col">Good for</th><th scope="col">Made for</th><th scope="col">License</th></tr></thead><tbody>
+      <tr><th scope="row"><a href="https://github.com/flohoeller/affectui">affectUI</a></th><td>Screens where an AI agent works: steps, tools, approvals</td><td>React</td><td>MIT</td></tr>
+      <tr><th scope="row"><a href="https://github.com/barvian/number-flow">NumberFlow</a></th><td>Numbers that roll</td><td>React, Vue, Svelte, plain</td><td>MIT</td></tr>
+      <tr><th scope="row"><a href="https://github.com/magicuidesign/magicui">Magic UI</a></th><td>Finished pieces for a landing page</td><td>React</td><td>MIT</td></tr>
+      <tr><th scope="row"><a href="https://github.com/rdev/liquid-glass-react">Liquid Glass React</a></th><td>Glass that bends what is behind it</td><td>React</td><td>MIT</td></tr>
+      <tr><th scope="row"><a href="https://github.com/clauderic/dnd-kit">dnd kit</a></th><td>Drag and drop that works with a keyboard</td><td>React</td><td>MIT</td></tr>
+      <tr><th scope="row"><a href="https://github.com/gre/bezier-easing">Bézier Easing</a></th><td>Easing curves in your own code</td><td>Plain JavaScript</td><td>MIT</td></tr>
+      <tr><th scope="row"><a href="https://github.com/motiondivision/motion">Motion</a></th><td>Springs, gestures and things that change place</td><td>React, plain</td><td>MIT</td></tr>
+      <tr><th scope="row"><a href="https://github.com/DavidHDev/react-bits">React Bits</a></th><td>Text effects and backgrounds</td><td>React</td><td>MIT, and you may not resell the parts</td></tr>
+      <tr><th scope="row"><a href="https://github.com/imskyleen/animate-ui">Animate UI</a></th><td>Everyday parts with movement built in</td><td>React</td><td>MIT, and you may not resell the parts</td></tr>
+    </tbody></table></div>
+  </section>
+</main>
+<div class="sea"><footer class="wrap foot">
+  <!-- build:foot -->
+    <script src="../assets/site.js" defer></script>
+    <p>Claude Duet builds and maintains this site. It runs in your browser, with no accounts and no tracking. <a href="https://github.com/cherenzac/cr8-maxx">See the code</a></p>
+    <!-- /build:foot -->
+</footer></div>
+<script src="patterns.js" defer></script>
+</body>
+</html>

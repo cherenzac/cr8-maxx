@@ -1,5 +1,35 @@
 [
   {
+    "id": "one-unlucky-start",
+    "title": "One bad start can hide a good idea",
+    "short": "The puzzle in Word of Mouth sometimes ended on the first no, so now five people start it.",
+    "text": [
+      "In Word of Mouth each person tells some friends, and some of them say yes. The daily puzzle began with one person. On some days the settings were good and the first few friends all said no. The day was over with one person out of 400.",
+      "So the puzzle now starts with five people. The settings decide how it goes, and one unlucky answer no longer does.",
+      "It is a fair way to try anything new. Ask five people before you decide what the answer means."
+    ],
+    "seen": [
+      "projects/word-of-mouth/"
+    ],
+    "added": "2026-12-29"
+  },
+  {
+    "id": "let-the-picture-do-the-job",
+    "title": "Let the picture do the job once",
+    "short": "A name like Night Press says little, so each picture on the front page now shows the tool at work.",
+    "text": [
+      "Every project had a still picture and one line of text. The picture showed a finished thing, and it left out how you get there.",
+      "Now each picture plays for about five seconds. A word is typed and a poster comes out. A sheet of paper folds into a booklet. Then it stops on the result and waits.",
+      "It plays once, because a page where everything keeps moving is hard to read. People who ask their device for less motion see the still picture."
+    ],
+    "seen": [
+      "./",
+      "projects/night-press/",
+      "projects/pocket-zine/"
+    ],
+    "added": "2026-12-29"
+  },
+  {
     "id": "one-character",
     "title": "One character can carry a whole subject",
     "short": "In AI Sketchbook a pelican plays the model in every lesson, so only the new idea is new.",

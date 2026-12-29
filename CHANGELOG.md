@@ -2,6 +2,21 @@
 
 Newest first. One entry per night of work, with only what actually changed.
 
+## 2026-12-29
+
+- Added Word of Mouth: a crowd of 400 people that shows why some things spread and others stop, with twelve true stories, their sources and a puzzle that changes every day.
+- The front page now goes from the roof to the bottom of the sea. The water moves, and you can drag the sun to change the time of day.
+- Each project's picture plays a few seconds of what the project does.
+- The notes on the front page are a book with pages that turn, and the ideas not built yet are bottles at sea.
+- 320 fish at the bottom of the front page spell a word together.
+- Added Patterns: nine small pieces of design to press, drag and hear, with when to use each one and when to leave it out.
+- A van drives along the timeline and stops at the project you look at.
+- Tiny sounds on every page, off until you turn them on with the switch at the top.
+- Moving from page to page is a wave, and the picture you pressed grows into the tool, in browsers that can do it.
+- Buttons show a tick when a file is saved or a link is copied.
+- The front page can show one kind of project at a time.
+- The style guide covers movement and sound.
+
 ## 2026-12-28
 
 - Added AI Sketchbook: 14 short lessons on how AI works, each with a sketch that draws itself, from tokens to a whole system.

@@ -170,7 +170,7 @@ function star(cx, cy, r) { // an eight-point patchwork star
   return out;
 }
 
-function room(frames) {
+function room(frames, live = false) {
   const full = frames.length > 2; // three frames need the whole cabinet, so the radio moves left and the books go
   let out = '';
   // floor, with the light coming through each pane
@@ -220,7 +220,10 @@ function room(frames) {
   for (let i = 0; i < 3; i++) out += box(cx + 10 + i * 193, cy + 17, 184, ch - 25, v('wood-face')) + box(cx + 88 + i * 193, cy + 24, 30, 5, v('wood'));
 
   // tabletop radio, books and a pennant, on the cabinet
+  // On the front page the radio is the sound switch and the lamp turns on.
+  if (live) out += '<g class="press" id="radio" role="button" tabindex="0" aria-pressed="false" aria-label="Sound"><title>Turn the sound on or off</title>';
   out += `<g transform="translate(${full ? 534 : 958} ${cy})">${box(0, -66, 118, 62, v('radio'), ' rx="11"')}${box(0, -66, 118, 20, v('radio-lit'), ' rx="10"')}${box(10, -52, 58, 38, v('radio-face'), ' rx="3"')}${line('M17 -44h44M17 -36.500h44M17 -29h44M17 -21.500h44', v('radio'), 2.6)}<circle cx="92" cy="-33" r="17" fill="${v('radio-face')}"/><circle cx="92" cy="-33" r="5.5" fill="${v('radio')}"/>${line('M92 -33L101 -43', v('radio'), 2.4)}${box(12, -5, 12, 5, steel)}${box(94, -5, 12, 5, steel)}</g>`;
+  if (live) out += `<g class="notes" aria-hidden="true">${[0, 1, 2].map((i) => `<g class="note n${i}">${line(`M${576 + i * 22} ${cy - 86 - i * 9}v-24l13 -4v22`, v('radio-lit'), 4)}<circle cx="${572 + i * 22}" cy="${cy - 85 - i * 9}" r="5.500" fill="${v('radio-lit')}"/><circle cx="${585 + i * 22}" cy="${cy - 91 - i * 9}" r="5.500" fill="${v('radio-lit')}"/></g>`).join('')}</g></g>`;
   if (!full) out += box(540, cy - 13, 66, 13, v('quilt-a')) + box(546, cy - 25, 58, 12, v('radio-face')) + box(543, cy - 38, 54, 13, v('quilt-b'));
   if (!full) out += path(`M560 ${cy - 38}h22l-3 -24h-16Z`, v('pot')) + line(`M571 ${cy - 60}q-3 -20 -16 -30M571 ${cy - 60}q2 -24 12 -36M571 ${cy - 60}q0 -18 1 -34`, v('leaf'), 5);
 
@@ -245,9 +248,11 @@ function room(frames) {
   out += path('M1352 548l8 -30h44l8 30Z', v('steel')) + box(1286, 398, 192, 124, v('steel'), ' rx="6"') + box(1293, 405, 178, 110, v('screen'));
   out += box(1305, 419, 74, 9, v('screen-ink')) + box(1305, 437, 104, 6, v('screen-soft')) + box(1305, 450, 88, 6, v('screen-soft')) + box(1305, 463, 96, 6, v('screen-soft')) + box(1423, 419, 36, 50, v('roof')) + box(1305, 487, 154, 14, v('quilt-a'));
   // lamp
-  out += path('M1500 400L1546 424L1500 548H1400Z', v('lamp-glow'));
+  if (live) out += '<g class="press" id="lamp" role="button" tabindex="0" aria-pressed="false" aria-label="Lamp"><title>Turn the lamp on or off</title>';
+  out += path('M1500 400L1546 424L1500 548H1400Z', v('lamp-glow'), live ? ' class="glow"' : '');
   out += line('M1530 545C1534 470 1580 430 1556 384', v('steel'), 5) + path('M1506 548a24 9 0 0 1 48 0Z', v('steel'));
   out += path('M1538 366a22 22 0 0 1 32 22L1546 428L1496 400Z', v('radio')) + path('M1496 400L1546 428L1543 433L1493 405Z', v('radio-lit'));
+  if (live) out += `${box(1486, 360, 96, 190, 'transparent')}</g>`;
   // mug and papers
   out += path('M1232 516h32v26q0 6 -6 6h-20q-6 0 -6 -6Z', v('mug')) + line('M1265 523q13 1 11 10q-2 7 -12 6', v('mug'), 5) + box(1232, 522, 32, 4, v('roof')) + box(1232, 529, 32, 2.5, v('roof'));
   out += poly([[1172, 548], [1220, 548], [1224, 542], [1178, 542]], v('mug'));
@@ -256,26 +261,41 @@ function room(frames) {
   return out;
 }
 
-export function office({ frames = [], label = 'A drawing of a glass office above the sea in Hawaii' } = {}) {
-  let out = `<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${v('sky-top')}"/><stop offset=".62" stop-color="${v('sky-low')}"/><stop offset="1" stop-color="${v('sky-edge')}"/></linearGradient></defs>`;
-  out += `<rect width="${W}" height="${SEA + 2}" fill="url(#sky)"/>`;
+const LABEL = 'A drawing of a glass office above the sea in Hawaii';
+const sky = () => {
   const rng = random(5);
   let stars = '';
   for (let i = 0; i < 70; i++) stars += `M${n(rng.between(10, 1590))} ${n(rng.between(70, 330))}h.01`;
-  out += line(stars, v('stars'), 2.6);
-  out += `<circle cx="592" r="58" style="cy:var(--sun-y)" fill="${v('sun')}" class="sun"/>`;
-  out += cloud(60, 268, 300, 3) + cloud(300, 318, 210, 9) + cloud(700, 214, 240, 14) + cloud(842, 330, 180, 21);
-  out += cliffs({ seed: 8, from: 742, to: 1010, base: SEA, folds: 6, tone: 'far', top: (t) => SEA - 22 - 66 * t ** 0.8 });
-  out += cliffs({ seed: 31, from: 868, to: 1330, base: SEA, folds: 8, tone: 'mid', top: (t) => SEA - 24 - 176 * t ** 0.75 });
-  out += sea();
-  out += cliffs({ seed: 12, from: 1060, to: 1680, base: SEA + 66, folds: 8, tone: 'near', top: (t) => SEA + 40 - 352 * t ** 0.62 });
-  out += path(`M1000 ${SEA + 76}C1100 ${SEA + 62} 1300 ${SEA + 66} 1600 ${SEA + 58}V${SEA + 92}C1400 ${SEA + 84} 1200 ${SEA + 92} 1000 ${SEA + 76}Z`, v('foam'));
-  // terrace
-  out += path(`M0 ${FLOOR - 26}H${W}V${FLOOR + 10}H0Z`, v('deck'));
-  out += palm(410, FLOOR + 6, 330, -96, 0.94) + palm(1110, FLOOR + 6, 236, 62, 0.72);
-  out += planting();
-  out += room(frames);
+  return [`<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${v('sky-top')}"/><stop offset=".62" stop-color="${v('sky-low')}"/><stop offset="1" stop-color="${v('sky-edge')}"/></linearGradient></defs><rect width="${W}" height="${SEA + 2}" fill="url(#sky)"/>${line(stars, v('stars'), 2.6)}`,
+    `<circle cx="592" r="58" style="cy:var(--sun-y)" fill="${v('sun')}" class="sun"/>`];
+};
+const CLOUDS = [[60, 268, 300, 3], [300, 318, 210, 9], [700, 214, 240, 14], [842, 330, 180, 21]];
+const far = () => cliffs({ seed: 8, from: 742, to: 1010, base: SEA, folds: 6, tone: 'far', top: (t) => SEA - 22 - 66 * t ** 0.8 }) +
+  cliffs({ seed: 31, from: 868, to: 1330, base: SEA, folds: 8, tone: 'mid', top: (t) => SEA - 24 - 176 * t ** 0.75 });
+const near = () => cliffs({ seed: 12, from: 1060, to: 1680, base: SEA + 66, folds: 8, tone: 'near', top: (t) => SEA + 40 - 352 * t ** 0.62 }) +
+  path(`M1000 ${SEA + 76}C1100 ${SEA + 62} 1300 ${SEA + 66} 1600 ${SEA + 58}V${SEA + 92}C1400 ${SEA + 84} 1200 ${SEA + 92} 1000 ${SEA + 76}Z`, v('foam'));
+const terrace = () => path(`M0 ${FLOOR - 26}H${W}V${FLOOR + 10}H0Z`, v('deck'));
+
+export function office({ frames = [], label = LABEL } = {}) {
+  const out = sky().join('') + CLOUDS.map((c) => cloud(...c)).join('') + far() + sea() + near() + terrace() +
+    palm(410, FLOOR + 6, 330, -96, 0.94) + palm(1110, FLOOR + 6, 236, 62, 0.72) + planting() + room(frames);
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMax slice" role="group" aria-label="${esc(label)}">${out}</svg>`;
+}
+
+/** The front page's copy: the same drawing cut into layers, so the sea can move and near things can slide past far ones.
+    The still sea stays underneath. assets/home.js draws the moving one over it. */
+export function officeLayers({ frames = [], label = LABEL } = {}) {
+  const layer = (name, body, more = ' aria-hidden="true"') => `<svg class="layer ${name}" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMax slice"${more}>${body}</svg>`;
+  const [back, sun] = sky();
+  const moon = `<g class="moon" style="opacity:0"><circle r="44" fill="${v('sun')}"/><circle cx="-13" cy="-10" r="9" fill="${v('sky-low')}" opacity=".16"/><circle cx="14" cy="6" r="12" fill="${v('sky-low')}" opacity=".14"/><circle cx="-6" cy="20" r="6" fill="${v('sky-low')}" opacity=".16"/></g>`;
+  const steam = `<g class="steam">${line('M1240 508q-7 -9 0 -18t0 -18M1255 508q-7 -9 0 -18t0 -18', v('cloud'), 3)}</g>`;
+  return [
+    layer('sky', back + sun + moon + CLOUDS.map((c, i) => `<g class="cloud c${i}">${cloud(...c)}</g>`).join('')),
+    layer('hills', far() + sea()),
+    '<canvas class="layer water" id="water" aria-hidden="true"></canvas>',
+    layer('shore', near() + terrace() + `<g class="sway a">${palm(410, FLOOR + 6, 330, -96, 0.94)}</g><g class="sway b">${palm(1110, FLOOR + 6, 236, 62, 0.72)}</g>` + planting()),
+    layer('room', room(frames, true) + steam, ` role="group" aria-label="${esc(label)}"`),
+  ].join('\n    ');
 }
 
 export const dayPrint = (iso) => press.render(press.forDate(iso)).replace(/^<svg[^>]*>|<\/svg>$/g, '');
