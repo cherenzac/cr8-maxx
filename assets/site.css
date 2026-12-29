@@ -43,7 +43,7 @@ img{max-width:100%;height:auto;display:block}
 /* the orange roof: site name and links, then the page title */
 .roof{background:var(--roof);color:var(--on-roof);--focus:var(--lava)}
 .top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 1.5rem;padding-block:.6rem}
-.top nav{display:flex;flex-wrap:wrap;gap:0 1.4rem;font-weight:600}
+.top nav{display:flex;flex-wrap:wrap;gap:0 clamp(1.05rem,2vw,1.4rem);font-weight:600}
 .top a{min-height:44px;display:inline-flex;align-items:center}
 .top .name{font-weight:800;font-size:1.4rem;text-decoration:none}
 .top [aria-current]{text-decoration-thickness:3px}
@@ -68,6 +68,42 @@ fieldset{border:0;margin:0;padding:0;min-width:0}
 .choices span{display:flex;height:100%;align-items:center;justify-content:center;text-align:center;min-height:44px;padding:.35rem .4rem;border-radius:var(--round);background:var(--surface);box-shadow:inset 0 0 0 1px var(--rule);line-height:1.15}
 .choices input:checked+span{background:var(--mark);color:var(--on-mark);box-shadow:none;font-weight:700}
 .choices input:focus-visible+span{outline:3px solid var(--focus);outline-offset:3px}
+
+/* a button on the roof takes the dark of the steel */
+.roof .button{--act:var(--lava);--on-act:var(--salt)}
+.roof .button:hover{background:#373a45}.roof .button:active{background:#4a4e5c}
+
+.choices.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.choices.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.choices.five{grid-template-columns:repeat(5,minmax(0,1fr))}
+legend{margin-bottom:.4rem}
+small{color:var(--soft);font-size:var(--small)}
+.intro{display:grid;gap:.6rem}
+.intro h1{font-size:clamp(2.2rem,4vw,3rem)}
+.actions{display:flex;flex-wrap:wrap;gap:.6rem}
+
+/* a tool that makes something: .intro, then .result (the thing and its buttons), then the form.
+   The result stays on the screen while the form scrolls. Give .sheet its shape with --ratio. */
+.bench{--most:calc(100vh - 13.5rem);display:grid;grid-template:"result intro" auto "result form" 1fr / minmax(0,1fr) minmax(0,26.5rem);gap:1.35rem clamp(1.5rem,4vw,3.5rem);align-items:start;padding-top:1.6rem}
+.bench .intro{grid-area:intro}
+.bench form{display:grid;gap:1.35rem}
+.bench>form,.bench>.rest{grid-area:form}
+.result{grid-area:result;position:sticky;top:1.2rem;display:grid;gap:1rem;justify-items:center}
+.result .actions{justify-content:center}
+.result .soft{min-height:1.6em;text-align:center}
+.sheet{width:min(100%,calc(var(--most)*var(--ratio,1.5)));aspect-ratio:var(--ratio,1.5)}
+.sheet>svg{display:block;width:100%;height:100%}
+@media (max-width:900px){
+  .bench{--most:30vh;grid-template:"intro" "result" "form" / minmax(0,1fr)}
+  .result{position:static;gap:.7rem;margin-inline:calc(-1*var(--gutter));padding:.8rem var(--gutter) .6rem;background:var(--ground);border-bottom:1px solid var(--rule);z-index:1}
+  .result .actions{flex-wrap:nowrap;gap:.5rem;width:min(100%,32rem)}
+  .result .button{flex:1;padding-inline:.5rem;line-height:1.15}
+  .result .soft{min-height:0}
+}
+@media (max-width:900px) and (min-height:700px){
+  .result{position:sticky;top:0}
+  .bench form :is(input,select,textarea,button){scroll-margin:calc(30vh + 8rem) 0 2rem}
+}
 
 .sea{background:var(--sea);color:var(--on-sea);margin-top:var(--gap-xl);--focus:var(--sun-yellow)}
 .foot{display:grid;gap:.5rem;padding-block:1.6rem 2.4rem;color:var(--on-sea-soft)}

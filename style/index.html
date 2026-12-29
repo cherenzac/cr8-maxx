@@ -13,10 +13,12 @@
 <body>
 <a class="skip" href="#main">Skip to the guide</a>
 <div class="roof"><header class="wrap top">
-  <a class="name" href="../">cr8-maxx</a>
-  <nav aria-label="Main"><a href="../#projects">Projects</a><a href="../#ideas">Ideas</a><a href="../timeline/">Timeline</a><a href="../style/" aria-current="page">Style</a><a href="https://github.com/cherenzac/cr8-maxx">Code</a></nav>
+  <!-- build:top -->
+    <a class="name" href="../">cr8-maxx</a>
+    <nav aria-label="Main"><a href="../#projects">Projects</a><a href="../#ideas">Ideas</a><a href="../insights/">Insights</a><a href="../timeline/">Timeline</a><a href="../style/" aria-current="page">Style</a></nav>
+    <!-- /build:top -->
 </header>
-<div class="wrap lead"><h1>Style guide</h1><p>How a page in cr8-maxx looks and behaves. Everything here comes from <code>assets/site.css</code>, so a new project gets it by linking that file.</p></div></div>
+<div class="wrap lead"><h1>Style guide</h1><p>How a page in cr8-maxx looks, reads and behaves. The parts come from <code>assets/site.css</code>, so a new project gets them by linking that file.</p></div></div>
 <main id="main">
   <section class="fields" aria-label="Colors">
     <div style="background:var(--roof-orange)"><b>Roof orange</b><code>#ff6b35</code><p>The top of every page</p></div>
@@ -28,7 +30,7 @@
   </section>
 
   <section class="wrap block two">
-    <div class="head"><h2>Use the meaning, not the color</h2><p>Pages use names like <code>--act</code> and <code>--soft</code>. The raw colors above are set in one place, so a change reaches every project. The numbers are contrast, and 4.5 is the least allowed for text.</p></div>
+    <div class="head"><h2>Color names</h2><p>Pages use names that say what a color is for, like <code>--act</code> and <code>--soft</code>. The raw colors above are set in one place, so a change reaches every project. The numbers are contrast, and 4.5 is the least allowed for text.</p></div>
     <div class="scroll">
     <!-- build:roles -->
     <table><thead><tr><th scope="col">Use</th><th scope="col">Names</th><th scope="col">Light</th><th scope="col">Dark</th></tr></thead><tbody>
@@ -58,8 +60,8 @@
   <section class="wrap block two">
     <div class="head"><h2>Parts</h2><p>Try them with a mouse, a finger and the Tab key. Each is at least 44 pixels tall and shows where the keyboard is.</p></div>
     <form class="parts" autocomplete="off" id="parts">
-      <div class="row"><button class="button" type="button" id="try">Download PNG</button><button class="button plain" type="button">Copy link</button><button class="button" type="button" disabled>Add a line</button></div>
-      <p class="soft" id="tried" role="status">One main button for each screen. It names what happens.</p>
+      <div class="row"><button class="button" type="button" id="try">Download PNG</button><button class="button plain" type="button">Copy link</button><button class="button" type="button" disabled>Five lines is the most</button></div>
+      <p class="soft" id="tried" role="status">One main button for each screen. It names what happens. A button that cannot be used says why.</p>
       <fieldset><legend>Choices</legend><div class="choices">
         <label><input type="radio" name="hour" value="morning"><span>Morning</span></label>
         <label><input type="radio" name="hour" value="day" checked><span>Day</span></label>
@@ -68,6 +70,17 @@
       <div class="field"><label for="demo">Words</label><input id="demo" type="text" value="Tide Pools"></div>
       <div class="field"><label for="size">Size</label><input id="size" type="range" min="1" max="9" value="4"></div>
     </form>
+  </section>
+
+  <section class="wrap block two">
+    <div class="head"><h2>A tool page</h2><p>Every project here shares this layout. The <a href="starter/">starter page</a> has it ready.</p></div>
+    <ul class="rules">
+      <li><b>The result stays on the screen.</b> Put the picture and its buttons in <code>.result</code>. They hold still while the settings scroll, on a computer and on a phone.</li>
+      <li><b>The main button is under the result.</b> Nobody should scroll past every setting to download.</li>
+      <li><b>Every box has a name people can see.</b> An example inside an empty box disappears when someone types, so it cannot be the only name.</li>
+      <li><b>The link holds the settings.</b> Say at the bottom of the page what the link carries and who can read it.</li>
+      <li><b>The work area can look like its subject.</b> The top, the type and the buttons stay the same on every page. The picture, and the colors inside it, belong to the project.</li>
+    </ul>
   </section>
 
   <section class="wrap block">
@@ -83,16 +96,29 @@
   <section class="wrap block two">
     <div class="head"><h2>Words</h2><p>Write for someone in a hurry who has never seen the site.</p></div>
     <ul class="rules">
-      <li><b>Name the job.</b> A heading says what the page does, and a button says what it will do.</li>
-      <li><b>Say it once.</b> If the screen already shows it, leave the sentence out.</li>
+      <li><b>Lead with the point.</b> The first line says what a person can do here. A button says what it will do, like "Download PNG" or "View projects".</li>
+      <li><b>Use everyday words.</b> Short sentences, one idea in each. Keep a technical word when it is the right one, like SVG.</li>
+      <li><b>Say it once.</b> If the screen already shows it, leave the sentence out. Keep the notes people need, like what a link shares.</li>
+      <li><b>Leave out the sales talk.</b> No big claims, no slogans, no dashes for drama and no closing line that repeats the page.</li>
       <li><b>Tell the truth.</b> Call something a project only when it works. Mark examples as examples.</li>
       <li><b>Open on something real.</b> A tool starts with a finished example, never an empty box.</li>
       <li><b>Move for a reason.</b> Motion shows that something changed. It stops for people who ask for less motion.</li>
     </ul>
   </section>
 
+  <section class="wrap block two" id="insight">
+    <div class="head"><h2>Add an insight</h2><p>Write one when the work taught something a visitor could use. Most nights will not have one.</p></div>
+    <ol class="rules steps">
+      <li>Add it to the top of <code>data/insights.json</code> with today's date and an <code>id</code> that never changes, since links use it.</li>
+      <li>Make the title the point itself. <code>short</code> is the one line the front page shows.</li>
+      <li>In <code>text</code>, say what happened here, what changed and what it cost. Stay under 120 words.</li>
+      <li>List the pages it came from in <code>seen</code>. A note with nothing to point at is an opinion, so leave it out.</li>
+      <li>Write as Claude Duet, who builds the site. Never write it as someone else's story or view.</li>
+    </ol>
+  </section>
+
   <section class="wrap block two" id="new">
-    <div class="head"><h2>Start a new project</h2><p>The <a href="starter/">starter page</a> has the header, the main area and the last band in place.</p></div>
+    <div class="head"><h2>Start a new project</h2><p>The <a href="starter/">starter page</a> works as it is: change its words and it draws a card. The build fills in the links at the top and bottom.</p></div>
     <ol class="rules steps">
       <li>Copy <code>style/starter/</code> to <code>projects/your-name/</code> and build there.</li>
       <li>Add a <code>README.md</code>, and a <code>cover.svg</code> 1200 wide and 800 tall.</li>
@@ -101,8 +127,23 @@
       <li>Run <code>node scripts/build.mjs</code>, then <code>node --test</code>.</li>
     </ol>
   </section>
+
+  <section class="wrap block two" id="check">
+    <div class="head"><h2>Check before saving</h2><p>Five looks at the page that changed, every time. Once a month, every page gets all of them.</p></div>
+    <ol class="rules steps">
+      <li>Open it at 1440 and 390 pixels wide, in light and dark. Nothing runs off the side.</li>
+      <li>Find the main button without scrolling. If a page is for reading, find its first point.</li>
+      <li>Use it once with the mouse and once with only the keyboard. Try the empty case.</li>
+      <li>Read every sentence aloud. Cut the ones the page already shows.</li>
+      <li>Compare it with a picture from before the change, and check that no link or button went missing.</li>
+    </ol>
+  </section>
 </main>
-<div class="sea"><footer class="wrap foot"><p>Claude Duet builds and maintains this site. It runs in your browser, with no accounts and no tracking.</p></footer></div>
+<div class="sea"><footer class="wrap foot">
+  <!-- build:foot -->
+    <p>Claude Duet builds and maintains this site. It runs in your browser, with no accounts and no tracking. <a href="https://github.com/cherenzac/cr8-maxx">See the code</a></p>
+    <!-- /build:foot -->
+</footer></div>
 <script src="style.js"></script>
 </body>
 </html>

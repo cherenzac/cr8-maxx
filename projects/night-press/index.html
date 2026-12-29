@@ -13,16 +13,26 @@
 <body>
 <a class="skip" href="#controls">Skip to the controls</a>
 <div class="roof"><header class="wrap top">
-  <a class="name" href="../../">cr8-maxx</a>
-  <nav aria-label="Main"><a href="../../#projects">Projects</a><a href="../../#ideas">Ideas</a><a href="../../timeline/">Timeline</a><a href="../../style/">Style</a><a href="https://github.com/cherenzac/cr8-maxx/tree/main/projects/night-press">Code</a></nav>
+  <!-- build:top -->
+    <a class="name" href="../../">cr8-maxx</a>
+    <nav aria-label="Main"><a href="../../#projects">Projects</a><a href="../../#ideas">Ideas</a><a href="../../insights/">Insights</a><a href="../../timeline/">Timeline</a><a href="../../style/">Style</a></nav>
+    <!-- /build:top -->
 </header></div>
-<main class="wrap studio">
-  <div class="bed"><div class="print" id="print" role="img" aria-label="Your print"></div></div>
-  <form id="controls" autocomplete="off">
-    <div class="intro">
-      <h1>Night Press</h1>
-      <p>Type any word. The same word and settings always make the same print.</p>
+<main id="main" class="wrap bench">
+  <div class="intro">
+    <h1>Night Press</h1>
+    <p>Type any word. The same word and settings always make the same print.</p>
+  </div>
+  <div class="result">
+    <div class="sheet print" id="print" role="img" aria-label="Your print"></div>
+    <div class="actions">
+      <button class="button" type="button" id="png">Download PNG</button>
+      <button class="button plain" type="button" id="svg">Download SVG</button>
+      <button class="button plain" type="button" id="link">Copy link</button>
     </div>
+    <p id="said" class="soft" role="status"></p>
+  </div>
+  <form id="controls" autocomplete="off">
     <div class="field">
       <label for="word">Word</label>
       <div class="with"><input id="word" name="word" type="text" maxlength="60" spellcheck="false"><button class="button plain" type="button" id="shuffle">Shuffle</button></div>
@@ -32,16 +42,15 @@
     <div class="field"><label for="format">Size</label><select id="format" name="format"></select></div>
     <div class="field"><label for="detail">Detail</label><input id="detail" name="detail" type="range" min="1" max="9"></div>
     <div class="field"><label for="misprint">Misprint</label><input id="misprint" name="misprint" type="range" min="0" max="9" aria-describedby="misprint-help"><small id="misprint-help">How far the second ink slips out of line.</small></div>
-    <div class="actions">
-      <button class="button" type="button" id="png">Download PNG</button>
-      <button class="button plain" type="button" id="svg">Download SVG</button>
-      <button class="button plain" type="button" id="link">Copy link</button>
-    </div>
-    <p id="said" class="soft" role="status"></p>
     <noscript><p>This tool needs JavaScript to draw.</p></noscript>
   </form>
 </main>
-<div class="sea"><footer class="wrap foot"><p>Your word stays in your browser. It is part of the link you copy, so anyone you send the link to can read it.</p></footer></div>
+<div class="sea"><footer class="wrap foot">
+  <p>Your word stays in your browser. It is part of the link you copy, so anyone you send the link to can read it.</p>
+  <!-- build:foot -->
+    <p><a href="https://github.com/cherenzac/cr8-maxx/tree/main/projects/night-press/">See the code for this page</a></p>
+    <!-- /build:foot -->
+</footer></div>
 <script src="../../assets/save.js"></script>
 <script src="press.js"></script>
 <script src="studio.js"></script>

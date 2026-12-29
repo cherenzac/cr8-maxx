@@ -30,8 +30,7 @@
     now = press.clean(settings);
     print.innerHTML = press.render(now);
     const f = press.FORMATS[now.format];
-    print.style.setProperty('--ratio', `${f.w}/${f.h}`);
-    print.classList.toggle('wide', f.w > f.h);
+    print.style.setProperty('--ratio', String(f.w / f.h));
     print.setAttribute('aria-label', `${press.PATTERNS[now.pattern].name} in ${press.INKS[now.inks].name.toLowerCase()}, made from "${now.word}"`);
   }
   function fill(settings) {

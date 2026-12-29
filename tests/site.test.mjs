@@ -10,7 +10,7 @@ test('every page matches the data files', () => {
   execFileSync(process.execPath, [join(root, 'scripts/build.mjs'), '--check']);
 });
 
-const pages = ['index.html', 'timeline/index.html', 'style/index.html', 'style/starter/index.html', ...readdirSync(join(root, 'projects')).map((name) => `projects/${name}/index.html`)];
+const pages = ['index.html', 'insights/index.html', 'timeline/index.html', 'style/index.html', 'style/starter/index.html', ...readdirSync(join(root, 'projects')).map((name) => `projects/${name}/index.html`)];
 for (const page of pages) {
   test(`${page}: local links point at files, and nothing loads from another site`, () => {
     const html = readFileSync(join(root, page), 'utf8');
@@ -69,5 +69,34 @@ test('text can be read in light and dark', async () => {
   for (const [mode, colors] of Object.entries({ light, dark })) {
     for (const [a, b] of pairs) assert.ok(contrast(colors[a], colors[b]) >= 4.5, `${a} on ${b} in ${mode} is ${contrast(colors[a], colors[b]).toFixed(2)}`);
     for (const back of ['--ground', '--surface']) assert.ok(contrast(colors['--edge'], colors[back]) >= 3, `--edge on ${back} in ${mode}`);
+  }
+});
+
+test('every insight has a lasting link, a source and few words', () => {
+  const log = readFileSync(join(root, 'CHANGELOG.md'), 'utf8');
+  const notes = JSON.parse(readFileSync(join(root, 'data/insights.json'), 'utf8'));
+  assert.equal(new Set(notes.map((n) => n.id)).size, notes.length, 'two insights share an id');
+  for (const note of notes) {
+    assert.match(note.id, /^[a-z0-9-]+$/);
+    assert.ok(note.short.length <= 110, `${note.id}: the short line is too long`);
+    assert.ok(note.text.join(' ').split(/\s+/).length <= 120, `${note.id} is over 120 words`);
+    assert.ok(note.seen.length, `${note.id} needs a page it came from`);
+    for (const path of note.seen) assert.ok(existsSync(join(root, path, 'index.html')), `${note.id} points at ${path}`);
+    assert.ok(log.includes(`## ${note.added}`), `${note.id} was added on ${note.added}, which is not in the changelog`);
+  }
+});
+
+test('nothing people read has a long dash', () => {
+  for (const file of [...pages, 'data/insights.json', 'data/ideas.json', 'data/projects.json', 'CHANGELOG.md']) {
+    assert.doesNotMatch(readFileSync(join(root, file), 'utf8'), /[\u2013\u2014]/, `${file} has a long dash`);
+  }
+});
+
+test('every tool keeps its result and main button before its settings', () => {
+  for (const page of pages) {
+    const html = readFileSync(join(root, page), 'utf8');
+    if (!html.includes('wrap bench')) continue;
+    const at = ['class="intro"', 'class="result"', 'class="button"', '<form'].map((part) => html.indexOf(part));
+    assert.ok(at.every((place, i) => place > 0 && (i === 0 || place > at[i - 1])), `${page} is out of order`);
   }
 });

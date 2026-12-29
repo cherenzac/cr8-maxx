@@ -13,16 +13,26 @@
 <body>
 <a class="skip" href="#controls">Skip to the controls</a>
 <div class="roof"><header class="wrap top">
-  <a class="name" href="../../">cr8-maxx</a>
-  <nav aria-label="Main"><a href="../../#projects">Projects</a><a href="../../#ideas">Ideas</a><a href="../../timeline/">Timeline</a><a href="../../style/">Style</a><a href="https://github.com/cherenzac/cr8-maxx/tree/main/projects/title-cards">Code</a></nav>
+  <!-- build:top -->
+    <a class="name" href="../../">cr8-maxx</a>
+    <nav aria-label="Main"><a href="../../#projects">Projects</a><a href="../../#ideas">Ideas</a><a href="../../insights/">Insights</a><a href="../../timeline/">Timeline</a><a href="../../style/">Style</a></nav>
+    <!-- /build:top -->
 </header></div>
-<main class="wrap desk">
-  <div class="bed"><div class="card" id="card" role="img" aria-label="Your card"></div></div>
-  <form id="controls" autocomplete="off">
-    <div class="intro">
-      <h1>Title Cards</h1>
-      <p>Set a headline with a Night Press print, sized for a slide, a video or a post.</p>
+<main id="main" class="wrap bench">
+  <div class="intro">
+    <h1>Title Cards</h1>
+    <p>Set a headline beside a two-ink print, sized for a slide, a video or a post.</p>
+  </div>
+  <div class="result">
+    <div class="sheet card" id="card" role="img" aria-label="Your card"></div>
+    <div class="actions">
+      <button class="button" type="button" id="png">Download PNG</button>
+      <button class="button plain" type="button" id="svg">Download SVG</button>
+      <button class="button plain" type="button" id="link">Copy link</button>
     </div>
+    <p id="said" class="soft" role="status"></p>
+  </div>
+  <form id="controls" autocomplete="off">
     <div class="field"><label for="title">Headline</label><textarea id="title" name="title" rows="2" maxlength="120"></textarea></div>
     <div class="field"><label for="small">Small line, if you want one</label><input id="small" name="small" type="text" maxlength="60"></div>
     <p id="left" class="soft" role="status"></p>
@@ -35,16 +45,15 @@
     </div>
     <fieldset><legend>Pattern</legend><div class="choices" id="pattern"></div></fieldset>
     <fieldset><legend>Inks</legend><div class="choices inks" id="inks"></div></fieldset>
-    <div class="actions">
-      <button class="button" type="button" id="png">Download PNG</button>
-      <button class="button plain" type="button" id="svg">Download SVG</button>
-      <button class="button plain" type="button" id="link">Copy link</button>
-    </div>
-    <p id="said" class="soft" role="status"></p>
     <noscript><p>This tool needs JavaScript to draw.</p></noscript>
   </form>
 </main>
-<div class="sea"><footer class="wrap foot"><p>Your words stay in your browser. They are part of the link you copy, so anyone you send the link to can read them.</p></footer></div>
+<div class="sea"><footer class="wrap foot">
+  <p>Your words stay in your browser. They are part of the link you copy, so anyone you send the link to can read them.</p>
+  <!-- build:foot -->
+    <p><a href="https://github.com/cherenzac/cr8-maxx/tree/main/projects/title-cards/">See the code for this page</a></p>
+    <!-- /build:foot -->
+</footer></div>
 <script src="../../assets/save.js"></script>
 <script src="../night-press/press.js"></script>
 <script src="../sign-shop/letters.js"></script>

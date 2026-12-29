@@ -20,7 +20,7 @@
     const [hour, minute] = at.toLocaleTimeString('en-GB', { timeZone: 'Pacific/Honolulu', hour: '2-digit', minute: '2-digit' }).split(':').map(Number);
     const time = hour + minute / 60;
     const light = time >= 6 && time < 9.5 ? 'morning' : time >= 9.5 && time < 16.75 ? 'day' : time >= 16.75 && time < 19 ? 'sunset' : 'night';
-    clock.textContent = `It is ${at.toLocaleTimeString('en-US', { timeZone: 'Pacific/Honolulu', hour: 'numeric', minute: '2-digit' })} in Hawaii.`;
+    clock.textContent = `This office is in Hawaii, where it is ${at.toLocaleTimeString('en-US', { timeZone: 'Pacific/Honolulu', hour: 'numeric', minute: '2-digit' })}.`;
     if (chosen) return;
     office.dataset.hour = light;
     picks.elements.light.value = light;

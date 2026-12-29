@@ -14,7 +14,6 @@ td{white-space:nowrap;font-variant-numeric:tabular-nums}
 .t1{font-size:var(--h1);font-weight:750;line-height:1.05}.t2{font-size:var(--h2);font-weight:750;line-height:1.1}.t3{font-size:var(--h3);font-weight:750}
 .parts{display:grid;gap:1.3rem}
 .row{display:flex;flex-wrap:wrap;gap:.6rem}
-legend{margin-bottom:.4rem}
 .lights{display:grid;grid-template-columns:repeat(2,1fr);gap:1.4rem}
 .lights li{display:grid;gap:.4rem}
 .lights img{width:100%;border-radius:var(--round)}
@@ -23,3 +22,4 @@ legend{margin-bottom:.4rem}
 .steps{list-style:decimal;padding-left:1.4rem}
 @media (max-width:1000px){.fields{grid-template-columns:repeat(3,1fr)}.fields div{min-height:11rem}}
 @media (max-width:760px){.scroll :is(td,thead th):nth-child(2){display:none}.two{grid-template-columns:minmax(0,1fr)}.fields{grid-template-columns:repeat(2,1fr)}.lights{grid-template-columns:minmax(0,1fr)}}
+.two .head code{white-space:nowrap}

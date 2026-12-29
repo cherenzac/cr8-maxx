@@ -11,19 +11,43 @@
 <link rel="stylesheet" href="starter.css">
 </head>
 <body>
-<a class="skip" href="#main">Skip to the tool</a>
+<a class="skip" href="#controls">Skip to the controls</a>
 <div class="roof"><header class="wrap top">
-  <a class="name" href="../../">cr8-maxx</a>
-  <nav aria-label="Main"><a href="../../#projects">Projects</a><a href="../../#ideas">Ideas</a><a href="../../timeline/">Timeline</a><a href="../../style/">Style</a><a href="https://github.com/cherenzac/cr8-maxx">Code</a></nav>
+  <!-- build:top -->
+    <a class="name" href="../../">cr8-maxx</a>
+    <nav aria-label="Main"><a href="../../#projects">Projects</a><a href="../../#ideas">Ideas</a><a href="../../insights/">Insights</a><a href="../../timeline/">Timeline</a><a href="../../style/">Style</a></nav>
+    <!-- /build:top -->
 </header></div>
-<main id="main" class="wrap starter">
-  <h1>Project name</h1>
-  <p>One sentence that says what this does.</p>
-  <div class="field"><label for="words">Words</label><input id="words" type="text" value="A real example"></div>
-  <p><button class="button" type="button" id="make">Name what happens</button></p>
-  <p id="said" class="soft" role="status"></p>
+<main id="main" class="wrap bench">
+  <div class="intro">
+    <h1>Project name</h1>
+    <p>One sentence that says what a person can make here.</p>
+  </div>
+  <div class="result">
+    <div class="sheet" id="sheet" role="img" aria-label="What you are making"></div>
+    <div class="actions">
+      <button class="button" type="button" id="svg">Download SVG</button>
+      <button class="button plain" type="button" id="link">Copy link</button>
+    </div>
+    <p id="said" class="soft" role="status"></p>
+  </div>
+  <form id="controls" autocomplete="off">
+    <div class="field"><label for="words">Words</label><input id="words" name="words" type="text" maxlength="24" value="A real example"></div>
+    <fieldset><legend>Color</legend><div class="choices">
+      <label><input type="radio" name="color" value="orange" checked><span>Orange</span></label>
+      <label><input type="radio" name="color" value="yellow"><span>Yellow</span></label>
+      <label><input type="radio" name="color" value="pool"><span>Pool</span></label>
+    </div></fieldset>
+    <noscript><p>This tool needs JavaScript to draw.</p></noscript>
+  </form>
 </main>
-<div class="sea"><footer class="wrap foot"><p>Say here what stays in the browser and what a link carries.</p></footer></div>
+<div class="sea"><footer class="wrap foot">
+  <p>Say here what stays in the browser and what a link carries.</p>
+  <!-- build:foot -->
+    <p><a href="https://github.com/cherenzac/cr8-maxx/tree/main/style/starter/">See the code for this page</a></p>
+    <!-- /build:foot -->
+</footer></div>
+<script src="../../assets/save.js"></script>
 <script src="starter.js"></script>
 </body>
 </html>

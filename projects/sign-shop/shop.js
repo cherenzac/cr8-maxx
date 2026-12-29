@@ -19,21 +19,23 @@
 
   function addLine(line) {
     const li = document.createElement('li');
-    const text = Object.assign(document.createElement('input'), { type: 'text', maxLength: 32, value: line.text, placeholder: 'Words' });
-    const far = Object.assign(document.createElement('input'), { type: 'text', maxLength: 8, value: line.far, placeholder: 'Distance' });
+    const text = Object.assign(document.createElement('input'), { type: 'text', maxLength: 32, value: line.text });
+    const far = Object.assign(document.createElement('input'), { type: 'text', maxLength: 8, value: line.far });
     const arrow = document.createElement('select');
     for (const [key, name] of Object.entries(shop.ARROWS)) arrow.add(new Option(name, key));
     arrow.value = line.arrow;
     const remove = Object.assign(document.createElement('button'), { type: 'button', textContent: '×' });
     remove.addEventListener('click', () => { const next = li.nextElementSibling || li.previousElementSibling; li.remove(); name(); show(); (next ? next.querySelector('input') : $('add')).focus(); });
-    li.append(text, far, arrow, remove);
+    const named = (word, box) => { const label = document.createElement('label'); label.append(Object.assign(document.createElement('span'), { textContent: word }), box); return label; };
+    li.append(named('Words', text), named('Distance', far), named('Arrow', arrow), remove);
     $('lines').append(li);
     return text;
   }
+  const parts = (li) => li.querySelectorAll('input, select, button'); // words, distance, arrow, remove
   function name() { // keep each line's labels and buttons right as lines come and go
     const rows = [...$('lines').children];
     rows.forEach((li, i) => {
-      const [text, far, arrow, remove] = li.children;
+      const [text, far, arrow, remove] = parts(li);
       text.setAttribute('aria-label', `Line ${i + 1}, words`);
       far.setAttribute('aria-label', `Line ${i + 1}, distance`);
       arrow.setAttribute('aria-label', `Line ${i + 1}, arrow`);
@@ -48,11 +50,13 @@
   const say = (text) => { $('said').textContent = text; };
   const read = () => ({
     ...Object.fromEntries(new FormData(form)),
-    lines: [...$('lines').children].map((li) => ({ text: li.children[0].value, far: li.children[1].value, arrow: li.children[2].value })),
+    lines: [...$('lines').children].map((li) => { const [text, far, arrow] = parts(li); return { text: text.value, far: far.value, arrow: arrow.value }; }),
   });
   function show() {
     now = shop.clean(read());
     $('sign').innerHTML = shop.render(now);
+    const box = $('sign').firstElementChild.viewBox.baseVal;
+    $('sign').style.setProperty('--ratio', String(box.width / box.height));
     $('sign').classList.toggle('bare', now.place === 'none');
     $('sign').setAttribute('aria-label', `A wooden sign that reads: ${now.lines.map((l) => [l.text, l.far, l.arrow === 'none' ? '' : `arrow ${l.arrow}`].filter(Boolean).join(', ')).join('; ')}`);
     say('');

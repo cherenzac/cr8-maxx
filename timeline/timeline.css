@@ -11,6 +11,9 @@
 .things li{display:grid;gap:.35rem;align-content:start}
 .things img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:var(--round);margin-bottom:.4rem}
 .things h4{margin:0;font-size:1.2rem;line-height:1.2}
+.when span{display:block;font-size:var(--h3);margin-top:.3rem}
+.group+.learned{margin:-.7rem 0 .4rem}
+.learned a{display:inline-flex;align-items:center;min-height:44px}
 .files{display:flex;flex-wrap:wrap;gap:0 1.1rem}
 .files a{min-height:44px;display:inline-flex;align-items:center}
 summary{cursor:pointer;font-weight:650;min-height:44px;display:list-item;padding-block:.6rem;width:fit-content}

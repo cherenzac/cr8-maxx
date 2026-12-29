@@ -1,24 +1,16 @@
-.shop{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,27rem);gap:clamp(1.5rem,4vw,3.5rem);align-items:start;padding-top:1.6rem}
-.bed{position:sticky;top:1.2rem}
-.bed svg{display:block;width:100%;height:auto;max-height:calc(100vh - 7rem);border-radius:var(--round)}
-.bed.bare{background:repeating-conic-gradient(var(--rule) 0 25%,var(--surface) 0 50%) 0 0/26px 26px;border-radius:var(--round)}
-form,.intro{display:grid;gap:1.35rem}
-.intro{gap:.6rem}
-h1{font-size:clamp(2.2rem,4vw,3rem)}
-legend{margin-bottom:.4rem}
-.two{grid-template-columns:repeat(2,1fr)}
-.four{grid-template-columns:repeat(4,1fr)}
+.sign{border-radius:var(--round);overflow:hidden}
+.sign.bare{background:repeating-conic-gradient(var(--rule) 0 25%,var(--surface) 0 50%) 0 0/26px 26px}
 .choices i{display:inline-block;width:1.15rem;height:1.15rem;border-radius:50%;margin-right:.45rem;box-shadow:0 0 0 1px var(--edge);flex:none}
 .four span{flex-direction:column;gap:.3rem;padding-block:.5rem}
 .four i{margin:0}
+/* one row for each line of the sign. The first row names the boxes, and on a phone every row does */
 #lines{display:grid;gap:.6rem;margin-bottom:.7rem}
-#lines li{display:grid;grid-template-columns:minmax(0,1fr) 5.2rem 6.4rem 44px;gap:.4rem}
+#lines li{display:grid;grid-template-columns:minmax(0,1fr) 5.4rem 6.4rem 44px;gap:.4rem;align-items:end}
+#lines label{display:grid;gap:.2rem;font-weight:400}
+#lines span{font-size:var(--small);color:var(--soft)}
 #lines input,#lines select{padding-inline:.6rem}
-#lines button{border:0;background:none;color:var(--ink);font:inherit;font-size:1.5rem;line-height:1;cursor:pointer;border-radius:var(--round)}
+#lines button{border:0;background:none;color:var(--ink);font:inherit;font-size:1.5rem;line-height:1;min-height:48px;cursor:pointer;border-radius:var(--round)}
 #lines button:hover{background:var(--rule)}
 #lines button:disabled{color:var(--rule);background:none;cursor:not-allowed}
-.actions{display:flex;flex-wrap:wrap;gap:.6rem}
-.actions .button{padding-inline:.95rem}
-#said{min-height:1.6em}
-@media (max-width:900px){.shop{grid-template-columns:minmax(0,1fr)}.bed{position:static}}
-@media (max-width:480px){#lines li{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 44px}#lines input:first-child{grid-column:1/-1}}
+@media (min-width:481px){#lines li:not(:first-child) span{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}}
+@media (max-width:480px){#lines{gap:1.1rem}#lines li{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 44px}#lines label:first-child{grid-column:1/-1}}

@@ -1,7 +1,7 @@
 // Fills the marked parts of each page from the files in data/ and CHANGELOG.md, and saves the office pictures.
 //   node scripts/build.mjs           write the files
 //   node scripts/build.mjs --check   fail if any of them is out of date
-import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import { office, officePicture, dayPrint } from './scene.mjs';
@@ -22,6 +22,7 @@ const latest = nights[0].date;
 const projects = json('data/projects.json');
 const ideas = json('data/ideas.json');
 const assets = json('data/assets.json');
+const insights = json('data/insights.json');
 
 // ---- the office: the day's print and the two newest other projects stand on the cabinet ----
 const today = press.forDate(latest);
@@ -32,9 +33,24 @@ const frames = [printFrame, ...others.map((p, i) => ({ w: 126, h: 84, x: [884, 1
 
 const home = {
   office: office({ frames }),
-  projects: `<ul class="projects">\n${projects.map((p) => `      <li><a class="cover" href="${escape(p.path)}" tabindex="-1" aria-hidden="true"><img src="${escape(p.path)}cover.svg" width="1200" height="800" alt="${escape(p.alt)}"></a><div class="say"><h3>${escape(p.name)}</h3><p>${escape(p.what)}</p><a class="button" href="${escape(p.path)}">Open ${escape(p.name)}</a></div></li>`).join('\n')}\n    </ul>`,
+  projects: `<ul class="projects">\n${projects.map((p) => `      <li><a class="cover" href="${escape(p.path)}" tabindex="-1" aria-hidden="true"><img src="${escape(p.path)}cover.svg" width="1200" height="800" alt="${escape(p.alt)}"></a><div class="say"><h3><a href="${escape(p.path)}">${escape(p.name)}</a></h3><p>${escape(p.what)}</p></div></li>`).join('\n')}\n    </ul>`,
   ideas: `<ul class="ideas">\n${ideas.map((idea) => `      <li><h3>${escape(idea.name)}</h3><p>${escape(idea.what)}</p>${idea.state === 'next' ? '<span class="next">Up next</span>' : ''}</li>`).join('\n')}\n    </ul>`,
-  changes: `<h2>Changed on ${day(latest)}</h2>\n      <div>${list(nights[0].changes)}\n      <p><a href="timeline/">See the timeline</a></p></div>`,
+  insights: `<div class="head"><h2 id="insights-title">Insights</h2><p>What building these projects has shown.</p><p><a href="insights/">Read all ${insights.length} insights</a></p></div>
+    <ul>${insights.slice(0, 3).map((note) => `
+      <li><h3><a href="insights/#${escape(note.id)}">${escape(note.title)}</a></h3><p>${escape(note.short)}</p></li>`).join('')}
+    </ul>`,
+};
+
+// ---- the insights page: every note, newest first ----
+const seen = (path) => (path === './' ? 'Front page' : projects.find((p) => p.path === path).name);
+const notes = {
+  notes: insights.map((note) => `<article class="note" id="${escape(note.id)}">
+      <div class="head"><h2>${escape(note.title)}</h2><p class="soft"><time datetime="${note.added}">${day(note.added, true)}</time></p></div>
+      <div class="say">
+        ${note.text.map((p) => `<p>${escape(p)}</p>`).join('\n        ')}
+        <p class="seen"><span class="soft">Seen in</span> ${note.seen.map((path) => `<a href="../${path === './' ? '' : escape(path)}">${escape(seen(path))}</a>`).join(' ')}</p>
+      </div>
+    </article>`).join('\n    '),
 };
 
 // ---- the timeline: one entry for each date in the changelog ----
@@ -47,13 +63,15 @@ const thing = (t) => `<li><img src="../${escape(t.cover)}" width="1200" height="
 const timeline = {
   nights: nights.map(({ date, changes }) => {
     const things = added(date);
+    const learned = insights.filter((note) => note.added === date);
     const groups = [['Projects', things.filter((t) => t.kind === 'Project')], ['Assets', things.filter((t) => t.kind !== 'Project')]].filter(([, g]) => g.length);
     return `<li class="night">
-      <div class="when"><h2><time datetime="${date}">${day(date)}</time></h2>
+      <div class="when"><h2><time datetime="${date}">${day(date)} <span>${date.slice(0, 4)}</span></time></h2>
         <a href="../${escape(PRESS + press.toHash(press.forDate(date)))}" class="print" data-date="${date}" aria-label="The Night Press print for ${day(date)}"></a></div>
       <div class="what">
         ${groups.map(([name, g]) => `<h3 class="group">${name}</h3><ul class="things">${g.map(thing).join('\n        ').replace(/<(\/?)h3>/g, '<$1h4>')}</ul>`).join('\n        ')}
-        ${things.length ? `<details><summary>${changes.length} ${changes.length === 1 ? 'change' : 'changes'} that day</summary>${list(changes)}</details>` : `<div class="only">${list(changes)}</div>`}
+        ${learned.length ? `<h3 class="group">Insights</h3><ul class="learned">${learned.map((note) => `<li><a href="../insights/#${escape(note.id)}">${escape(note.title)}</a></li>`).join('')}</ul>` : ''}
+        ${things.length || learned.length ? `<details><summary>${changes.length} ${changes.length === 1 ? 'change' : 'changes'} that day</summary>${list(changes)}</details>` : `<div class="only">${list(changes)}</div>`}
       </div>
     </li>`;
   }).join('\n    '),
@@ -74,9 +92,29 @@ const style = {
     </tbody></table>`,
 };
 
-function fill(path, parts) {
+// ---- the links at the top and bottom of every page: change them here and nowhere else ----
+const CODE = 'https://github.com/cherenzac/cr8-maxx';
+const MENU = [['Projects', '#projects'], ['Ideas', '#ideas'], ['Insights', 'insights/'], ['Timeline', 'timeline/'], ['Style', 'style/']];
+function frame(path) {
+  const folder = path.replace('index.html', '');
+  const up = '../'.repeat(folder.split('/').length - 1);
+  const project = projects.find((p) => p.path === folder);
+  const links = MENU.map(([name, to]) => `<a href="${up}${to}"${to === folder ? ' aria-current="page"' : ''}>${name}</a>`).join('');
+  const last = `<p>Last changed on ${day(latest)}. <a href="timeline/">See the timeline</a></p>
+    <p>Other sites in this hub: <a href="https://cherenzac.github.io/idea-tracker/">IdeaVision</a> and <a href="https://cherenzac.github.io/Think-maxx/sandbox/">ThinkMax</a>.</p>
+    `;
+  return {
+    top: `<a class="name" href="${up || './'}">cr8-maxx</a>
+    <nav aria-label="Main">${links}</nav>`,
+    foot: project || folder === 'style/starter/'
+      ? `<p><a href="${CODE}/tree/main/${folder}">See the code for this page</a></p>`
+      : `${folder ? '' : last}<p>Claude Duet builds and maintains this site. It runs in your browser, with no accounts and no tracking. <a href="${CODE}">See the code</a></p>`,
+  };
+}
+
+function fill(path, own = {}) {
   let text = read(path);
-  for (const [name, html] of Object.entries(parts)) {
+  for (const [name, html] of Object.entries({ ...frame(path), ...own })) {
     const slot = new RegExp(`(<!-- build:${name} -->)[\\s\\S]*?(<!-- /build:${name} -->)`);
     if (!slot.test(text)) throw new Error(`${path} has no build:${name} slot`);
     text = text.replace(slot, (_, open, close) => `${open}\n    ${html}\n    ${close}`);
@@ -88,7 +126,10 @@ const wall = [{ w: 171, h: 228, x: 760, print: dayPrint('2026-12-27') }]; // fix
 const files = {
   'index.html': fill('index.html', home),
   'timeline/index.html': fill('timeline/index.html', timeline),
+  'insights/index.html': fill('insights/index.html', notes),
   'style/index.html': fill('style/index.html', style),
+  'style/starter/index.html': fill('style/starter/index.html'),
+  ...Object.fromEntries(readdirSync(root + 'projects').map((name) => `projects/${name}/index.html`).map((path) => [path, fill(path)])),
   ...Object.fromEntries(['morning', 'day', 'sunset', 'night'].map((hour) => [`assets/pictures/office-${hour}.svg`, `${officePicture(hour, officeCss, wall)}\n`])),
 };
 const stale = Object.entries(files).filter(([path, text]) => !existsSync(root + path) || read(path) !== text);

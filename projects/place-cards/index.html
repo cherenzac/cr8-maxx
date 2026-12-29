@@ -13,37 +13,40 @@
 <body>
 <a class="skip" href="#main">Skip to the card</a>
 <div class="roof"><header class="wrap top">
-  <a class="name" href="../../">cr8-maxx</a>
-  <nav aria-label="Main"><a href="../../#projects">Projects</a><a href="../../#ideas">Ideas</a><a href="../../timeline/">Timeline</a><a href="../../style/">Style</a><a href="https://github.com/cherenzac/cr8-maxx/tree/main/projects/place-cards">Code</a></nav>
+  <!-- build:top -->
+    <a class="name" href="../../">cr8-maxx</a>
+    <nav aria-label="Main"><a href="../../#projects">Projects</a><a href="../../#ideas">Ideas</a><a href="../../insights/">Insights</a><a href="../../timeline/">Timeline</a><a href="../../style/">Style</a></nav>
+    <!-- /build:top -->
 </header></div>
 <main id="main">
-  <div class="wrap make" id="make">
-    <form id="controls" autocomplete="off">
-      <div class="intro">
-        <h1>Place Cards</h1>
-        <p>Make one link for each place. Open it there and it gives you one step at a time.</p>
-      </div>
-      <fieldset><legend>Start from an example</legend><div class="choices" id="examples"></div></fieldset>
-      <div class="field"><label for="place">Place</label><input id="place" name="place" type="text" maxlength="30" placeholder="Desk"></div>
-      <fieldset><legend>Quiet minutes before the first step</legend><div class="choices five" id="quiet"></div></fieldset>
-      <div class="field"><label for="steps">Steps, one on each line</label><textarea id="steps" name="steps" rows="7" aria-describedby="steps-help" placeholder="Open the laptop"></textarea><small id="steps-help">Up to 12. Put the easiest one first.</small></div>
-      <noscript><p>This tool needs JavaScript.</p></noscript>
-    </form>
-    <section class="preview" aria-labelledby="preview-title">
-      <h2 id="preview-title">Your card</h2>
-      <div class="sky small" id="preview" aria-hidden="true"></div>
+  <div class="wrap bench make" id="make">
+    <div class="intro">
+      <h1>Place Cards</h1>
+      <p>Make one link for each place. Open it there and it gives you one step at a time.</p>
+    </div>
+    <div class="result">
+      <div class="sheet sky small" id="preview" aria-hidden="true"></div>
       <div class="actions">
         <button class="button" type="button" id="go">Start now</button>
         <button class="button plain" type="button" id="link">Copy link</button>
       </div>
       <p id="said" class="soft" role="status"></p>
-      <h3>Put it where you need it</h3>
+    </div>
+    <div class="rest">
+      <form id="controls" autocomplete="off">
+        <fieldset><legend>Start from an example</legend><div class="choices" id="examples"></div></fieldset>
+        <div class="field"><label for="place">Place</label><input id="place" name="place" type="text" maxlength="30" placeholder="Desk"></div>
+        <fieldset><legend>Quiet minutes before the first step</legend><div class="choices five" id="quiet"></div></fieldset>
+        <div class="field"><label for="steps">Steps, one on each line</label><textarea id="steps" name="steps" rows="7" aria-describedby="steps-help" placeholder="Open the laptop"></textarea><small id="steps-help">Up to 12. Put the easiest one first.</small></div>
+        <noscript><p>This tool needs JavaScript.</p></noscript>
+      </form>
+      <h2>Put it where you need it</h2>
       <ul class="ways">
         <li><strong>Phone:</strong> press Start now, then choose Add to Home Screen in the browser menu.</li>
         <li><strong>Tag:</strong> copy the link onto an NFC tag with a tag-writing app, then tap it with your phone.</li>
         <li><strong>Computer:</strong> press Start now, then bookmark the page.</li>
       </ul>
-    </section>
+    </div>
   </div>
   <div class="run sky" id="run" hidden>
     <div class="now">
@@ -54,7 +57,12 @@
     <div class="moves"><div class="actions" id="moves"></div></div>
   </div>
 </main>
-<div class="sea" id="note"><footer class="wrap foot"><p>Your card is saved only in its link. Anyone you give the link to can read it.</p></footer></div>
+<div class="sea" id="note"><footer class="wrap foot">
+  <p>Your card is saved only in its link. Anyone you give the link to can read it.</p>
+  <!-- build:foot -->
+    <p><a href="https://github.com/cherenzac/cr8-maxx/tree/main/projects/place-cards/">See the code for this page</a></p>
+    <!-- /build:foot -->
+</footer></div>
 <script src="../../assets/save.js"></script>
 <script src="cards.js"></script>
 <script src="run.js"></script>
