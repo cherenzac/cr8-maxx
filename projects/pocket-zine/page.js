@@ -33,7 +33,7 @@
     $('sheet').style.setProperty('--ratio', String(w / h));
     $('sheet').setAttribute('aria-label', `The sheet to print, with eight pages. The cover reads: ${now.pages[0] || 'nothing yet'}`);
     $('spreads').replaceChildren(...zine.spreads(now).map(({ pages, svg }) => {
-      const picture = make('div', { role: 'img', ariaLabel: pages.map((p) => now.pages[p - 1] || 'Empty page').join('. ') });
+      const picture = make('div', { role: 'img', ariaLabel: pages.map((p) => now.pages[p - 1] || 'Empty page').join(' ') });
       picture.innerHTML = svg;
       return make('li', {}, picture, make('span', { className: 'soft', textContent: label(pages) }));
     }));
