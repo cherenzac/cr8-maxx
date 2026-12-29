@@ -1,5 +1,12 @@
 [
   {
+    "name": "Quilt Blocks",
+    "path": "projects/quilt-blocks/",
+    "what": "Design one patchwork square and see it repeated across a whole quilt. You get a picture and a list of the pieces to cut.",
+    "alt": "Two patchwork quilts hanging on a line in front of green hills",
+    "added": "2026-12-28"
+  },
+  {
     "name": "Card Stack",
     "path": "projects/card-stack/",
     "what": "Paste in the notes and links you saved. It shows you five a day, and you keep each one or let it go.",

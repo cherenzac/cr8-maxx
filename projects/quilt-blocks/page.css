@@ -1,0 +1,51 @@
+.quilt{border-radius:2px;box-shadow:7px 9px 0 rgba(11,79,125,.16)}
+.quilt svg{border-radius:2px}
+form .button{justify-self:start}
+form :is(.starts,.sets){margin-bottom:.7rem}
+/* the block to draw on, beside its fabrics */
+.design{display:grid;grid-template-columns:minmax(0,15rem) minmax(0,1fr);gap:1rem;align-items:start}
+#block svg{display:block;width:100%;height:auto;border-radius:3px;box-shadow:0 0 0 1px var(--edge);touch-action:manipulation;overflow:visible}
+#block path{cursor:pointer;stroke:#1d1f26;stroke-opacity:.35;stroke-width:.04;outline:none}
+#block path:hover{stroke-opacity:1;stroke-width:.08}
+#block .ring{pointer-events:none;fill:none;stroke-opacity:1}
+#block .ring.wide{stroke:#fff;stroke-width:.34}
+#block .ring.thin{stroke:#0b4f7d;stroke-width:.17}
+.tools{display:grid;gap:.6rem}
+.tools .soft{font-size:var(--small);line-height:1.4}
+.choices.paint{grid-template-columns:repeat(2,minmax(0,1fr))}
+.paint label:last-child{grid-column:1/-1}
+.paint i,.sets i,.dot{display:inline-block;flex:none;box-shadow:0 0 0 1px var(--edge)}
+.paint i{width:1.5rem;height:1.5rem;border-radius:3px;margin-right:.45rem}
+.paint .cut{background:linear-gradient(to bottom right,var(--surface) calc(50% - 1px),var(--ink) calc(50% - 1px) calc(50% + 1px),var(--surface) calc(50% + 1px))}
+.tick{display:flex;align-items:center;gap:.6rem;min-height:44px;font-weight:500;margin-top:.5rem}
+.starts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem}
+.starts button{display:grid;gap:.4rem;align-content:start;padding:.5rem;border:0;border-radius:var(--round);background:var(--surface);box-shadow:inset 0 0 0 1px var(--rule);color:var(--ink);font:inherit;font-size:var(--small);line-height:1.15;cursor:pointer}
+.starts button:hover{box-shadow:inset 0 0 0 2px var(--edge)}
+.starts button[aria-pressed=true]{background:var(--mark);color:var(--on-mark);box-shadow:none;font-weight:700}
+.starts svg{display:block;width:100%;border-radius:2px}
+.sets span{flex-direction:column;gap:.35rem;padding:.55rem .3rem;font-size:var(--small)}
+.sets i{width:64px;height:24px;border-radius:2px}
+.own{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.5rem}
+.own label{display:grid;gap:.25rem;font-weight:500;font-size:var(--small)}
+input[type=color]{width:100%;height:44px;padding:3px;border:1.5px solid var(--edge);border-radius:var(--round);background:var(--surface);cursor:pointer}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem}
+/* the cutting list */
+.list ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:1.8rem clamp(1.4rem,3vw,2.4rem);margin-bottom:1.6rem}
+.list #cuts>li{display:grid;gap:.7rem;align-content:start}
+.list #cuts ul{grid-template-columns:minmax(0,1fr);gap:.7rem;margin:0}
+.cloth{height:4.6rem;border-radius:var(--round);overflow:hidden;box-shadow:0 0 0 1px var(--rule)}
+.cloth svg{display:block;width:100%;height:100%}
+.cloth+h3{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.2rem 1rem}
+.list b{display:block}
+.list p+p{margin-top:.6rem}
+@media (max-width:480px){.design{grid-template-columns:minmax(0,1fr)}#block{max-width:17rem;width:100%;justify-self:center}.choices.paint{grid-template-columns:repeat(5,minmax(0,1fr))}.paint label:last-child{grid-column:auto}.paint span{flex-direction:column;gap:.25rem;padding:.4rem .2rem}.paint i{margin:0}}
+@media (max-width:900px){.list{padding-top:2.4rem}}
+@media print{
+  @page{margin:11mm}
+  :root{--ground:#fff;--surface:#fff;--ink:#000;--soft:#333;--rule:#bbb}
+  .roof,.skip,.sea,.bench .intro,.bench form,.actions,#said{display:none!important}
+  .bench{display:block;padding:0}.result{position:static;border:0;margin:0;padding:0}
+  .quilt{width:auto;height:62mm;box-shadow:none;margin:0 auto;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  .list{padding-top:5mm;font-size:9.5pt;line-height:1.35}.list h2{font-size:16pt}.list h3{font-size:11.5pt}.list ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:5mm 8mm;margin-bottom:5mm}.list #cuts ul{gap:1.6mm}.list #cuts>li{gap:1.6mm}
+  .cloth{height:8mm;print-color-adjust:exact;-webkit-print-color-adjust:exact}#cuts>li{break-inside:avoid}
+}

@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; base-uri 'none'; form-action 'none'">
+<title>Quilt Blocks: design a quilt and its cutting list</title>
+<meta name="description" content="Design one patchwork square, see it repeated across a whole quilt, and get the list of pieces to cut.">
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="page.css">
+</head>
+<body>
+<a class="skip" href="#controls">Skip to the block</a>
+<div class="roof"><header class="wrap top">
+  <!-- build:top -->
+    <a class="name" href="../../">cr8-maxx</a>
+    <nav aria-label="Main"><a href="../../#projects">Projects</a><a href="../../#ideas">Ideas</a><a href="../../insights/">Insights</a><a href="../../timeline/">Timeline</a><a href="../../style/">Style</a></nav>
+    <!-- /build:top -->
+</header></div>
+<main id="main">
+<div class="wrap bench">
+  <div class="intro">
+    <h1>Quilt Blocks</h1>
+    <p>Design one patchwork square and see it repeated across a whole quilt. You get a picture and a list of the pieces to cut.</p>
+  </div>
+  <div class="result">
+    <div class="sheet quilt" id="quilt" role="img" aria-label="Your quilt"></div>
+    <div class="actions">
+      <button class="button" type="button" id="png">Download PNG</button>
+      <button class="button plain" type="button" id="print">Print cutting list</button>
+      <button class="button plain" type="button" id="link">Copy link</button>
+    </div>
+    <p id="said" class="soft" role="status"></p>
+  </div>
+  <form id="controls" autocomplete="off">
+    <fieldset>
+      <legend>Your block</legend>
+      <div class="design">
+        <div id="block" role="group" aria-label="Your block" aria-describedby="how"></div>
+        <div class="tools">
+          <div class="choices paint" id="tool"></div>
+          <p id="how" class="soft">Pick a fabric, then tap a patch. Cut splits a patch corner to corner, and a second tap turns the cut.</p>
+        </div>
+      </div>
+      <label class="tick"><input type="checkbox" id="all" checked> Change all four sides together</label>
+    </fieldset>
+    <fieldset><legend>Start from a block</legend><div class="starts" id="starts"></div><button class="button plain" type="button" id="surprise">Surprise me</button></fieldset>
+    <fieldset><legend>Colors</legend><div class="choices sets" id="palette"></div>
+      <div class="own" id="own"></div></fieldset>
+    <fieldset><legend>Fabric</legend><div class="choices two">
+      <label><input type="radio" name="prints" value="yes"><span>Small prints</span></label>
+      <label><input type="radio" name="prints" value="no"><span>Plain colors</span></label>
+    </div></fieldset>
+    <fieldset><legend>Layout</legend><div class="choices two" id="layout"></div></fieldset>
+    <div class="pair">
+      <div class="field"><label for="across">Blocks across</label><input id="across" name="across" type="number" inputmode="numeric" min="1" max="12"></div>
+      <div class="field"><label for="down">Blocks down</label><input id="down" name="down" type="number" inputmode="numeric" min="1" max="12"></div>
+    </div>
+    <fieldset><legend>Block size</legend><div class="choices" id="patch"></div></fieldset>
+    <fieldset><legend>Border</legend><div class="choices" id="border"></div></fieldset>
+    <noscript><p>This tool needs JavaScript to draw.</p></noscript>
+  </form>
+</div>
+<section class="wrap block list" aria-labelledby="list-title">
+  <div class="head"><h2 id="list-title">Cutting list</h2><p id="sum"></p></div>
+  <ul id="cuts"></ul>
+  <p id="back"></p>
+  <p class="soft">Sizes are in inches and include a quarter-inch seam on every side. Yards are for fabric with 40 usable inches of width, with a tenth extra for mistakes.</p>
+</section>
+</main>
+<div class="sea"><footer class="wrap foot">
+  <p>Your quilt stays in your browser. The link you copy holds its colors, block and size, so anyone who opens it sees the same quilt.</p>
+  <!-- build:foot -->
+    <p><a href="https://github.com/cherenzac/cr8-maxx/tree/main/projects/quilt-blocks/">See the code for this page</a></p>
+    <!-- /build:foot -->
+</footer></div>
+<script src="../../assets/save.js"></script>
+<script src="quilt.js"></script>
+<script src="page.js"></script>
+</body>
+</html>

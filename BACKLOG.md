@@ -4,8 +4,6 @@ New projects come from `data/ideas.json`, which the front page shows. A nightly 
 or something better that turned up while working. Finished items leave this list and go in the changelog.
 
 - January 1: the five checks from the style guide on every page, instead of a new project.
-- Quilt Blocks, first night: choose a block, set its colors and see it repeated across a quilt. Start from `style/starter/`, so the quilt stays in view.
-- Quilt Blocks, second night: quilt size in inches, and a cutting list that adds up the fabric.
 - Hub Map, first night: a drawn map of the projects here and in the two sites next door, read from a data file checked into this repository.
 - Topic Board, first night: tags you can move around a board, each with a name, a color and a link, kept in the browser.
 - Place Cards: let a step carry its own timer, written as "Stretch (5 min)".

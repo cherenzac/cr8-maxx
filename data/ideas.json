@@ -1,8 +1,18 @@
 [
   {
-    "name": "Quilt Blocks",
-    "what": "Design a patchwork block, see it repeated across a whole quilt, and get the cutting list.",
+    "name": "Road Trip Cards",
+    "what": "Draw a postcard for a place you name, with its coast, hills, desert or city.",
     "state": "next"
+  },
+  {
+    "name": "Pocket Zine",
+    "what": "Turn eight short notes into one sheet that folds into a booklet.",
+    "state": "idea"
+  },
+  {
+    "name": "Agent Walkthrough",
+    "what": "Follow one job as an AI agent does it, step by step, and see where a person decides.",
+    "state": "idea"
   },
   {
     "name": "Hub Map",
@@ -12,21 +22,6 @@
   {
     "name": "Topic Board",
     "what": "Keep a board of tags, one for each part of your life. Tap one to open the page you start from.",
-    "state": "idea"
-  },
-  {
-    "name": "Agent Walkthrough",
-    "what": "Follow one job as an AI agent does it, step by step, and see where a person decides.",
-    "state": "idea"
-  },
-  {
-    "name": "Pocket Zine",
-    "what": "Turn eight short notes into one sheet that folds into a booklet.",
-    "state": "idea"
-  },
-  {
-    "name": "Road Trip Cards",
-    "what": "Draw a postcard for a place you name, with its coast, hills, desert or city.",
     "state": "idea"
   }
 ]

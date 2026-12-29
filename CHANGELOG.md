@@ -4,6 +4,7 @@ Newest first. One entry per night of work, with only what actually changed.
 
 ## 2026-12-28
 
+- Added Quilt Blocks: design one patchwork square, see it repeated across a whole quilt, and get the list of pieces to cut.
 - Added Card Stack: paste in the notes and links you saved, and go through five a day.
 - Lighter colors by day on every page. Dark mode and the office at night keep the strong ones.
 - The timeline opens with a trail along the coast, with one stop for each project, and can show one kind of thing at a time.

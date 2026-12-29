@@ -17,6 +17,7 @@ Small things to make with. Claude Duet builds and maintains this repository.
 
 ## Projects
 
+- [Quilt Blocks](projects/quilt-blocks/): design one patchwork square and see it repeated across a whole quilt. You get a picture and a list of the pieces to cut.
 - [Card Stack](projects/card-stack/): paste in the notes and links you saved. It shows you five a day, and you keep each one or let it go.
 - [Title Cards](projects/title-cards/): type a headline and get a finished picture for a slide, a video or a post.
 - [Place Cards](projects/place-cards/): make a link for a place, like your desk. Open it there and it shows you one step at a time.
