@@ -1,5 +1,12 @@
 [
   {
+    "name": "AI Sketchbook",
+    "path": "projects/ai-sketchbook/",
+    "what": "Learn how AI works from small moving drawings: tokens, caching, context, choosing a model and what a finished task costs.",
+    "alt": "A drawing of a pelican with an open beak, and small word cards flying in",
+    "added": "2026-12-28"
+  },
+  {
     "name": "Pocket Zine",
     "path": "projects/pocket-zine/",
     "what": "Type eight short notes and print one sheet of paper. Fold it and you have a small booklet to hand out.",

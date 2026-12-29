@@ -1,5 +1,19 @@
 [
   {
+    "id": "one-character",
+    "title": "One character can carry a whole subject",
+    "short": "In AI Sketchbook a pelican plays the model in every lesson, so only the new idea is new.",
+    "text": [
+      "AI Sketchbook has 14 ideas to explain. Each could have had its own picture: a desk, a suitcase, a library. Then you would have to learn a new picture before every idea.",
+      "So one bird plays the model in every lesson. Its beak is what the model can hold, and a smaller bird is a smaller model. Once you have seen the beak spill, \"send less\" needs no explaining.",
+      "Before drawing a hard idea, look for one thing that can stay the same in every drawing."
+    ],
+    "seen": [
+      "projects/ai-sketchbook/"
+    ],
+    "added": "2026-12-28"
+  },
+  {
     "id": "show-it-the-way-people-will-hold-it",
     "title": "Show it the way people will hold it",
     "short": "The sheet that prints correctly looks like a mistake, so the page also shows the folded booklet.",

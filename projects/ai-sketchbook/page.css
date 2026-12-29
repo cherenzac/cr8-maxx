@@ -1,0 +1,128 @@
+/* ---- the drawing ---- */
+.paper{border-radius:var(--round);overflow:hidden;box-shadow:0 0 0 1.5px var(--edge)}
+.sk{display:block;width:100%;height:auto;background:var(--sk-paper)}
+.live .s{display:none}
+.live .s.on{display:inline}
+.s[data-until]{display:none} /* without a script the finished drawing shows */
+.live .s[data-until].on{display:inline}
+.part{transition:opacity .2s}
+.pick .part{opacity:.22}.pick .part.now{opacity:1}
+@media (prefers-reduced-motion:no-preference){
+  .s.new .l{animation:draw .9s var(--w,0s) ease-out backwards}
+  .s.new :is(.f,.t,circle){animation:show .35s calc(var(--w,0s) + .3s) ease-out backwards}
+  .s.new.still *{animation:none}
+  .s.on .drop{animation:drop .6s calc(var(--w,0s) + .2s) ease-in backwards}
+  .s .blink{animation:blink 5s 2s infinite;transform-box:fill-box;transform-origin:center}
+  .s .fly{animation:fly 3.4s ease-in-out infinite alternate}
+  .s:nth-of-type(even) .fly{animation-duration:4.3s}
+}
+@keyframes draw{0%{stroke-dasharray:1;stroke-dashoffset:1;opacity:0}8%{opacity:1}100%{stroke-dasharray:1;stroke-dashoffset:0}}
+@keyframes show{from{opacity:0}}
+@keyframes drop{from{transform:translateY(-70px);opacity:0}}
+@keyframes blink{0%,95%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+@keyframes fly{from{transform:translateY(0)}to{transform:translateY(12px)}}
+
+/* ---- a lesson: the sketch beside its words, all on one screen ---- */
+.opening{display:grid;gap:1.2rem;padding-top:1.6rem}
+.where{display:flex;flex-wrap:wrap;gap:0 1rem}
+.where a{font-weight:700}
+.opening h1{font-size:clamp(2.1rem,4vw,3.2rem)}
+.short{font-size:1.25rem;font-weight:500;line-height:1.4}
+.player{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,22rem);gap:1.2rem clamp(1.5rem,3vw,2.6rem);align-items:center}
+.player .paper{width:min(100%,calc((100vh - 21rem)*1.54));min-width:min(100%,34rem);justify-self:end}
+.talk{display:grid;gap:1.2rem;align-content:center}
+.steps{display:grid;gap:.8rem;list-style:decimal;padding-left:1.3em}
+.ready .steps{display:grid;list-style:none;padding:0}
+.ready .steps li{grid-area:1/1;visibility:hidden;font-size:1.3rem;line-height:1.42;font-weight:500}
+.ready .steps li.now{visibility:visible}
+.turn .button{min-width:6.5rem}
+.turn,.keep{align-items:center}
+.turn[hidden],.keep[hidden]{display:none}
+@media (max-width:900px){
+  .player{grid-template-columns:minmax(0,1fr);gap:1rem}
+  .player .paper{margin-inline:calc(-1*var(--gutter));width:auto;min-width:0;justify-self:stretch;border-radius:0}
+  .ready .steps li{font-size:1.15rem}
+  .turn .button{flex:1}
+}
+.reading{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(2rem,4vw,3rem) clamp(2rem,5vw,4.5rem);padding-top:var(--gap-xl);align-items:start}
+.reading section{display:grid;gap:.8rem}
+.reading h2{font-size:1.55rem}
+.do{list-style:disc;padding-left:1.2em;display:grid;gap:.5rem}
+.do li::marker{color:var(--act)}
+.slip p{font-size:1.15rem;font-weight:500}
+dl{margin:0}dt{font-weight:750}dd{margin:0}
+.reading dl{display:grid;gap:.8rem}
+.reading dl div:target{background:var(--mark);color:var(--on-mark);box-shadow:0 0 0 .5rem var(--mark);border-radius:2px}
+summary{cursor:pointer;font-weight:700;min-height:44px;display:inline-flex;align-items:center;text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:1px}
+.sources{display:grid;gap:.4rem}
+@media (max-width:760px){.reading{grid-template-columns:minmax(0,1fr)}}
+
+/* ---- the sums ---- */
+.reading .try{grid-column:1/-1;background:var(--surface);border-radius:var(--round);box-shadow:0 0 0 1px var(--rule);padding:clamp(1.1rem,3vw,2rem);gap:1.2rem}
+.reading .try[hidden]{display:none}
+.sum{display:grid;grid-template-columns:minmax(0,20rem) minmax(0,1fr);gap:1.4rem clamp(1.5rem,4vw,3.5rem);align-items:start}
+.sum form{display:grid;gap:1rem}
+.sum output{font-weight:750}
+.sum .row{display:flex;justify-content:space-between;gap:1rem}
+.tick{display:flex;gap:.7rem;align-items:center;font-weight:500;min-height:44px}
+.answer{display:grid;gap:1.1rem}
+.answer .say{font-size:1.3rem;font-weight:600;line-height:1.35}
+.bars{display:grid;gap:.9rem}
+.bars .row{align-items:baseline}
+.bars b{font-weight:750;font-variant-numeric:tabular-nums}
+.bar{height:26px;margin-top:.25rem;position:relative}
+.bar i{position:absolute;inset:0 auto 0 var(--from,0%);width:var(--wide);min-width:3px;border:2.5px solid var(--sk-pen);border-radius:4px;background:var(--fill)}
+@media (prefers-reduced-motion:no-preference){.bar i{transition:width .3s,left .3s}}
+.pieces{display:flex;flex-wrap:wrap;gap:.3rem;min-height:2.4rem}
+.pieces span{padding:.15rem .45rem;border:2px solid var(--sk-pen);border-radius:4px;color:var(--sk-word);font-weight:600;white-space:pre}
+.partlist{display:flex;flex-wrap:wrap;gap:.5rem}
+.partlist button{font:inherit;font-weight:600;color:inherit;min-height:44px;padding:.35rem .9rem;border:0;border-radius:var(--round);background:none;box-shadow:inset 0 0 0 1.5px var(--edge);cursor:pointer}
+.partlist button[aria-pressed=true]{background:var(--mark);color:var(--on-mark);box-shadow:none}
+.system{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:1.4rem clamp(1.5rem,3vw,2.5rem);align-items:start}
+.system .answer{min-height:11rem;align-content:start}
+@media (max-width:760px){.sum,.system{grid-template-columns:minmax(0,1fr)}.sum .answer{order:-1}.system .answer{min-height:9rem}}
+
+.onward{padding-top:var(--gap-xl);display:grid;gap:1.2rem}
+.onward p{display:flex;flex-wrap:wrap;gap:.4rem 1.6rem}
+.next{display:grid;grid-template-columns:minmax(0,17rem) minmax(0,1fr);gap:1.4rem;align-items:center;text-decoration:none;max-width:46rem}
+.next:not(:has(img)){grid-template-columns:1fr}
+.next img{border-radius:var(--round);box-shadow:0 0 0 1.5px var(--edge)}
+.next>span{display:grid;gap:.2rem}
+.next b{font-size:1.6rem;line-height:1.12;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:.18em}
+@media (max-width:560px){.next{grid-template-columns:minmax(0,7.5rem) minmax(0,1fr);gap:1rem}.next b{font-size:1.3rem}}
+
+/* ---- the first page ---- */
+.hello{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:1.6rem clamp(1.5rem,4vw,4rem);align-items:center;padding-top:2rem}
+.hello h1{font-size:clamp(2.6rem,5.4vw,4.2rem)}
+.hello .intro{gap:1rem}
+.hello .short{font-size:1.4rem}
+@media (max-width:900px){
+  .hello{grid-template-columns:minmax(0,1fr);padding-top:1.4rem;gap:1rem}
+  .hello .intro{display:contents}.hello .intro>*{order:2}.hello :is(h1,.short){order:0}
+  .hello .paper{order:1;margin-inline:calc(-1*var(--gutter));border-radius:0}
+}
+.parts{display:grid;gap:clamp(2.4rem,5vw,3.8rem);padding-top:var(--gap-xl)}
+.parts .head{margin-bottom:1.1rem;gap:.2rem}
+.parts ol{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.6rem 1.4rem}
+.parts li a{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.4rem .55rem;text-decoration:none;font-size:1.2rem;line-height:1.15}
+.parts li img{grid-column:1/-1;margin-bottom:.3rem;border-radius:var(--round);box-shadow:0 0 0 1.5px var(--edge)}
+.parts li a b{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}
+.parts li a:hover b{text-decoration-thickness:2px}
+.parts li a:hover img{box-shadow:0 0 0 3px var(--act)}
+.parts .n{font-weight:750;min-width:1.1em}
+.parts .line{grid-column:1/-1;font-size:var(--text);line-height:1.4}
+.parts .seen .n::after{content:" ✓"}
+.parts .later{aspect-ratio:800/520;align-self:start;border:1.5px dashed var(--edge);border-radius:var(--round);padding:.9rem 1rem;display:grid;gap:.3rem;align-content:center}
+.parts .later b{font-size:1.2rem;line-height:1.15}
+.parts .later :is(p,span){line-height:1.35;font-size:var(--small)}
+@media (max-width:1000px){.parts ol{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:480px){
+  .parts ol{grid-template-columns:minmax(0,1fr);gap:1.2rem}
+  .parts li a{grid-template:"img n b" auto "img line line" 1fr / 7.5rem auto minmax(0,1fr);column-gap:.6rem}
+  .parts li img{grid-area:img;margin:0}.parts .n{grid-area:n}.parts li a b{grid-area:b}.parts .line{grid-area:line;font-size:var(--small)}
+  .parts .later{aspect-ratio:auto}
+}
+.find{max-width:22rem}.find[hidden]{display:none}
+.words dl{columns:3 18rem;column-gap:2.6rem}
+.words dl div{break-inside:avoid;padding-bottom:1.1rem}
+.words dl div[hidden]{display:none}

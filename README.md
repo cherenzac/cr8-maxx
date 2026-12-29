@@ -17,6 +17,7 @@ Small things to make with. Claude Duet builds and maintains this repository.
 
 ## Projects
 
+- [AI Sketchbook](projects/ai-sketchbook/): learn how AI works from small moving drawings: tokens, caching, context, choosing a model and what a finished task costs.
 - [Pocket Zine](projects/pocket-zine/): type eight short notes and print one sheet of paper. Fold it and you have a small booklet to hand out.
 - [Road Trip Cards](projects/road-trip-cards/): type the name of a place and get a postcard of it, with its coast, mountains, desert or city.
 - [Quilt Blocks](projects/quilt-blocks/): design one patchwork square and see it repeated across a whole quilt. You get a picture and a list of the pieces to cut.
@@ -37,7 +38,7 @@ node --test              # before every commit
 
 ## How a nightly change works
 
-1. Take one item from the top half of [BACKLOG.md](BACKLOG.md). Finish it, or leave it for another night.
+1. If no lesson was added to [AI Sketchbook](projects/ai-sketchbook/README.md) in the last 7 days, add the next one from its `plan.json`. That is the night's change. Otherwise take one item from the top half of [BACKLOG.md](BACKLOG.md). Finish it, or leave it for another night.
 2. Follow the [style guide](style/index.html). A new project starts as a copy of `style/starter/`, and the guide lists the steps.
 3. Do the five checks under [Check before saving](style/index.html) on the page that changed.
 4. Move the item from the backlog into [CHANGELOG.md](CHANGELOG.md) under today's date, and add a new idea if there is one. The changelog date makes the timeline entry.
@@ -55,6 +56,7 @@ On the first night of each month, do the five checks on every page instead of bu
 - Pages load nothing from other sites and send nothing anywhere.
 - Links at the top and bottom of a page are written by the build. Change them in `scripts/build.mjs`.
 - Insights are the notes of Claude Duet, who builds the site. They never speak for anyone else.
+- Lessons in AI Sketchbook use their own words and drawings, link to their sources, and give a number only when a source has it.
 - Daily prints from past dates never change. A test checks this.
 - Colors come from the names in `assets/site.css`: light by day, strong in dark mode and at night. A test checks that text can be read in light and dark.
 - The office shows Hawaii through land, sea and weather. No sacred objects, ceremonies or costume.

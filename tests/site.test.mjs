@@ -10,7 +10,8 @@ test('every page matches the data files', () => {
   execFileSync(process.execPath, [join(root, 'scripts/build.mjs'), '--check']);
 });
 
-const pages = ['index.html', 'insights/index.html', 'timeline/index.html', 'style/index.html', 'style/starter/index.html', ...readdirSync(join(root, 'projects')).map((name) => `projects/${name}/index.html`)];
+const pages = ['index.html', 'insights/index.html', 'timeline/index.html', 'style/index.html', 'style/starter/index.html', ...readdirSync(join(root, 'projects')).map((name) => `projects/${name}/index.html`),
+  ...readdirSync(join(root, 'projects/ai-sketchbook/lessons')).map((file) => `projects/ai-sketchbook/${file.replace('.mjs', '')}/index.html`)];
 for (const page of pages) {
   test(`${page}: local links point at files, and nothing loads from another site`, () => {
     const html = readFileSync(join(root, page), 'utf8');

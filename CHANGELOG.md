@@ -4,6 +4,8 @@ Newest first. One entry per night of work, with only what actually changed.
 
 ## 2026-12-28
 
+- Added AI Sketchbook: 14 short lessons on how AI works, each with a sketch that draws itself, from tokens to a whole system.
+- AI Sketchbook has a word list, eight things to try with your own numbers, and a picture of each lesson to save and share.
 - Added Pocket Zine: type eight short notes, print one sheet of paper and fold it into a booklet.
 - Added Road Trip Cards: type the name of a place and get a postcard of it, in six kinds of scenery and four times of day.
 - Added Quilt Blocks: design one patchwork square, see it repeated across a whole quilt, and get the list of pieces to cut.

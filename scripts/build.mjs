@@ -1,12 +1,14 @@
 // Fills the marked parts of each page from the files in data/ and CHANGELOG.md, and saves the office pictures.
 //   node scripts/build.mjs           write the files
 //   node scripts/build.mjs --check   fail if any of them is out of date
-import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { dirname } from 'node:path';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import { office, officePicture, dayPrint } from './scene.mjs';
 import { trail } from './trail.mjs';
 import { contrast, tokens } from './colors.mjs';
+import { lessons, pages } from '../projects/ai-sketchbook/pages.mjs';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const read = (path) => readFileSync(root + path, 'utf8');
@@ -55,8 +57,11 @@ const notes = {
 };
 
 // ---- the timeline: one entry for each date in the changelog ----
+// A lesson added to AI Sketchbook after the project itself opened gets its own place.
+const SKETCHBOOK = 'projects/ai-sketchbook/';
 const added = (date) => [
   ...projects.filter((p) => p.added === date).map((p) => ({ ...p, kind: 'Project', cover: `${p.path}cover.svg` })),
+  ...lessons.filter((l) => l.added === date && l.added !== projects.find((p) => p.path === SKETCHBOOK).added).map((l) => ({ kind: 'Lesson', name: l.title, path: `${SKETCHBOOK}${l.slug}/`, what: l.short, alt: l.label, cover: `${SKETCHBOOK}sketches/${l.slug}.svg` })),
   ...assets.filter((a) => a.added === date).map((a) => ({ cover: a.path, ...a })),
 ];
 const thing = (t) => `<li><img src="../${escape(t.cover)}" width="1200" height="800" loading="lazy" alt="${escape(t.alt)}">
@@ -73,12 +78,12 @@ const timeline = {
   nights: nights.map(({ date, changes }) => {
     const things = added(date);
     const learned = insights.filter((note) => note.added === date);
-    const groups = [['Projects', things.filter((t) => t.kind === 'Project')], ['Assets', things.filter((t) => t.kind !== 'Project')]].filter(([, g]) => g.length);
-    return `<li class="night" data-has="${[groups.some(([name]) => name === 'Projects') && 'projects', learned.length && 'insights', groups.some(([name]) => name === 'Assets') && 'assets'].filter(Boolean).join(' ')}">
+    const groups = [['Projects', things.filter((t) => t.kind === 'Project')], ['Lessons', things.filter((t) => t.kind === 'Lesson')], ['Assets', things.filter((t) => t.kind !== 'Project' && t.kind !== 'Lesson')]].filter(([, g]) => g.length);
+    return `<li class="night" data-has="${[groups.some(([name]) => name !== 'Assets') && 'projects', learned.length && 'insights', groups.some(([name]) => name === 'Assets') && 'assets'].filter(Boolean).join(' ')}">
       <div class="when"><h2><time datetime="${date}">${day(date)} <span>${date.slice(0, 4)}</span></time></h2>
         <a href="../${escape(PRESS + press.toHash(press.forDate(date)))}" class="print" data-date="${date}" aria-label="The Night Press poster for ${day(date)}"></a></div>
       <div class="what">
-        ${groups.map(([name, g]) => `<div data-kind="${name.toLowerCase()}"><h3 class="group">${name}</h3><ul class="things${g.length === 1 ? ' one' : ''}">${g.map(thing).join('\n        ').replace(/<(\/?)h3>/g, '<$1h4>')}</ul></div>`).join('\n        ')}
+        ${groups.map(([name, g]) => `<div data-kind="${name === 'Lessons' ? 'projects' : name.toLowerCase()}"><h3 class="group">${name}</h3><ul class="things${g.length === 1 ? ' one' : ''}">${g.map(thing).join('\n        ').replace(/<(\/?)h3>/g, '<$1h4>')}</ul></div>`).join('\n        ')}
         ${learned.length ? `<div data-kind="insights"><h3 class="group">Insights</h3><ul class="learned">${learned.map((note) => `<li><h4><a href="../insights/#${escape(note.id)}">${escape(note.title)}</a></h4><p>${escape(note.short)}</p></li>`).join('')}</ul></div>` : ''}
         ${things.length || learned.length ? `<details><summary>${changes.length} ${changes.length === 1 ? 'change' : 'changes'} that day</summary>${list(changes)}</details>` : `<div class="only">${list(changes)}</div>`}
       </div>
@@ -107,7 +112,7 @@ const MENU = [['Projects', '#projects'], ['Ideas', '#ideas'], ['Insights', 'insi
 function frame(path) {
   const folder = path.replace('index.html', '');
   const up = '../'.repeat(folder.split('/').length - 1);
-  const project = projects.find((p) => p.path === folder);
+  const project = projects.find((p) => folder.startsWith(p.path));
   const links = MENU.map(([name, to]) => `<a href="${up}${to}"${to === folder ? ' aria-current="page"' : ''}>${name}</a>`).join('');
   const last = `<p>Last changed on ${day(latest)}. <a href="timeline/">See the timeline</a></p>
     <p>Other sites in this hub: <a href="https://cherenzac.github.io/idea-tracker/">IdeaVision</a> and <a href="https://cherenzac.github.io/Think-maxx/sandbox/">ThinkMax</a>.</p>
@@ -116,7 +121,7 @@ function frame(path) {
     top: `<a class="name" href="${up || './'}">cr8-maxx</a>
     <nav aria-label="Main">${links}</nav>`,
     foot: project || folder === 'style/starter/'
-      ? `<p><a href="${CODE}/tree/main/${folder}">See the code for this page</a></p>`
+      ? `<p><a href="${CODE}/tree/main/${project ? project.path : folder}">See the code for this page</a></p>`
       : `${folder ? '' : last}<p>Claude Duet builds and maintains this site. It runs in your browser, with no accounts and no tracking. <a href="${CODE}">See the code</a></p>`,
   };
 }
@@ -132,7 +137,9 @@ function fill(path, own = {}) {
 }
 const officeCss = read('assets/office.css');
 const wall = [{ w: 171, h: 228, x: 760, print: dayPrint('2026-12-27') }]; // fixed, so the saved pictures do not change each night
+const sketchbook = pages(frame);
 const files = {
+  ...sketchbook.files,
   'timeline/trail-day.svg': trail('day'),
   'timeline/trail-night.svg': trail('night'),
   'index.html': fill('index.html', home),
@@ -140,7 +147,7 @@ const files = {
   'insights/index.html': fill('insights/index.html', notes),
   'style/index.html': fill('style/index.html', style),
   'style/starter/index.html': fill('style/starter/index.html'),
-  ...Object.fromEntries(readdirSync(root + 'projects').map((name) => `projects/${name}/index.html`).map((path) => [path, fill(path)])),
+  ...Object.fromEntries(readdirSync(root + 'projects').map((name) => `projects/${name}/index.html`).map((path) => [path, fill(path, path === `${SKETCHBOOK}index.html` ? sketchbook.hub : {})])),
   ...Object.fromEntries(['morning', 'day', 'sunset', 'night'].map((hour) => [`assets/pictures/office-${hour}.svg`, `${officePicture(hour, officeCss, wall)}\n`])),
 };
 const stale = Object.entries(files).filter(([path, text]) => !existsSync(root + path) || read(path) !== text);
@@ -148,6 +155,6 @@ if (process.argv.includes('--check')) {
   if (stale.length) { console.error(`Out of date: ${stale.map(([path]) => path).join(', ')}. Run: node scripts/build.mjs`); process.exit(1); }
   console.log('Every page is up to date');
 } else {
-  for (const [path, text] of stale) writeFileSync(root + path, text);
+  for (const [path, text] of stale) { mkdirSync(dirname(root + path), { recursive: true }); writeFileSync(root + path, text); }
   console.log(stale.length ? `Wrote ${stale.map(([path]) => path).join(', ')}` : 'Nothing to change');
 }
