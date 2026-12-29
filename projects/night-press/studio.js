@@ -1,6 +1,7 @@
 (function () {
   'use strict';
   const press = globalThis.NightPress;
+  const cards = globalThis.TitleCards;
   const $ = (id) => document.getElementById(id);
   const form = $('controls');
   const print = $('print');
@@ -32,6 +33,7 @@
     const f = press.FORMATS[now.format];
     print.style.setProperty('--ratio', String(f.w / f.h));
     print.setAttribute('aria-label', `${press.PATTERNS[now.pattern].name} in ${press.INKS[now.inks].name.toLowerCase()}, made from "${now.word}"`);
+    $('headline').href = `../title-cards/${cards.toHash(cards.fromPrint(now))}`;
   }
   function fill(settings) {
     for (const [key, value] of Object.entries(press.clean(settings))) form.elements[key].value = value;

@@ -4,12 +4,16 @@ New projects come from `data/ideas.json`, which the front page shows. A nightly 
 or something better that turned up while working. Finished items leave this list and go in the changelog.
 
 - January 1: the five checks from the style guide on every page, instead of a new project.
-- Hub Map, first night: a drawn map of the projects here and in the two sites next door, read from a data file checked into this repository.
-- Topic Board, first night: tags you can move around a board, each with a name, a color and a link, kept in the browser.
+- Agent Walkthrough, first night: one job, like booking a trip, shown step by step from `data/`, with a stop at each point where a person decides.
+- Agent Walkthrough, second night: choose a different answer at each stop and see what the agent does next.
+- Ticket Booth: an event name, a date and a place in, a printable sheet of ten numbered tickets out. Start from Pocket Zine's print layout.
+- Patch Maker: a word and a picture as an embroidered patch, with stitches drawn along the edge. PNG with a clear background.
 - Place Cards: let a step carry its own timer, written as "Stretch (5 min)".
 - Card Stack: open a text file, and choose how many cards a day.
-- Agent Walkthrough: one job shown step by step, with the points where a person decides.
 - Night Press: a calendar of past daily prints, so any earlier day can be opened again.
+- Quilt Blocks: join patches of one fabric that sit side by side, so there are fewer pieces to cut and sew.
+- Road Trip Cards: a snow scene, and a sheet of four cards to print at once.
+- Pocket Zine: pick a different pattern for each page.
 - Sign Shop: add a prairie and a snow background.
 - Office: let the weather change now and then, with rain over the cliffs and a rainbow after it.
 - Night Press and Title Cards: move the ink and pattern choices into one shared file, since both pages draw the same ones.
@@ -18,3 +22,8 @@ or something better that turned up while working. Finished items leave this list
 - Night Press: let people pick their own two ink colors.
 - Title Cards: put a name or a page number in the corner, for a set of slides.
 - Front page: a search box once there are more than twelve projects.
+
+Waiting for a yes before anyone builds them:
+
+- Hub Map, first night: a drawn map of the projects here and in the two sites next door, read from a data file checked into this repository.
+- Topic Board, first night: tags you can move around a board, each with a name, a color and a link, kept in the browser.

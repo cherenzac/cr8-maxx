@@ -7,6 +7,8 @@ Newest first. One entry per night of work, with only what actually changed.
 - Added Pocket Zine: type eight short notes, print one sheet of paper and fold it into a booklet.
 - Added Road Trip Cards: type the name of a place and get a postcard of it, in six kinds of scenery and four times of day.
 - Added Quilt Blocks: design one patchwork square, see it repeated across a whole quilt, and get the list of pieces to cut.
+- A poster made in Night Press can now open in Title Cards, with the same print and a headline to fill in.
+- Title Cards has the detail and misprint settings from Night Press.
 - Added Card Stack: paste in the notes and links you saved, and go through five a day.
 - Lighter colors by day on every page. Dark mode and the office at night keep the strong ones.
 - The timeline opens with a trail along the coast, with one stop for each project, and can show one kind of thing at a time.

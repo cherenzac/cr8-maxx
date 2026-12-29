@@ -5,6 +5,16 @@
     "state": "next"
   },
   {
+    "name": "Ticket Booth",
+    "what": "Type the name of an event and get a page of numbered tickets to print and cut out.",
+    "state": "idea"
+  },
+  {
+    "name": "Patch Maker",
+    "what": "Type a word, pick a mountain, a wave or a star, and get a picture of an embroidered patch.",
+    "state": "idea"
+  },
+  {
     "name": "Hub Map",
     "what": "One map of every project here and on the two other sites in this hub, with a link to each.",
     "state": "idea"

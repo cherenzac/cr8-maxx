@@ -1,3 +1,6 @@
+/* the way on to Title Cards, with the same print */
+.onward{display:inline-flex;align-items:center;min-height:44px;font-weight:650}
+.result .soft:empty{display:none}
 /* the frame around the print */
 .print{background:#f2f3ef;margin:9px;width:min(100% - 18px,calc(var(--most)*var(--ratio,.75)));box-shadow:0 0 0 9px #23262e,0 0 0 10px var(--edge),0 18px 30px rgba(20,24,34,.25)}
 .with{display:flex;gap:.6rem}

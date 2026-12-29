@@ -25,7 +25,7 @@
 
   function clean(raw) {
     const s = raw || {};
-    const print = press.clean({ word: s.word == null ? 'low tide' : s.word, pattern: s.pattern, inks: s.inks });
+    const print = press.clean({ word: s.word == null ? 'low tide' : s.word, pattern: s.pattern, inks: s.inks, detail: s.detail, misprint: s.misprint == null ? 2 : s.misprint });
     return {
       title: drawable(s.title).slice(0, 120).trim() || 'Your headline',
       small: drawable(s.small).slice(0, 60).trim(),
@@ -35,6 +35,8 @@
       word: print.word,
       pattern: print.pattern,
       inks: print.inks,
+      detail: print.detail,
+      misprint: print.misprint,
     };
   }
 
@@ -83,8 +85,9 @@
     const shape = w / h;
     const format = shape > 1.3 ? 'slide' : shape > 0.87 ? 'square' : shape > 0.6 ? 'poster' : 'phone';
     const size = press.FORMATS[format];
-    const margin = Math.round(Math.min(size.w, size.h) * 0.05) + 8; // past the slipped edge of the second ink
-    const inside = press.render({ word: s.word, pattern: s.pattern, inks: s.inks, format, detail: 4, misprint: 2 }).replace(/^<svg[^>]*>|<\/svg>$/g, '');
+    const { detail = 4, misprint = 2 } = s;
+    const margin = Math.round(Math.min(size.w, size.h) * 0.05) + misprint * 2 + 4; // past the slipped edge of the second ink
+    const inside = press.render({ word: s.word, pattern: s.pattern, inks: s.inks, format, detail, misprint }).replace(/^<svg[^>]*>|<\/svg>$/g, '');
     return `<svg x="${n(x)}" y="${n(y)}" width="${n(w)}" height="${n(h)}" viewBox="${margin} ${margin} ${size.w - margin * 2} ${size.h - margin * 2}" preserveAspectRatio="xMidYMid slice">${inside}</svg>`;
   }
 
@@ -133,14 +136,21 @@
     return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">${rect(0, 0, W, H, ink.paper)}${picture(s, ...print)}${frame}${rect(x, y, w, h, back)}${border}<g fill="${front}">${words}</g></svg>`;
   }
 
-  const KEYS = ['title', 'small', 'size', 'layout', 'tone', 'word', 'pattern', 'inks'];
+  const KEYS = ['title', 'small', 'size', 'layout', 'tone', 'word', 'pattern', 'inks', 'detail', 'misprint'];
   const toHash = (raw) => {
     const s = clean(raw);
     return '#' + KEYS.map((k) => `${k}=${encodeURIComponent(s[k])}`).join('&');
   };
   const fromHash = (text) => clean(Object.fromEntries(new URLSearchParams(String(text).replace(/^#/, ''))));
 
-  const api = { SIZES, LAYOUTS, TONES, clean, missing, measure, fit, write, picture, render, toHash, fromHash };
+  /** A Night Press print, ready for its headline: the same picture, in the nearest size. */
+  function fromPrint(raw) {
+    const print = press.clean(raw);
+    const title = drawable(print.word);
+    return clean({ ...print, title: title && title[0].toUpperCase() + title.slice(1), size: { phone: 'tall', square: 'square' }[print.format] });
+  }
+
+  const api = { SIZES, LAYOUTS, TONES, clean, missing, measure, fit, write, picture, render, fromPrint, toHash, fromHash };
   if (node) module.exports = api;
   else root.TitleCards = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this);
