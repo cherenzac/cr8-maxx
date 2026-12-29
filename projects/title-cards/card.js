@@ -140,7 +140,7 @@
   };
   const fromHash = (text) => clean(Object.fromEntries(new URLSearchParams(String(text).replace(/^#/, ''))));
 
-  const api = { SIZES, LAYOUTS, TONES, clean, missing, measure, fit, render, toHash, fromHash };
+  const api = { SIZES, LAYOUTS, TONES, clean, missing, measure, fit, write, picture, render, toHash, fromHash };
   if (node) module.exports = api;
   else root.TitleCards = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

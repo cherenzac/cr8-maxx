@@ -1,0 +1,29 @@
+.paper{background:#fff;box-shadow:7px 9px 0 rgba(11,79,125,.16),0 0 0 1px var(--rule)}
+textarea{line-height:1.4;resize:vertical;display:block}
+#pages{display:grid;gap:.9rem}
+#pages label{display:grid;gap:.25rem;font-weight:500}
+#left:empty{display:none}#left{margin-top:.6rem}
+.inks span{flex-direction:column;gap:.35rem;padding:.55rem .3rem;font-size:var(--small)}
+.inks i{display:block;width:44px;height:26px;border-radius:2px;box-shadow:0 0 0 1px var(--rule)}
+/* the cover, three open pairs and the back, all the same height */
+#spreads{display:flex;flex-wrap:wrap;gap:1.8rem 1.4rem}
+#spreads li{display:grid;gap:.6rem;--tall:clamp(11rem,13.9vw,12.6rem)}
+#spreads svg{display:block;height:var(--tall);width:auto;max-width:100%}
+#spreads li>div{box-shadow:4px 5px 0 rgba(11,79,125,.16),0 0 0 1px var(--rule)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:1.8rem 1.6rem;counter-reset:step}
+.steps li{counter-increment:step;display:grid;gap:.4rem;align-content:start}
+.steps svg{width:100%;max-width:18rem;border-radius:var(--round);background:var(--sea);margin-bottom:.4rem}
+.steps h3::before{content:counter(step) ". "}
+.steps .p{fill:#fff;stroke:#1d1f26;stroke-width:2.5;stroke-linejoin:round}
+.steps .f{fill:none;stroke:#7d8791;stroke-width:2}
+.steps .l{fill:none;stroke:var(--on-sea);stroke-width:3;stroke-linecap:round}
+.steps .c{fill:none;stroke:#c8402f;stroke-width:3.5;stroke-dasharray:7 5}
+.steps .a{fill:none;stroke:var(--on-sea);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:900px){main>.block{padding-top:2.4rem}}
+@media print{
+  html,body{margin:0;background:#fff}
+  .skip,.roof,.sea,.block,.bench .intro,.bench form,.actions,#said{display:none!important}
+  .bench{display:block;padding:0;max-width:none}
+  .result{position:static;display:block;margin:0;padding:0;border:0}
+  .paper{width:100vw;height:99.9vh;aspect-ratio:auto;box-shadow:none;border-radius:0;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+}

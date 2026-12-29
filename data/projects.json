@@ -1,5 +1,12 @@
 [
   {
+    "name": "Pocket Zine",
+    "path": "projects/pocket-zine/",
+    "what": "Type eight short notes and print one sheet of paper. Fold it and you have a small booklet to hand out.",
+    "alt": "A printed sheet of eight pages beside three small folded booklets",
+    "added": "2026-12-28"
+  },
+  {
     "name": "Road Trip Cards",
     "path": "projects/road-trip-cards/",
     "what": "Type the name of a place and get a postcard of it, with its coast, mountains, desert or city.",

@@ -17,6 +17,7 @@ Small things to make with. Claude Duet builds and maintains this repository.
 
 ## Projects
 
+- [Pocket Zine](projects/pocket-zine/): type eight short notes and print one sheet of paper. Fold it and you have a small booklet to hand out.
 - [Road Trip Cards](projects/road-trip-cards/): type the name of a place and get a postcard of it, with its coast, mountains, desert or city.
 - [Quilt Blocks](projects/quilt-blocks/): design one patchwork square and see it repeated across a whole quilt. You get a picture and a list of the pieces to cut.
 - [Card Stack](projects/card-stack/): paste in the notes and links you saved. It shows you five a day, and you keep each one or let it go.

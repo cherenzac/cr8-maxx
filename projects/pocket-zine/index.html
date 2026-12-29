@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; base-uri 'none'; form-action 'none'">
+<title>Pocket Zine: a booklet from one sheet of paper</title>
+<meta name="description" content="Type eight short notes, print one sheet of paper and fold it into a small booklet.">
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="page.css">
+</head>
+<body>
+<a class="skip" href="#controls">Skip to the controls</a>
+<div class="roof"><header class="wrap top">
+  <!-- build:top -->
+    <a class="name" href="../../">cr8-maxx</a>
+    <nav aria-label="Main"><a href="../../#projects">Projects</a><a href="../../#ideas">Ideas</a><a href="../../insights/">Insights</a><a href="../../timeline/">Timeline</a><a href="../../style/">Style</a></nav>
+    <!-- /build:top -->
+</header></div>
+<main id="main">
+<div class="wrap bench">
+  <div class="intro">
+    <h1>Pocket Zine</h1>
+    <p>Type eight short notes and print one sheet of paper. Fold it and you have a small booklet to hand out.</p>
+  </div>
+  <div class="result">
+    <div class="sheet paper" id="sheet" role="img" aria-label="The sheet to print"></div>
+    <div class="actions">
+      <button class="button" type="button" id="print">Print the sheet</button>
+      <button class="button plain" type="button" id="png">Download PNG</button>
+      <button class="button plain" type="button" id="link">Copy link</button>
+    </div>
+    <p id="said" class="soft" role="status">Half the pages are upside down so that they come out right once folded.</p>
+  </div>
+  <form id="controls" autocomplete="off">
+    <fieldset><legend>Pages</legend><div id="pages"></div><p id="left" class="soft" role="status"></p></fieldset>
+    <fieldset><legend>Pattern</legend><div class="choices" id="pattern"></div></fieldset>
+    <fieldset><legend>Inks</legend><div class="choices inks" id="inks"></div></fieldset>
+    <fieldset><legend>Printing</legend><div class="choices two" id="look"></div></fieldset>
+    <fieldset><legend>Paper</legend><div class="choices two" id="paper"></div></fieldset>
+    <noscript><p>This tool needs JavaScript to draw.</p></noscript>
+  </form>
+</div>
+<section class="wrap block" aria-labelledby="read-title">
+  <div class="head"><h2 id="read-title">Your booklet, folded</h2></div>
+  <ol id="spreads"></ol>
+</section>
+<section class="wrap block" aria-labelledby="fold-title">
+  <div class="head"><h2 id="fold-title">How to fold it</h2><p>You need scissors and about two minutes.</p></div>
+  <ol class="steps">
+    <li><svg viewBox="0 0 240 160" aria-hidden="true"><path class="p" d="M36 26H204V134H36Z"/><path class="f" d="M78 26V134M120 26V134M162 26V134M36 80H204"/></svg><h3>Print one side of one sheet, sideways.</h3><p>Then fold it in half three times, so it opens into eight boxes. Open it flat again.</p></li>
+    <li><svg viewBox="0 0 240 160" aria-hidden="true"><path class="p" d="M66 26H150V134H66Z"/><path class="f" d="M108 26V134M108 80H150"/><path class="l" d="M66 26V134" stroke-width="5"/><path class="c" d="M66 80H108"/><g transform="translate(40 80)"><path class="l" d="M22 0L-6 -11M22 0L-6 11"/><circle class="l" cx="-13" cy="-13" r="6"/><circle class="l" cx="-13" cy="13" r="6"/></g></svg><h3>Fold the short ends together and cut.</h3><p>Start at the fold and cut along the dashed line. Stop at the next crease.</p></li>
+    <li><svg viewBox="0 0 240 160" aria-hidden="true"><path class="p" d="M36 58H204V120H36Z"/><path class="f" d="M78 58V120M120 58V120M162 58V120"/><path class="p" d="M78 58Q120 34 162 58Q120 70 78 58Z"/><path class="c" d="M78 58Q120 34 162 58"/></svg><h3>Open it and fold it the long way.</h3><p>Keep the print on the outside. The cut is now along the top.</p></li>
+    <li><svg viewBox="0 0 240 160" aria-hidden="true"><path class="p" d="M58 74H98L120 50L142 74H182V88H142L120 112L98 88H58Z"/><path class="f" d="M98 74V88M142 74V88"/><path class="a" d="M16 81H46M36 71L46 81L36 91M224 81H194M204 71L194 81L204 91"/></svg><h3>Push the two ends together.</h3><p>The middle opens and closes until the pages make a cross.</p></li>
+    <li><svg viewBox="0 0 240 160" aria-hidden="true"><path class="p" d="M92 32L150 24V128L92 136Z"/><path class="p" d="M92 32L148 34V138L92 136Z"/><path class="f" d="M108 66L134 67M108 78L134 79M108 90L126 91"/><path class="l" d="M92 32V136" stroke-width="4"/></svg><h3>Wrap the pages into a booklet.</h3><p>Bring the front cover round to the front and press the folds flat.</p></li>
+  </ol>
+</section>
+</main>
+<div class="sea"><footer class="wrap foot">
+  <p>Your words stay in your browser. They are part of the link you copy, so anyone you send the link to can read them. Most printers leave a thin white edge around the sheet.</p>
+  <!-- build:foot -->
+    <p><a href="https://github.com/cherenzac/cr8-maxx/tree/main/projects/pocket-zine/">See the code for this page</a></p>
+    <!-- /build:foot -->
+</footer></div>
+<script src="../../assets/save.js"></script>
+<script src="../night-press/press.js"></script>
+<script src="../sign-shop/letters.js"></script>
+<script src="../title-cards/card.js"></script>
+<script src="zine.js"></script>
+<script src="page.js"></script>
+</body>
+</html>

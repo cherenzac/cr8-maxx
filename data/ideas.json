@@ -1,13 +1,8 @@
 [
   {
-    "name": "Pocket Zine",
-    "what": "Turn eight short notes into one sheet that folds into a booklet.",
-    "state": "next"
-  },
-  {
     "name": "Agent Walkthrough",
     "what": "Follow one job as an AI agent does it, step by step, and see where a person decides.",
-    "state": "idea"
+    "state": "next"
   },
   {
     "name": "Hub Map",

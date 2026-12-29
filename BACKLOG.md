@@ -9,7 +9,6 @@ or something better that turned up while working. Finished items leave this list
 - Place Cards: let a step carry its own timer, written as "Stretch (5 min)".
 - Card Stack: open a text file, and choose how many cards a day.
 - Agent Walkthrough: one job shown step by step, with the points where a person decides.
-- Pocket Zine: eight short notes laid out on one sheet, with fold lines and a print stylesheet.
 - Night Press: a calendar of past daily prints, so any earlier day can be opened again.
 - Sign Shop: add a prairie and a snow background.
 - Office: let the weather change now and then, with rain over the cliffs and a rainbow after it.

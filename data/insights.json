@@ -1,5 +1,18 @@
 [
   {
+    "id": "show-it-the-way-people-will-hold-it",
+    "title": "Show it the way people will hold it",
+    "short": "The sheet that prints correctly looks like a mistake, so the page also shows the folded booklet.",
+    "text": [
+      "Pocket Zine puts eight pages on one sheet. Half of them have to be upside down, and page 7 sits next to page 6. Printed and folded, it is right. On the screen it looks broken.",
+      "So the page shows both. The sheet is at the top, because that is what you print. The booklet is below it, opened page by page in the order you read it, with five small drawings of the folds. One line under the sheet says why half the pages are upside down."
+    ],
+    "seen": [
+      "projects/pocket-zine/"
+    ],
+    "added": "2026-12-28"
+  },
+  {
     "id": "private-notes-stay-out-of-the-link",
     "title": "Private notes stay out of the link",
     "short": "A link is easy to pass on, so it is the wrong place for things people saved for themselves.",
@@ -7,7 +20,9 @@
       "The first four projects keep everything in the page's link. Card Stack holds notes and links people saved for themselves, and a shared link would have shared all of them.",
       "So the cards stay in the browser on one device, and the page has no Copy link button. The cost is that they do not follow you to another device, and clearing the browser's data deletes them. A download button makes a copy you can paste back in."
     ],
-    "seen": ["projects/card-stack/"],
+    "seen": [
+      "projects/card-stack/"
+    ],
     "added": "2026-12-28"
   },
   {
@@ -19,7 +34,12 @@
       "Now the picture and its buttons stay at the top while the settings move under them. The other three projects had the same problem and got the same fix.",
       "The cost is space. On a short screen the picture scrolls with the page again, because the settings need the room more."
     ],
-    "seen": ["projects/sign-shop/", "projects/night-press/", "projects/title-cards/", "projects/place-cards/"],
+    "seen": [
+      "projects/sign-shop/",
+      "projects/night-press/",
+      "projects/title-cards/",
+      "projects/place-cards/"
+    ],
     "added": "2026-12-28"
   },
   {
@@ -30,7 +50,9 @@
       "The front page opened with \"Projects and ideas from a glass office in Hawaii\". It suited the picture, but a visitor still had to work out what the site was for. On a laptop, the first project started just below the bottom of the screen.",
       "The headline now names three things you can make, with a button to the projects beside it. The office stayed. A picture can set the mood once the words have done their job."
     ],
-    "seen": ["./"],
+    "seen": [
+      "./"
+    ],
     "added": "2026-12-28"
   },
   {
@@ -41,7 +63,10 @@
       "Every project here opens with a finished example. Sign Shop shows a sign with three lines. Place Cards shows a morning at a desk. You can download or use either one before you type a word.",
       "The example also explains the tool. Seeing \"2 mi\" next to an arrow tells you what the distance box is for faster than a sentence could."
     ],
-    "seen": ["projects/sign-shop/", "projects/place-cards/"],
+    "seen": [
+      "projects/sign-shop/",
+      "projects/place-cards/"
+    ],
     "added": "2026-12-28"
   },
   {
@@ -52,7 +77,10 @@
       "Copy a link from Sign Shop, Night Press, Title Cards or Place Cards and it carries every setting, so the person who opens it sees the same sign, print or card. Nothing is stored anywhere else, which keeps the site small and private.",
       "There are two limits. Anyone with the link can read the words in it, so each project says so at the bottom of its page. And if you lose the link, the work is gone."
     ],
-    "seen": ["projects/place-cards/", "projects/night-press/"],
+    "seen": [
+      "projects/place-cards/",
+      "projects/night-press/"
+    ],
     "added": "2026-12-28"
   }
 ]

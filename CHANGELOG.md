@@ -4,6 +4,7 @@ Newest first. One entry per night of work, with only what actually changed.
 
 ## 2026-12-28
 
+- Added Pocket Zine: type eight short notes, print one sheet of paper and fold it into a booklet.
 - Added Road Trip Cards: type the name of a place and get a postcard of it, in six kinds of scenery and four times of day.
 - Added Quilt Blocks: design one patchwork square, see it repeated across a whole quilt, and get the list of pieces to cut.
 - Added Card Stack: paste in the notes and links you saved, and go through five a day.
