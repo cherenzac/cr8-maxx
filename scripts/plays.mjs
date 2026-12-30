@@ -13,6 +13,7 @@ const quilts = load('quilt-blocks/quilt.js');
 const roads = load('road-trip-cards/postcard.js');
 const zines = load('pocket-zine/zine.js');
 const crowd = load('word-of-mouth/crowd.js');
+const rerun = load('run-it-again/rerun.js');
 
 const W = 1200;
 const H = 800;
@@ -252,7 +253,38 @@ function wordOfMouth() {
   return p.file();
 }
 
+/** The same test, 320 more times: a dot for each run lands in the pile, and the two boats keep changing places. */
+function runItAgain() {
+  const test = { n: 50, a: 41, b: 43 };
+  const list = rerun.runs(test, 320, 3);
+  const p = new Play('#0b3a5c');
+  const [A, B2, TIE] = ['#ff7a45', '#46d3c0', '#f4f1e4'];
+  p.add(box(0, 0, W, 330, '#a9dcec') + '<circle cx="950" cy="92" r="46" fill="#fff6cf"/><path d="M0 170V120Q90 74 150 128Q220 104 300 170Z" fill="#7fbf98"/>');
+  const swell = (y, tall, fill) => `<path d="M0 ${y}${Array.from({ length: 6 }, (_, i) => `q50 ${i % 2 ? tall : -tall} 100 0t100 0`).join('')}V340H0Z" fill="${fill}"/>`;
+  const boat = (color) => `<path d="M-60 0H66Q46 30 18 30H-32Q-52 26 -60 0Z" fill="#fff8e8"/><path d="M-56 9H56L52 16H-54Z" fill="${color}"/><path d="M0 0V-120H6V0Z" fill="#7a4d33"/><path d="M11 -120Q74 -66 60 -12H11Z" fill="${color}"/><path d="M-5 -102Q-42 -52 -50 -12H-5Z" fill="#fff"/>`;
+  const at = (v) => 300 + ((v - 34) / 16) * 640; // how far a boat gets is its score in that run
+  const race = (k) => { const end = at([41, 43][k]); return Object.fromEntries([[0, `transform:translateX(${n(120 - end)}px)`], ...list.slice(0, 8).map((run, i) => [n(12 + i * 11), `transform:translateX(${n(at(run[k]) - end)}px)`]), [100, 'transform:none']]); };
+  p.add(swell(170, 12, '#5cb9d6'));
+  p.add(p.go(`<g transform="translate(${at(41)} 206)">${boat(A)}</g>`, race(0), 0.4, 4.6));
+  p.add(swell(222, 13, '#2f93bd'));
+  p.add(p.go(`<g transform="translate(${at(43)} 282)">${boat(B2)}</g>`, race(1), 0.4, 4.6));
+  p.add(swell(306, 14, '#17618f') + box(0, 330, W, 30, '#17618f') + box(0, 340, W, 60, '#125179') + box(0, 400, W, 70, '#0e4568'));
+  p.add(box(0, 736, W, 64, '#d9c08f'));
+  const seen = {};
+  list.forEach(([a, b], i) => {
+    const k = Math.max(-12, Math.min(14, b - a));
+    const nth = seen[k] = (seen[k] || 0) + 1;
+    const [col, row] = [(nth - 1) % 2, Math.floor((nth - 1) / 2)];
+    const [x, y] = [540 + k * 42 + (col ? 10 : -10), 724 - row * 20];
+    p.add(p.come(`<circle cx="${n(x)}" cy="${n(y)}" r="9" fill="${a > b ? A : b > a ? B2 : TIE}"/>`, `transform:translateY(${n(340 - y)}px);opacity:0`, 0.7 + 3.6 * (1 - (1 - i / 320) ** 0.5), { time: 0.6, ease: 'cubic-bezier(.4,0,.7,1)' }));
+  });
+  const k = rerun.count(list);
+  p.add(p.come(p.write(String(k.first), 50, 500, 118, A) + p.write(String(k.second), W - 50 - wide(String(k.second), 118), 500, 118, B2), 'opacity:0', 4.2, { time: 0.4, ease: 'linear' }));
+  return p.file();
+}
+
 export const plays = {
+  'run-it-again': runItAgain,
   'word-of-mouth': wordOfMouth, 'ai-sketchbook': sketchbook, 'pocket-zine': pocketZine, 'road-trip-cards': roadTrip, 'quilt-blocks': quiltBlocks,
   'card-stack': cardStack, 'title-cards': titleCards, 'place-cards': placeCards, 'sign-shop': signShop, 'night-press': nightPress,
 };

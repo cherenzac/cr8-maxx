@@ -10,7 +10,7 @@ test('every page matches the data files', () => {
   execFileSync(process.execPath, [join(root, 'scripts/build.mjs'), '--check']);
 });
 
-const pages = ['index.html', 'insights/index.html', 'patterns/index.html', 'timeline/index.html', 'style/index.html', 'style/starter/index.html', ...readdirSync(join(root, 'projects')).map((name) => `projects/${name}/index.html`),
+const pages = ['index.html', 'engineers/index.html', 'learn/index.html', 'make/index.html', 'daily/index.html', 'behind/index.html', 'ideas/index.html', 'insights/index.html', 'patterns/index.html', 'timeline/index.html', 'style/index.html', 'style/starter/index.html', ...readdirSync(join(root, 'projects')).map((name) => `projects/${name}/index.html`),
   ...readdirSync(join(root, 'projects/ai-sketchbook/lessons')).map((file) => `projects/ai-sketchbook/${file.replace('.mjs', '')}/index.html`)];
 for (const page of pages) {
   test(`${page}: local links point at files, and nothing loads from another site`, () => {
@@ -89,7 +89,7 @@ test('every insight has a lasting link, a source and few words', () => {
 });
 
 test('nothing people read has a long dash', () => {
-  for (const file of [...pages, 'data/insights.json', 'data/ideas.json', 'data/projects.json', 'CHANGELOG.md']) {
+  for (const file of [...pages, 'data/insights.json', 'data/ideas.json', 'data/projects.json', 'data/rooms.json', 'data/questions.json', 'CHANGELOG.md']) {
     assert.doesNotMatch(readFileSync(join(root, file), 'utf8'), /[\u2013\u2014]/, `${file} has a long dash`);
   }
 });
@@ -105,7 +105,7 @@ test('every tool keeps its result and main button before its settings', () => {
 
 test('every project has a kind, and its play draws with sound numbers and loads nothing', () => {
   for (const p of JSON.parse(readFileSync(join(root, 'data/projects.json'), 'utf8'))) {
-    assert.match(p.kind, /^(learn|picture|print|daily)$/, `${p.name} needs a kind`);
+    assert.match(p.kind, /^(engineer|learn|picture|print|daily)$/, `${p.name} needs a kind`);
     const file = join(root, p.path, 'play.svg');
     if (!existsSync(file)) continue;
     const svg = readFileSync(file, 'utf8');

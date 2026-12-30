@@ -11,6 +11,8 @@ import { contrast, tokens } from './colors.mjs';
 import { plays, still } from './plays.mjs';
 import { waysHtml } from '../projects/word-of-mouth/ways.mjs';
 import { lessons, pages } from '../projects/ai-sketchbook/pages.mjs';
+import course from '../projects/ai-sketchbook/course.mjs';
+import { roomDoors, roomPages } from './rooms.mjs';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const read = (path) => readFileSync(root + path, 'utf8');
@@ -28,29 +30,31 @@ const projects = json('data/projects.json');
 const ideas = json('data/ideas.json');
 const assets = json('data/assets.json');
 const insights = json('data/insights.json');
+const rooms = json('data/rooms.json');
+const questions = json('data/questions.json');
+const roomOf = (p) => rooms.find((r) => r.kinds.includes(p.kind));
 
-// ---- the office: the day's print and the two newest other projects stand on the cabinet ----
-const today = press.forDate(latest);
+// ---- the office: a word becomes four things. The page draws new ones, and these are the first. ----
 const PRESS = 'projects/night-press/';
-const others = projects.filter((p) => p.path !== PRESS).slice(0, 2);
-const printFrame = { w: 126, h: 168, x: 734, name: 'Open Night Press', href: PRESS + press.toHash(today), print: dayPrint(latest) };
-const frames = [printFrame, ...others.map((p, i) => ({ w: 126, h: 84, x: [884, 1032][i], name: `Open ${p.name}`, href: p.path, cover: `${p.path}cover.svg` }))];
+const { made } = createRequire(import.meta.url)(root + 'assets/made.js');
+const firstWord = made('aloha');
+const PLACES = { poster: { w: 132, h: 176, x: 734 }, postcard: { w: 222, h: 148, x: 962 }, title: {}, sign: {} };
+const frames = Object.entries(PLACES).map(([make, place]) => ({ ...place, make, name: `Open this ${firstWord[make].name}`, href: firstWord[make].href, cover: `assets/pictures/made-${make}.svg` }));
 
 // ---- the projects: each cover can play a few seconds of what the project does ----
-const KINDS = { learn: 'Learn something', picture: 'Make a picture', print: 'Make it by hand', daily: 'Use it every day' };
 const hasPlay = (path) => plays[path.split('/')[1]] || existsSync(`${root}${path}play.svg`);
-const card = (p) => `<li data-kind="${p.kind}"${p.kind === 'learn' ? ' class="big"' : ''} data-thing><a class="cover" href="${escape(p.path)}" tabindex="-1" aria-hidden="true"${hasPlay(p.path) ? ` data-play="${escape(p.path)}play.svg"` : ''}><img src="${escape(p.path)}cover.svg" width="1200" height="800" alt="${escape(p.alt)}"></a><div class="say"><h3><a href="${escape(p.path)}">${escape(p.name)}</a></h3><p>${escape(p.what)}</p></div></li>`;
-const teaching = [...projects.filter((p) => p.kind === 'learn'), ...projects.filter((p) => p.kind !== 'learn')];
+const card = (p) => `<li data-room="${roomOf(p).key}" data-thing><a class="cover" href="${escape(p.path)}" tabindex="-1" aria-hidden="true"${hasPlay(p.path) ? ` data-play="${escape(p.path)}play.svg"` : ''}><img src="${escape(p.path)}cover.svg" width="1200" height="800" alt="${escape(p.alt)}"></a><div class="say"><h3><a href="${escape(p.path)}">${escape(p.name)}</a></h3><p>${escape(p.what)}</p></div></li>`;
 
 // ---- the ideas: not built yet, so they are still out at sea ----
 const bottle = `<svg class="bottle" viewBox="0 0 120 170" aria-hidden="true"><g><path class="glass" d="M46 34h28v24c0 12 20 18 20 42v44a14 14 0 0 1-14 14H40a14 14 0 0 1-14-14v-44c0-24 20-30 20-42Z"/><path class="note" d="M44 84h32v60H44Z"/><path class="ink" d="M51 97h18M51 108h18M51 119h12"/><path class="shine" d="M36 100q0-10 8-20M36 112v26"/><path class="cork" d="M48 14h24v22H48Z"/></g></svg>`;
 
 const home = {
   office: officeLayers({ frames }),
-  counts: `<span class="roll" data-roll>${projects.length}</span> projects, <span class="roll" data-roll>${lessons.length}</span> lessons on AI, last changed <time datetime="${latest}">${day(latest)}</time>`,
-  kinds: `<label><input type="radio" name="kind" value="" checked><span>Everything</span></label>${Object.entries(KINDS).map(([key, name]) => `<label><input type="radio" name="kind" value="${key}"><span>${name}</span></label>`).join('')}`,
-  projects: `<ul class="projects">\n${teaching.map((p) => `      ${card(p)}`).join('\n')}\n    </ul>`,
-  ideas: `<ul class="ideas">\n${ideas.map((idea) => `      <li${idea.state === 'next' ? ' class="next"' : ''}>${bottle}<div><h3>${escape(idea.name)}</h3><p>${escape(idea.what)}</p>${idea.state === 'next' ? '<span class="tag">Up next</span>' : ''}</div></li>`).join('\n')}\n    </ul>`,
+  made: `<ul class="four">${Object.entries(firstWord).map(([make, item]) => `<li><a data-made="${make}" href="${escape(item.href)}">${escape(item.name[0].toUpperCase() + item.name.slice(1))}</a></li>`).join('')}<li><button class="link" type="button" id="send" hidden>Send this word to a friend</button></li></ul>`,
+  rooms: roomDoors({ escape, rooms, projects }),
+  kinds: `<label><input type="radio" name="kind" value="" checked><span>Everything</span></label>${rooms.map((r) => `<label><input type="radio" name="kind" value="${r.key}"><span>${escape(r.name)}</span></label>`).join('')}`,
+  projects: `<ul class="projects">\n${projects.map((p) => `      ${card(p)}`).join('\n')}\n    </ul>`,
+  ideas: `<ul class="ideas">\n${ideas.slice(0, 5).map((idea) => `      <li${idea.state === 'next' ? ' class="next"' : ''}>${bottle}<div><h3>${escape(idea.name)}</h3><p>${escape(idea.what)}</p>${idea.state === 'next' ? '<span class="tag">Up next</span>' : ''}</div></li>`).join('\n')}\n    </ul>`,
   insights: `<ol class="pages">${insights.map((note, i) => `
       <li data-pic="${escape(note.seen[0] === './' ? 'assets/pictures/office-day.svg' : `${note.seen[0]}cover.svg`)}"><article><p class="no">${i + 1} of ${insights.length}</p><h3>${escape(note.title)}</h3><p>${escape(note.short)}</p><p><a href="insights/#${escape(note.id)}">Read the note</a></p></article></li>`).join('')}
     </ol>`,
@@ -120,19 +124,26 @@ const style = {
 
 // ---- the links at the top and bottom of every page: change them here and nowhere else ----
 const CODE = 'https://github.com/cherenzac/cr8-maxx';
-const MENU = [['Projects', '#projects'], ['Timeline', 'timeline/'], ['Insights', 'insights/'], ['Patterns', 'patterns/'], ['Style', 'style/']];
+const MENU = [...rooms.map((r) => [r.name, r.path]), ['Behind it', 'behind/']];
+const BEHIND = ['timeline/', 'insights/', 'patterns/', 'style/', 'style/starter/', 'ideas/'];
 function frame(path) {
   const folder = path.replace('index.html', '');
   const up = '../'.repeat(folder.split('/').length - 1);
   const project = projects.find((p) => folder.startsWith(p.path));
-  const links = MENU.map(([name, to]) => `<a href="${up}${to}"${to === folder ? ' aria-current="page"' : ''}>${name}</a>`).join('');
+  const room = project && roomOf(project);
+  const here = project ? room.path : BEHIND.includes(folder) ? 'behind/' : folder;
+  const links = MENU.map(([name, to]) => `<a href="${up}${to}"${to === here ? ` aria-current="${to === folder ? 'page' : 'true'}"` : ''}>${escape(name)}</a>`).join('');
+  // At the bottom of a project: the others in its room, so nobody has to go back to look.
+  const near = project ? projects.filter((p) => p !== project && roomOf(p) === room).slice(0, 3) : [];
+  const more = project ? `<p class="more">${near.length ? `More to try: ${near.map((p) => `<a href="${up}${escape(p.path)}">${escape(p.name)}</a>`).join(', ')}. ` : ''}<a href="${up}${room.path}">Back to ${escape(room.name)}</a></p>\n    ` : '';
   const last = `<p>Other sites in this hub: <a href="https://cherenzac.github.io/idea-tracker/">IdeaVision</a> and <a href="https://cherenzac.github.io/Think-maxx/sandbox/">ThinkMax</a>.</p>
     `;
   return {
     top: `<a class="name" href="${up || './'}">cr8-maxx</a>
     <nav aria-label="Main">${links}</nav>
+    <button class="find" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.500 15.500l5.500 5.500"/></svg><span>Find</span></button>
     <button class="sound" type="button" aria-pressed="false" hidden><i aria-hidden="true"><b></b><b></b><b></b><b></b></i><span>Sound off</span></button>`,
-    foot: `<script src="${up}assets/site.js" defer></script>\n    ` + (project || folder === 'style/starter/'
+    foot: `<script src="${up}assets/site.js" defer></script>\n    ` + more + (project || folder === 'style/starter/'
       ? `<p><a href="${CODE}/tree/main/${project ? project.path : folder}">See the code for this page</a></p>`
       : `${folder ? '' : last}<p>Claude Duet builds and maintains this site. It runs in your browser, with no accounts and no tracking. <a href="${CODE}">See the code</a></p>`),
   };
@@ -154,10 +165,14 @@ const sketchbook = pages(frame);
 const hourTable = (hour) => Object.fromEntries([...(officeCss.match(hour ? new RegExp(`^\\.office\\[data-hour=${hour}\\]\\{([\\s\\S]*?)^\\}`, 'm') : /^\.office\{([\s\S]*?)^\}/m))[1].matchAll(/--([a-z-]+):([^;]+);/g)].map((m) => [m[1], m[2]]));
 const lights = { sunset: hourTable(), ...Object.fromEntries(['morning', 'day', 'night'].map((hour) => [hour, { ...hourTable(), ...hourTable(hour) }])) };
 const drawn = Object.fromEntries(Object.entries(plays).map(([name, draw]) => [name, draw()]));
+const nightly = roomPages({ escape, rooms, projects, ideas, questions, assets, insights, nights, day, hasPlay, parts: course.map((part) => ({ ...part, lessons: part.lessons.map((slug) => lessons.find((l) => l.slug === slug)) })) }, frame);
 const files = {
+  ...nightly,
+  ...Object.fromEntries(Object.entries(firstWord).map(([make, item]) => [`assets/pictures/made-${make}.svg`, `${item.svg()}\n`])),
   'assets/light.js': `/* Written by scripts/build.mjs from assets/office.css. */\nglobalThis.OfficeLight = ${JSON.stringify(lights)};\n`,
   ...Object.fromEntries(Object.entries(drawn).map(([name, svg]) => [`projects/${name}/play.svg`, svg])),
   'projects/word-of-mouth/cover.svg': still(drawn['word-of-mouth']),
+  'projects/run-it-again/cover.svg': still(drawn['run-it-again']),
   ...sketchbook.files,
   'timeline/trail-day.svg': trail('day'),
   'timeline/trail-night.svg': trail('night'),

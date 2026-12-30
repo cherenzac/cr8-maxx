@@ -1,0 +1,67 @@
+/* The pages for each room, the ideas and how the site is made. scripts/rooms.mjs writes them. */
+.lead{padding-block:clamp(1rem,3vw,2.6rem) clamp(1.8rem,4vw,3.4rem)}
+.lead h1{font-size:clamp(3.2rem,10vw,8rem);letter-spacing:-.05em;line-height:.95;padding-bottom:.12em;font-weight:800}
+.lead p{font-size:clamp(1.15rem,1.8vw,1.45rem);max-width:44ch}
+.head h2 a{text-decoration-thickness:3px}
+
+/* the things in a room */
+.shelf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2.4rem clamp(1.2rem,3vw,2.6rem)}
+.shelf li{display:grid;gap:.7rem;align-content:start}
+.shelf h3{font-size:clamp(1.5rem,2.3vw,2rem)}
+.shelf h3 a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
+.shelf li:hover h3 a{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.2em}
+.shelf.one{grid-template-columns:minmax(0,1fr)}
+.shelf.one li{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(1.2rem,3vw,2.6rem);align-items:center}
+.shelf.one h3{font-size:clamp(2rem,4vw,3.4rem);letter-spacing:-.03em}
+.shelf.one p{font-size:1.2rem}
+
+/* questions from work, each with the page that answers it */
+.asks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem}
+.asks a{display:flex;flex-direction:column;justify-content:space-between;gap:1.1rem;height:100%;padding:1.2rem 1.3rem;border-radius:16px;background:var(--sea);color:var(--on-sea);text-decoration:none;transition:transform .45s var(--spring),background-color var(--quick)}
+.asks a:is(:hover,:focus-visible){background:var(--mark);color:var(--on-mark);transform:translateY(-4px) rotate(-.4deg)}
+.asks a:active{transform:scale(.985)}
+.ask{font-size:clamp(1.3rem,2vw,1.7rem);line-height:1.18;font-weight:750;letter-spacing:-.015em;text-wrap:balance}
+.asks .to b{text-decoration:underline;text-underline-offset:.2em}
+
+/* lessons */
+.lessons{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.8rem clamp(1rem,2vw,1.6rem)}
+.lessons li{display:grid;gap:.35rem;align-content:start}
+.lessons a{display:grid;gap:.6rem;text-decoration:none}
+.lessons img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:10px;background:var(--surface);box-shadow:inset 0 0 0 1px var(--rule);transition:transform .45s var(--spring)}
+.lessons a:hover img{transform:translateY(-5px)}
+.lessons b{font-size:1.15rem;line-height:1.2}
+.lessons a:hover b{text-decoration:underline;text-underline-offset:.2em}
+.lessons p{font-size:1rem;line-height:1.45;color:var(--soft)}
+
+/* what comes next */
+.bench-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2.4rem clamp(1.2rem,3vw,2.6rem)}
+.idea{display:grid;gap:1rem;align-content:start}
+.doodle{display:block;width:100%;height:auto;border-radius:18px;transition:transform .5s var(--spring)}
+.idea:hover .doodle{transform:rotate(-1.2deg) scale(1.015)}
+.idea>div{display:grid;gap:.45rem}
+.idea h3{font-size:clamp(1.5rem,2.3vw,2rem);display:flex;flex-wrap:wrap;gap:.3rem .7rem;align-items:center}
+.idea h3 .no{color:var(--act)}
+.idea p:not(.soft){font-size:1.12rem}
+.idea .soft{font-size:1rem}
+.idea b{color:var(--ink)}
+.tag{background:var(--mark);color:var(--on-mark);font-size:var(--small);font-weight:700;border-radius:var(--round);padding:.15rem .6rem}
+
+/* today */
+.today{display:grid;grid-template-columns:minmax(0,20rem) minmax(0,1fr);gap:clamp(1.4rem,5vw,4.5rem);align-items:center}
+.poster{display:block;background:#fff;padding:.7rem;border-radius:4px;box-shadow:0 26px 46px -22px rgba(6,24,44,.6);transform:rotate(-2.500deg);transition:transform .6s var(--spring)}
+.poster:hover{transform:rotate(0) scale(1.02)}
+.today .say{display:grid;gap:.7rem}
+.today h3{font-size:clamp(1.5rem,2.6vw,2.2rem)}
+.today .actions+h3{margin-top:1.3rem}
+
+.log{display:grid;gap:1.8rem}
+.log>li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);gap:.5rem 2rem;border-top:2px solid var(--rule);padding-top:1.1rem}
+.log ul{display:grid;gap:.5rem}
+.rest{padding-top:1.4rem}
+.rest a{font-weight:700;display:inline-flex;min-height:44px;align-items:center}
+@media (max-width:900px){.lessons{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){
+  .shelf,.shelf.one li,.bench-list,.asks,.today,.log>li{grid-template-columns:minmax(0,1fr)}
+  .lessons{gap:1.4rem .9rem}.lessons b{font-size:1.05rem}
+  .poster{max-width:17rem;justify-self:center}
+}

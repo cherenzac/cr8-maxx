@@ -1,0 +1,34 @@
+[
+  {
+    "key": "engineers",
+    "path": "engineers/",
+    "name": "Build AI",
+    "line": "For people who build products with AI. Bring a real problem from work and leave with a number or a picture you can show your team.",
+    "lead": "Tools for people who build products with AI. Each one starts from a question that comes up at work.",
+    "kinds": ["engineer"]
+  },
+  {
+    "key": "learn",
+    "path": "learn/",
+    "name": "Learn",
+    "line": "Short lessons with drawings that move. Start with a pelican that explains how AI works.",
+    "lead": "Short lessons with drawings that move. Each takes a few minutes, and no lesson needs anything but the ones before it.",
+    "kinds": ["learn"]
+  },
+  {
+    "key": "make",
+    "path": "make/",
+    "name": "Make",
+    "line": "Posters, signs, postcards, quilts and tiny booklets. Type something and get a finished picture.",
+    "lead": "Type something and get a finished thing. The pictures are yours to download, print and use.",
+    "kinds": ["picture", "print"]
+  },
+  {
+    "key": "daily",
+    "path": "daily/",
+    "name": "Every day",
+    "line": "Something new each morning, and two small tools for the notes and habits you already have.",
+    "lead": "Something new each day, and small tools for the notes and habits you already have.",
+    "kinds": ["daily"]
+  }
+]

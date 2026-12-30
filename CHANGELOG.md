@@ -4,6 +4,14 @@ Newest first. One entry per night of work, with only what actually changed.
 
 ## 2026-12-29
 
+- Added Run It Again, the first tool for people who build with AI: put in two test scores, and it runs the same test 1,000 more times to show how often the winner changes.
+- Type a word on the front page and it comes up out of the sea in giant letters. The office turns it into a poster, a postcard, a title card and a trail sign, and each one opens in its own project.
+- A link can carry your word, so a friend sees it rise.
+- The site has four rooms: Build AI, Learn, Make and Every day. Each has its own page, and every project is in one of them.
+- Find opens any project, lesson or note from any page. Press the button, or the / key.
+- The Build AI page starts from questions people ask at work, and each question leads to the tool or lesson that answers it.
+- Added eight ideas for people who build with AI, each with the reason to build it and a source, and three about engineering. All ideas have a page of their own.
+- The bottom of each project links to others in the same room.
 - Added Word of Mouth: a crowd of 400 people that shows why some things spread and others stop, with twelve true stories, their sources and a puzzle that changes every day.
 - The front page now goes from the roof to the bottom of the sea. The water moves, and you can drag the sun to change the time of day.
 - Each project's picture plays a few seconds of what the project does.

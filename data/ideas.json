@@ -1,36 +1,157 @@
 [
   {
-    "name": "Agent Walkthrough",
-    "what": "Follow one job as an AI agent does it, step by step, and see where a person decides.",
+    "name": "Twin Tools",
+    "room": "engineers",
+    "what": "Paste the names and descriptions of your agent's tools. It shows which two look alike, and the words that make them look alike.",
+    "who": "The person adding a tool, before it ships.",
+    "why": "An agent chooses a tool by its name and description. In one count of 378 tool providers, about one in four had two tools whose words nearly match.",
+    "source": [
+      "Count by theopslog",
+      "https://dev.to/theopslog/nearly-half-of-mcp-servers-expose-tools-an-agent-could-plausibly-confuse-30om"
+    ],
     "state": "next"
   },
   {
+    "name": "Second Judge",
+    "room": "engineers",
+    "what": "Paste your own pass or fail marks beside the ones an AI judge gave. You get how often the two agree beyond luck, and the cases to read first.",
+    "who": "Anyone about to let a model mark their tests.",
+    "why": "Two judges who both say yes most of the time agree a lot by accident. In a study of 21 AI judges, plain agreement on one test looked 33 to 41 points better than agreement beyond luck.",
+    "source": [
+      "Paper",
+      "https://arxiv.org/abs/2606.19544"
+    ],
+    "state": "idea"
+  },
+  {
+    "name": "Sorting Table",
+    "room": "engineers",
+    "what": "Paste the answers that went wrong and drag them into piles. It counts each pile, and tells you when new answers have stopped making new piles.",
+    "who": "The whole team, once a week, with coffee.",
+    "why": "The biggest pile is what to fix first. Two people who teach this say to start by reading at least 30 conversations yourself, and to name what went wrong in each.",
+    "source": [
+      "Husain and Shankar",
+      "https://hamel.dev/blog/posts/evals-faq/why-is-error-analysis-so-important-in-llm-evals-and-how-is-it-performed.html"
+    ],
+    "state": "idea"
+  },
+  {
+    "name": "What Survives",
+    "room": "engineers",
+    "what": "Paste a long chat and mark the rules in it. Shrink the space, and see which rules are still there when the old messages are cut or summed up.",
+    "who": "People whose agents run for hours.",
+    "why": "When a long session is squeezed, the first instructions tend to go. In one study, rules given once at the start were kept 82 to 87 percent of the time without squeezing, and 22 to 32 percent with it.",
+    "source": [
+      "NeurIPS 2026",
+      "https://neurips.cc/virtual/2026/176245"
+    ],
+    "state": "idea"
+  },
+  {
+    "name": "Leaky Pipe",
+    "room": "engineers",
+    "what": "Lay out the steps of a job and how often each one works. A thousand jobs flow through, and you see where they drip out and which check saves the most.",
+    "who": "Whoever draws the agent on the whiteboard.",
+    "why": "Twenty steps that each work 95 times in 100 finish about 36 times in 100. The useful question is which step to fix.",
+    "source": [
+      "Towards Data Science",
+      "https://towardsdatascience.com/the-math-thats-killing-your-ai-agent/"
+    ],
+    "state": "idea"
+  },
+  {
+    "name": "Shared Start",
+    "room": "engineers",
+    "what": "Paste two requests your app sent one after the other. It marks the first letter where they differ, and what that letter costs you in a month.",
+    "who": "The person who opens the bill.",
+    "why": "Stored prompts only save money when the start is exactly the same. One clock time near the top is enough to lose it.",
+    "source": [
+      "Claude docs",
+      "https://platform.claude.com/docs/en/build-with-claude/cache-diagnostics"
+    ],
+    "state": "idea"
+  },
+  {
+    "name": "Side by Side",
+    "room": "engineers",
+    "what": "List the steps your agent takes and how long each one runs. Drag two next to each other and watch the wait shrink.",
+    "who": "Anyone who has watched a spinner in a demo.",
+    "why": "One study put tool calls at 30 to 80 percent of the wait for a first answer. Steps that don't need each other's answers can run together.",
+    "source": [
+      "Paper",
+      "https://arxiv.org/html/2601.12967v1"
+    ],
+    "state": "idea"
+  },
+  {
+    "name": "Not In There",
+    "room": "engineers",
+    "what": "Paste a document and the data a model pulled from it. Every value that isn't in the document lights up.",
+    "who": "People who turn invoices, forms and emails into rows.",
+    "why": "The shape of the data is nearly always right now, so a wrong value gets past every check. In one test the best model got 83 percent of the values in a text exactly right.",
+    "source": [
+      "Paper",
+      "https://arxiv.org/abs/2604.25359"
+    ],
+    "state": "idea"
+  },
+  {
+    "name": "Agent Walkthrough",
+    "room": "learn",
+    "what": "Follow one job as an AI agent does it, step by step, and see where a person decides.",
+    "state": "idea"
+  },
+  {
     "name": "Wave Lab",
+    "room": "learn",
     "what": "Draw a wave and hear it. Then add a second one, and find out why some notes sound good together.",
     "state": "idea"
   },
   {
     "name": "Chance Room",
+    "room": "learn",
     "what": "Flip a coin 10,000 times in a second, and see what luck looks like when there is enough of it.",
     "state": "idea"
   },
   {
+    "name": "Green Wave",
+    "room": "learn",
+    "what": "Time the traffic lights on one street so the cars never have to stop.",
+    "state": "idea"
+  },
+  {
+    "name": "Lost Postcard",
+    "room": "learn",
+    "what": "Send a message across the internet, cut a cable, and watch it find another way.",
+    "state": "idea"
+  },
+  {
+    "name": "Quake Table",
+    "room": "learn",
+    "what": "Build a tower, shake the ground, and find out why one rhythm knocks it down.",
+    "state": "idea"
+  },
+  {
     "name": "Ticket Booth",
+    "room": "make",
     "what": "Type the name of an event and get a page of numbered tickets to print and cut out.",
     "state": "idea"
   },
   {
     "name": "Patch Maker",
+    "room": "make",
     "what": "Type a word, pick a mountain, a wave or a star, and get a picture of an embroidered patch.",
     "state": "idea"
   },
   {
     "name": "Hub Map",
+    "room": "daily",
     "what": "One map of every project here and on the two other sites in this hub, with a link to each.",
     "state": "idea"
   },
   {
     "name": "Topic Board",
+    "room": "daily",
     "what": "Keep a board of tags, one for each part of your life. Tap one to open the page you start from.",
     "state": "idea"
   }

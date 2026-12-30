@@ -1,0 +1,34 @@
+[
+  {
+    "ask": "My new prompt scored higher. Is it really better?",
+    "to": "projects/run-it-again/"
+  },
+  {
+    "ask": "Our bill went up and the traffic didn't.",
+    "to": "projects/ai-sketchbook/cost-per-outcome/"
+  },
+  {
+    "ask": "Why do we pay for the same instructions on every call?",
+    "to": "projects/ai-sketchbook/prompt-caching/"
+  },
+  {
+    "ask": "It forgets what we told it at the start.",
+    "to": "projects/ai-sketchbook/context-window/"
+  },
+  {
+    "ask": "The answer was in our documents, and it still got it wrong.",
+    "to": "projects/ai-sketchbook/retrieval/"
+  },
+  {
+    "ask": "Do we need the biggest model for this?",
+    "to": "projects/ai-sketchbook/model-routing/"
+  },
+  {
+    "ask": "How do we know it works before we ship?",
+    "to": "projects/ai-sketchbook/evals/"
+  },
+  {
+    "ask": "The demo took a day. Why does the real thing take months?",
+    "to": "projects/ai-sketchbook/vibe-coding/"
+  }
+]

@@ -171,7 +171,7 @@ function star(cx, cy, r) { // an eight-point patchwork star
 }
 
 function room(frames, live = false) {
-  const full = frames.length > 2; // three frames need the whole cabinet, so the radio moves left and the books go
+  const full = live || frames.length > 2; // three frames need the whole cabinet, so the radio moves left and the books go
   let out = '';
   // floor, with the light coming through each pane
   out += poly([[0, FLOOR], [W, FLOOR], [W, H], [0, H]], v('floor'));
@@ -186,6 +186,11 @@ function room(frames, live = false) {
   out += `<g transform="translate(330 668) scale(1 .3)">${box(-250, -128, 520, 256, v('quilt-c'))}${box(-234, -112, 488, 224, v('quilt-ground'))}`;
   for (const x of [-154, 10, 174]) out += star(x, 0, 84);
   out += '</g>';
+
+  // On the front page a word turns into four things: a sign outside, two pictures on the cabinet and one on the screen.
+  const make = live ? Object.fromEntries(frames.map((f) => [f.make, f])) : {};
+  const thing = (f, x, y, w, h, fit = 'xMidYMid slice') => `<g class="thing" id="made-${f.make}"><image href="${esc(f.cover)}" x="${n(x)}" y="${n(y)}" width="${n(w)}" height="${n(h)}" preserveAspectRatio="${fit}"/></g>`;
+  if (make.sign) out += `<a href="${esc(make.sign.href)}" class="frame"><title>${esc(make.sign.name)}</title>${box(1190, 470, 13, 118, '#5a3322')}${box(1190, 470, 4, 118, '#7a4d33')}${thing(make.sign, 1071, 396, 252, 108, 'xMidYMid meet')}</a>`;
 
   // steel and glass
   const steel = v('steel');
@@ -228,13 +233,14 @@ function room(frames, live = false) {
   if (!full) out += path(`M560 ${cy - 38}h22l-3 -24h-16Z`, v('pot')) + line(`M571 ${cy - 60}q-3 -20 -16 -30M571 ${cy - 60}q2 -24 12 -36M571 ${cy - 60}q0 -18 1 -34`, v('leaf'), 5);
 
   // project frames
-  for (const f of frames) {
+  for (const f of live ? [make.poster, make.postcard].filter(Boolean) : frames) {
     const x = f.x - f.w / 2;
     const y = cy - f.h - 12;
     out += path(`M${n(x + f.w + 6)} ${n(y + 14)}l12 8V${cy}h-12Z`, v('shade'));
     if (f.href) out += `<a href="${esc(f.href)}" class="frame"><title>${esc(f.name)}</title>`;
     out += `${box(x - 6, y - 6, f.w + 12, f.h + 18, v('frame'))}${box(x - 6, y - 6, 3, f.h + 18, v('frame-lit'))}`;
-    out += f.print
+    if (f.make) out += thing(f, x, y, f.w, f.h);
+    else out += f.print
       ? `<svg x="${n(x)}" y="${n(y)}" width="${f.w}" height="${f.h}" viewBox="0 0 900 1200" id="office-print">${f.print}</svg>`
       : `<image href="${esc(f.cover)}" x="${n(x)}" y="${n(y)}" width="${f.w}" height="${f.h}" preserveAspectRatio="xMidYMid slice"/>`;
     out += `${box(x, y, f.w, f.h, v('dim'))}${f.href ? '</a>' : ''}`;
@@ -246,7 +252,8 @@ function room(frames, live = false) {
   out += box(1172, 548, 450, 15, v('wood')) + box(1172, 548, 450, 5, v('wood-lit'));
   // screen
   out += path('M1352 548l8 -30h44l8 30Z', v('steel')) + box(1286, 398, 192, 124, v('steel'), ' rx="6"') + box(1293, 405, 178, 110, v('screen'));
-  out += box(1305, 419, 74, 9, v('screen-ink')) + box(1305, 437, 104, 6, v('screen-soft')) + box(1305, 450, 88, 6, v('screen-soft')) + box(1305, 463, 96, 6, v('screen-soft')) + box(1423, 419, 36, 50, v('roof')) + box(1305, 487, 154, 14, v('quilt-a'));
+  if (make.title) out += `<a href="${esc(make.title.href)}" class="frame"><title>${esc(make.title.name)}</title>${thing(make.title, 1293, 405, 178, 110)}${box(1293, 405, 178, 110, v('dim'))}</a>`;
+  else out += box(1305, 419, 74, 9, v('screen-ink')) + box(1305, 437, 104, 6, v('screen-soft')) + box(1305, 450, 88, 6, v('screen-soft')) + box(1305, 463, 96, 6, v('screen-soft')) + box(1423, 419, 36, 50, v('roof')) + box(1305, 487, 154, 14, v('quilt-a'));
   // lamp
   if (live) out += '<g class="press" id="lamp" role="button" tabindex="0" aria-pressed="false" aria-label="Lamp"><title>Turn the lamp on or off</title>';
   out += path('M1500 400L1546 424L1500 548H1400Z', v('lamp-glow'), live ? ' class="glow"' : '');

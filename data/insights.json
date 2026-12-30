@@ -1,5 +1,33 @@
 [
   {
+    "id": "a-win-can-be-luck",
+    "title": "A better score can be luck",
+    "short": "A 4-point win on 50 test cases loses about 1 time in 4 when you run the same test again.",
+    "text": [
+      "Run It Again opens with a common result: the old prompt got 41 of 50 cases right, and the new one got 43. That looks like progress.",
+      "The page then runs the same test 1,000 more times. The new prompt wins 676 of them, the old one wins 231, and the rest are ties. To trust a gap that small you need more than 1,300 cases.",
+      "So before you switch, read the cases where only one of the two was right. There are often fewer than 20, and they tell you more than the score does."
+    ],
+    "seen": [
+      "projects/run-it-again/"
+    ],
+    "added": "2026-12-29"
+  },
+  {
+    "id": "the-page-goes-first",
+    "title": "Let the page go first",
+    "short": "The front page now types a word by itself, so you see what it does before you touch it.",
+    "text": [
+      "The front page used to wait. It had a headline, two buttons and a picture, and nothing happened until you scrolled or pressed something.",
+      "Now a word comes up out of the sea as you arrive, and the office makes four things with it. Then the page types a second word and stops. You have seen the whole idea before reading a line about it.",
+      "It stops the moment you press or type, and it never starts for people who ask their device for less motion."
+    ],
+    "seen": [
+      "./"
+    ],
+    "added": "2026-12-29"
+  },
+  {
     "id": "one-unlucky-start",
     "title": "One bad start can hide a good idea",
     "short": "The puzzle in Word of Mouth sometimes ended on the first no, so now five people start it.",

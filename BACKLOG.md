@@ -4,11 +4,24 @@ New projects come from `data/ideas.json`, which the front page shows. A nightly 
 or something better that turned up while working. Finished items leave this list and go in the changelog.
 
 - AI Sketchbook: a new lesson at least once a week, in the order of `projects/ai-sketchbook/plan.json`. Its README says how.
+- Twin Tools, first night: paste tool names and descriptions, get the pairs that share the most words, with the shared words marked. Say on the page that words are not meaning: two tools can clash without sharing any.
+- Twin Tools, second night: rewrite one description beside the other and watch the two move apart.
+- Second Judge: paste two columns of marks. Agreement, agreement beyond luck, and the cases to read first. The reader in `projects/run-it-again/rerun.js` already takes pasted marks.
 - January 1: the five checks from the style guide on every page, instead of a new project.
 - Agent Walkthrough, first night: one job, like booking a trip, shown step by step from `data/`, with a stop at each point where a person decides.
 - Agent Walkthrough, second night: choose a different answer at each stop and see what the agent does next.
+- Sorting Table: paste wrong answers, drag them into piles, count the piles, and say when 20 in a row made no new pile.
+- What Survives: paste a long chat, mark the rules, shrink the space, and see which rules are left when the oldest messages go or are summed up.
+- Leaky Pipe: steps, how often each works, retries and checks. A thousand jobs flow through. The sums are easy, so the picture has to show which step to fix.
+- Run It Again: a way in for marks from 1 to 5, and three prompts at once.
 - Wave Lab: draw one wave and hear it, add a second, and see when two notes fit. The sounds in `assets/site.js` are a start.
 - Chance Room: coins, dice and birthdays, 10,000 at a time, with a guess before each run.
+- Shared Start: two requests in a row, the first letter where they differ, and what it costs.
+- Side by Side: steps with times, dragged next to each other, and the wait before the first word.
+- Not In There: a document and the data taken from it, with every value that isn't in the document lit up.
+- Green Wave: traffic lights on one street, timed so cars never stop.
+- Lost Postcard: a message finds another way when a cable is cut.
+- Quake Table: a tower, a shaking ground, and the one rhythm that knocks it down.
 - Word of Mouth: a second lesson on why people stop using things, with a slider for how many come back.
 - Ticket Booth: an event name, a date and a place in, a printable sheet of ten numbered tickets out. Start from Pocket Zine's print layout.
 - Patch Maker: a word and a picture as an embroidered patch, with stitches drawn along the edge. PNG with a clear background.
@@ -27,7 +40,7 @@ or something better that turned up while working. Finished items leave this list
 - Night Press: let people pick their own two ink colors.
 - Title Cards: put a name or a page number in the corner, for a set of slides.
 - Patterns: a tenth piece when a project needs one, like a date you can drag.
-- Front page: a search box once there are more than twelve projects.
+- Front page: let the pennant and the quilt change with the word too.
 
 Waiting for a yes before anyone builds them:
 

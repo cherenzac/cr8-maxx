@@ -1,11 +1,21 @@
 [
   {
+    "name": "Run It Again",
+    "path": "projects/run-it-again/",
+    "kind": "engineer",
+    "what": "Put in two test scores. It runs the same test 1,000 more times, and shows how often the winner changes and how many cases you need.",
+    "alt": "Two sailboats race above the water. Under it, orange and green dots fall into a pile, most of them on the green side",
+    "also": "eval prompt a/b test score sample size significance luck noise better",
+    "added": "2026-12-29"
+  },
+  {
     "name": "Word of Mouth",
     "path": "projects/word-of-mouth/",
     "kind": "learn",
     "what": "See why some things spread and others stop. Choose how many people each person tells, and watch it move through a crowd of 400.",
     "alt": "A crowd of small dots at night, with yellow lines running from one dot to the many it reached",
-    "added": "2026-12-29"
+    "added": "2026-12-29",
+    "also": "viral spread growth marketing share"
   },
   {
     "name": "AI Sketchbook",
@@ -13,7 +23,8 @@
     "kind": "learn",
     "what": "Learn how AI works from small moving drawings: tokens, caching, context, choosing a model and what a finished task costs.",
     "alt": "A drawing of a pelican with a full beak, and small word cards flying in",
-    "added": "2026-12-28"
+    "added": "2026-12-28",
+    "also": "tokens caching context agents evals cost model lessons llm"
   },
   {
     "name": "Pocket Zine",
@@ -21,7 +32,8 @@
     "kind": "print",
     "what": "Type eight short notes and print one sheet of paper. Fold it and you have a small booklet to hand out.",
     "alt": "A printed sheet of eight pages beside three small folded booklets",
-    "added": "2026-12-28"
+    "added": "2026-12-28",
+    "also": "booklet fold print paper small book"
   },
   {
     "name": "Road Trip Cards",
@@ -29,7 +41,8 @@
     "kind": "picture",
     "what": "Type the name of a place and get a postcard of it, with its coast, mountains, desert or city.",
     "alt": "Three postcards: Big Sur in large letters over a coast, a desert and a lake",
-    "added": "2026-12-28"
+    "added": "2026-12-28",
+    "also": "postcard travel place"
   },
   {
     "name": "Quilt Blocks",
@@ -37,7 +50,8 @@
     "kind": "print",
     "what": "Design one patchwork square and see it repeated across a whole quilt. You get a picture and a list of the pieces to cut.",
     "alt": "Two patchwork quilts hanging on a line in front of green hills",
-    "added": "2026-12-28"
+    "added": "2026-12-28",
+    "also": "patchwork sewing fabric pattern"
   },
   {
     "name": "Card Stack",
@@ -45,7 +59,8 @@
     "kind": "daily",
     "what": "Paste in the notes and links you saved. It shows you five a day, and you keep each one or let it go.",
     "alt": "Index cards in a pile, with the top card swiped to one side",
-    "added": "2026-12-28"
+    "added": "2026-12-28",
+    "also": "notes links bookmarks reading saved swipe"
   },
   {
     "name": "Title Cards",
@@ -53,7 +68,8 @@
     "kind": "picture",
     "what": "Type a headline and get a finished picture for a slide, a video or a post.",
     "alt": "Three title cards in different sizes, each with a headline and a two-ink print",
-    "added": "2026-12-27"
+    "added": "2026-12-27",
+    "also": "headline slide thumbnail video cover post"
   },
   {
     "name": "Place Cards",
@@ -61,7 +77,8 @@
     "kind": "daily",
     "what": "Make a link for a place, like your desk. Open it there and it shows you one step at a time.",
     "alt": "Three phones, each showing one step over a rising sun",
-    "added": "2026-12-27"
+    "added": "2026-12-27",
+    "also": "routine habit checklist steps desk nfc"
   },
   {
     "name": "Sign Shop",
@@ -69,7 +86,8 @@
     "kind": "picture",
     "what": "Type a few lines and get a picture of a wooden trail sign, with arrows and distances.",
     "alt": "A wooden trail sign by the sea with arrows to Lookout Trail, Tide Pools and Picnic Tables",
-    "added": "2026-12-27"
+    "added": "2026-12-27",
+    "also": "wooden trail sign arrow"
   },
   {
     "name": "Night Press",
@@ -77,6 +95,7 @@
     "kind": "picture",
     "what": "Type a word and get a poster: a two-color picture you can print or use as a wallpaper.",
     "alt": "Three Night Press prints side by side: waves, quarter circles and hills",
-    "added": "2026-12-27"
+    "added": "2026-12-27",
+    "also": "poster wallpaper print art pattern"
   }
 ]

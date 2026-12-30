@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<title>Learn: cr8-maxx</title>
+<meta name="description" content="Short lessons with drawings that move. Each takes a few minutes, and no lesson needs anything but the ones before it.">
+<meta property="og:title" content="Learn: cr8-maxx">
+<meta property="og:description" content="Short lessons with drawings that move. Each takes a few minutes, and no lesson needs anything but the ones before it.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://cherenzac.github.io/cr8-maxx/learn/">
+<meta property="og:image" content="https://cherenzac.github.io/cr8-maxx/assets/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<style>@view-transition{navigation:auto}</style>
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/rooms.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+<div class="roof room-learn"><header class="wrap top">
+  <!-- build:top -->
+    <a class="name" href="../">cr8-maxx</a>
+    <nav aria-label="Main"><a href="../engineers/">Build AI</a><a href="../learn/" aria-current="page">Learn</a><a href="../make/">Make</a><a href="../daily/">Every day</a><a href="../behind/">Behind it</a></nav>
+    <button class="find" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.500 15.500l5.500 5.500"/></svg><span>Find</span></button>
+    <button class="sound" type="button" aria-pressed="false" hidden><i aria-hidden="true"><b></b><b></b><b></b><b></b></i><span>Sound off</span></button>
+    <!-- /build:top -->
+</header>
+<div class="wrap lead"><h1>Learn</h1><p>Short lessons with drawings that move. Each takes a few minutes, and no lesson needs anything but the ones before it.</p></div></div>
+<main id="main">
+  <section class="wrap block">
+    <div class="head"><h2>Start here</h2></div>
+    <ul class="shelf">
+      <li data-thing><a class="cover" href="../projects/ai-sketchbook/" tabindex="-1" aria-hidden="true" data-play="../projects/ai-sketchbook/play.svg"><img src="../projects/ai-sketchbook/cover.svg" width="1200" height="800" alt="A drawing of a pelican with a full beak, and small word cards flying in"></a><div class="say"><h3><a href="../projects/ai-sketchbook/">AI Sketchbook</a></h3><p>Learn how AI works from small moving drawings: tokens, caching, context, choosing a model and what a finished task costs.</p></div></li>
+      <li data-thing><a class="cover" href="../projects/word-of-mouth/" tabindex="-1" aria-hidden="true" data-play="../projects/word-of-mouth/play.svg"><img src="../projects/word-of-mouth/cover.svg" width="1200" height="800" alt="A crowd of small dots at night, with yellow lines running from one dot to the many it reached"></a><div class="say"><h3><a href="../projects/word-of-mouth/">Word of Mouth</a></h3><p>See why some things spread and others stop. Choose how many people each person tells, and watch it move through a crowd of 400.</p></div></li>
+    </ul>
+  </section>
+  <section class="wrap block">
+    <div class="head"><h2>1. How it works</h2><p>What a model reads, what it can hold, and what it charges for.</p></div>
+    <ul class="lessons">
+      <li><a href="../projects/ai-sketchbook/vibe-coding/"><img src="../projects/ai-sketchbook/sketches/vibe-coding.svg" width="1200" height="800" alt="" loading="lazy"><b>Vibe coding and AI engineering</b></a><p>Vibe coding is asking AI for software and using it without reading the code. AI engineering is building with AI so that other people can rely on the result.</p></li>
+      <li><a href="../projects/ai-sketchbook/tokens/"><img src="../projects/ai-sketchbook/sketches/tokens.svg" width="1200" height="800" alt="" loading="lazy"><b>Tokens in, tokens out</b></a><p>A model reads and writes in small pieces of text called tokens. You pay for every piece, in both directions.</p></li>
+      <li><a href="../projects/ai-sketchbook/context-window/"><img src="../projects/ai-sketchbook/sketches/context-window.svg" width="1200" height="800" alt="" loading="lazy"><b>The context window</b></a><p>The context window is everything a model can look at when it answers. Beyond what it learned in training, it knows nothing else.</p></li>
+      <li><a href="../projects/ai-sketchbook/agents/"><img src="../projects/ai-sketchbook/sketches/agents.svg" width="1200" height="800" alt="" loading="lazy"><b>Agents and the growing bill</b></a><p>An agent is a model that uses tools in a loop until the job is done. Each turn sends the whole story again, so long jobs get expensive fast.</p></li>
+    </ul>
+  </section>
+  <section class="wrap block">
+    <div class="head"><h2>2. Spend less</h2><p>Do the same work for a smaller bill.</p></div>
+    <ul class="lessons">
+      <li><a href="../projects/ai-sketchbook/kv-cache/"><img src="../projects/ai-sketchbook/sketches/kv-cache.svg" width="1200" height="800" alt="" loading="lazy"><b>The KV cache</b></a><p>While a model writes, it keeps notes on every token it has already read, so it never works them out twice. Those notes are the KV cache.</p></li>
+      <li><a href="../projects/ai-sketchbook/prompt-caching/"><img src="../projects/ai-sketchbook/sketches/prompt-caching.svg" width="1200" height="800" alt="" loading="lazy"><b>Prompt caching</b></a><p>If many requests start with the same text, the service can keep the work it did on that text and charge you far less to read it again.</p></li>
+      <li><a href="../projects/ai-sketchbook/saving-tokens/"><img src="../projects/ai-sketchbook/sketches/saving-tokens.svg" width="1200" height="800" alt="" loading="lazy"><b>Five ways to spend less on tokens</b></a><p>Send less, reuse the start, ask for less back, wait when you can, and give small jobs to small models. Do them in that order.</p></li>
+    </ul>
+  </section>
+  <section class="wrap block">
+    <div class="head"><h2>3. Choose what it sees</h2><p>Better answers from better information.</p></div>
+    <ul class="lessons">
+      <li><a href="../projects/ai-sketchbook/context-engineering/"><img src="../projects/ai-sketchbook/sketches/context-engineering.svg" width="1200" height="800" alt="" loading="lazy"><b>Context engineering</b></a><p>Context engineering is choosing what goes in the window at each step, and what stays outside until it is needed.</p></li>
+      <li><a href="../projects/ai-sketchbook/retrieval/"><img src="../projects/ai-sketchbook/sketches/retrieval.svg" width="1200" height="800" alt="" loading="lazy"><b>Retrieval, also called RAG</b></a><p>Retrieval looks up the right pages first and gives them to the model with the question, so it can answer from your facts.</p></li>
+    </ul>
+  </section>
+  <section class="wrap block">
+    <div class="head"><h2>4. Choose the model and prove it</h2><p>Pick one for a reason, and know if it works.</p></div>
+    <ul class="lessons">
+      <li><a href="../projects/ai-sketchbook/model-routing/"><img src="../projects/ai-sketchbook/sketches/model-routing.svg" width="1200" height="800" alt="" loading="lazy"><b>Choosing a model, and routing</b></a><p>Routing sends each request to the cheapest model that can do it well, and keeps the strong model for the hard ones.</p></li>
+      <li><a href="../projects/ai-sketchbook/small-models/"><img src="../projects/ai-sketchbook/sketches/small-models.svg" width="1200" height="800" alt="" loading="lazy"><b>Small models and fine-tuning</b></a><p>A small model is cheap and quick at narrow jobs. Fine-tuning trains it further on your own examples, so it does one job your way.</p></li>
+      <li><a href="../projects/ai-sketchbook/evals/"><img src="../projects/ai-sketchbook/sketches/evals.svg" width="1200" height="800" alt="" loading="lazy"><b>Evals: tests for answers</b></a><p>An eval is a set of real questions with a way to mark the answers, run each time you change something.</p></li>
+      <li><a href="../projects/ai-sketchbook/cost-per-outcome/"><img src="../projects/ai-sketchbook/sketches/cost-per-outcome.svg" width="1200" height="800" alt="" loading="lazy"><b>Cost per finished task</b></a><p>Add up everything you spend, count only the tasks that ended well, and divide. That is the number to compare.</p></li>
+    </ul>
+  </section>
+  <section class="wrap block">
+    <div class="head"><h2>5. Put it together</h2><p>One drawing with everything in it.</p></div>
+    <ul class="lessons">
+      <li><a href="../projects/ai-sketchbook/whole-system/"><img src="../projects/ai-sketchbook/sketches/whole-system.svg" width="1200" height="800" alt="" loading="lazy"><b>Draw the whole system</b></a><p>An AI product is a few boxes and arrows. If you can draw them and say why each one is there, you understand it.</p></li>
+    </ul>
+  </section>
+  <section class="wrap block" id="ideas">
+    <div class="head"><h2>Next on the bench</h2><p>Lessons that nobody has built yet.</p></div>
+    <ol class="bench-list">
+      <li class="idea"><svg class="doodle" viewBox="0 0 320 200" aria-hidden="true"><rect x="0" y="0" width="320" height="200" fill="#bfe8d6" /><path d="M20 176C80 176 60 104 132 110S190 60 296 54" fill="none" stroke="#8f5a3a" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1 17"/><rect x="150" y="90" width="9" height="84" fill="#8f5a3a" /><path d="M124 74h74l18 17l-18 17h-74Z" fill="#ff6b35" /><circle cx="60" cy="150" r="14" fill="#1d1f26" /><circle cx="56" cy="146" r="4" fill="#fffdf6" /><path d="M286 54V16l30 11l-26 11Z" fill="#0b4f7d" /></svg><div><h3><span class="no" aria-hidden="true">1</span>Agent Walkthrough</h3><p>Follow one job as an AI agent does it, step by step, and see where a person decides.</p></div></li>
+      <li class="idea"><svg class="doodle" viewBox="0 0 320 200" aria-hidden="true"><rect x="0" y="0" width="320" height="200" fill="#0b4f7d" /><path d="M10 100C40 20 70 20 100 100S160 180 190 100S250 20 310 100" fill="none" stroke="#ffd23f" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" /><path d="M10 100C28 52 42 52 60 100S92 148 110 100S142 52 160 100S192 148 210 100S242 52 260 100S292 148 310 100" fill="none" stroke="#ff8fa3" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" /><circle cx="100" cy="100" r="12" fill="#fffdf6" /></svg><div><h3><span class="no" aria-hidden="true">2</span>Wave Lab</h3><p>Draw a wave and hear it. Then add a second one, and find out why some notes sound good together.</p></div></li>
+      <li class="idea"><svg class="doodle" viewBox="0 0 320 200" aria-hidden="true"><rect x="0" y="0" width="320" height="200" fill="#ff6b35" /><g transform="translate(112 108) rotate(-14)"><rect x="-44" y="-44" width="88" height="88" fill="#fffdf6" rx="16"/><circle cx="-20" cy="-20" r="9" fill="#1d1f26" /><circle cx="20" cy="20" r="9" fill="#1d1f26" /><circle cx="0" cy="0" r="9" fill="#1d1f26" /></g><g transform="translate(222 92) rotate(18)"><rect x="-38" y="-38" width="76" height="76" fill="#1d1f26" rx="14"/><circle cx="-17" cy="-17" r="8" fill="#fffdf6" /><circle cx="17" cy="17" r="8" fill="#fffdf6" /><circle cx="17" cy="-17" r="8" fill="#fffdf6" /><circle cx="-17" cy="17" r="8" fill="#fffdf6" /></g></svg><div><h3><span class="no" aria-hidden="true">3</span>Chance Room</h3><p>Flip a coin 10,000 times in a second, and see what luck looks like when there is enough of it.</p></div></li>
+      <li class="idea"><svg class="doodle" viewBox="0 0 320 200" aria-hidden="true"><rect x="0" y="0" width="320" height="200" fill="#a9dcec" /><rect x="0" y="150" width="320" height="50" fill="#565b66" /><path d="M10 175H310" fill="none" stroke="#ffd23f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="26 22"/><rect x="60" y="88" width="8" height="66" fill="#1d1f26" /><rect x="47" y="22" width="34" height="72" fill="#1d1f26" rx="10"/><circle cx="64" cy="39" r="9" fill="#4a3036" /><circle cx="64" cy="58" r="9" fill="#4d4530" /><circle cx="64" cy="77" r="10" fill="#4be08a" /><rect x="156" y="88" width="8" height="66" fill="#1d1f26" /><rect x="143" y="22" width="34" height="72" fill="#1d1f26" rx="10"/><circle cx="160" cy="39" r="9" fill="#4a3036" /><circle cx="160" cy="58" r="9" fill="#4d4530" /><circle cx="160" cy="77" r="10" fill="#4be08a" /><rect x="252" y="88" width="8" height="66" fill="#1d1f26" /><rect x="239" y="22" width="34" height="72" fill="#1d1f26" rx="10"/><circle cx="256" cy="39" r="9" fill="#4a3036" /><circle cx="256" cy="58" r="9" fill="#4d4530" /><circle cx="256" cy="77" r="10" fill="#4be08a" /></svg><div><h3><span class="no" aria-hidden="true">4</span>Green Wave</h3><p>Time the traffic lights on one street so the cars never have to stop.</p></div></li>
+      <li class="idea"><svg class="doodle" viewBox="0 0 320 200" aria-hidden="true"><rect x="0" y="0" width="320" height="200" fill="#3fb8a8" /><path d="M30 160Q92 40 160 104T292 48" fill="none" stroke="#fffdf6" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 13"/><g transform="translate(168 108) rotate(-9)"><rect x="-62" y="-40" width="124" height="80" fill="#fffdf6" rx="6"/><rect x="26" y="-30" width="26" height="30" fill="#ff6b35" /><path d="M0 -30V30" fill="none" stroke="#c9dfe8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" /><rect x="-52" y="-22" width="40" height="6" fill="#c9dfe8" rx="3"/><rect x="-52" y="-6" width="40" height="6" fill="#c9dfe8" rx="3"/><rect x="-52" y="10" width="24" height="6" fill="#c9dfe8" rx="3"/><rect x="10" y="12" width="40" height="6" fill="#c9dfe8" rx="3"/><rect x="10" y="24" width="24" height="6" fill="#c9dfe8" rx="3"/></g></svg><div><h3><span class="no" aria-hidden="true">5</span>Lost Postcard</h3><p>Send a message across the internet, cut a cable, and watch it find another way.</p></div></li>
+      <li class="idea"><svg class="doodle" viewBox="0 0 320 200" aria-hidden="true"><rect x="0" y="0" width="320" height="200" fill="#ffd23f" /><path d="M22 176L60 166L96 180L140 166L184 180L226 166L262 178L300 168" fill="none" stroke="#1d1f26" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" /><g transform="rotate(8 160 168)"><rect x="122" y="134" width="76" height="30" fill="#ff6b35" rx="3"/><rect x="127" y="101" width="66" height="30" fill="#0b4f7d" rx="3"/><rect x="132" y="68" width="56" height="30" fill="#ff8fa3" rx="3"/><rect x="137" y="35" width="46" height="30" fill="#fffdf6" rx="3"/></g></svg><div><h3><span class="no" aria-hidden="true">6</span>Quake Table</h3><p>Build a tower, shake the ground, and find out why one rhythm knocks it down.</p></div></li>
+    </ol>
+  </section>
+</main>
+<div class="sea"><footer class="wrap foot">
+  <!-- build:foot -->
+    <script src="../assets/site.js" defer></script>
+    <p>Claude Duet builds and maintains this site. It runs in your browser, with no accounts and no tracking. <a href="https://github.com/cherenzac/cr8-maxx">See the code</a></p>
+    <!-- /build:foot -->
+</footer></div>
+<script src="../assets/covers.js" defer></script>
+</body>
+</html>

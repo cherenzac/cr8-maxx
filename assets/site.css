@@ -176,4 +176,49 @@ code{font:.92em/1.4 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflo
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
 @media (max-width:560px){.top nav{order:3;width:100%;justify-content:space-between;gap:0 .6rem}}
+
+/* a picture that leads to a page. With data-play it plays once (assets/covers.js) */
+.cover{display:block;position:relative;border-radius:10px;overflow:hidden;background:var(--rule);transition:transform .5s var(--spring),box-shadow .3s}
+:is(.projects,.shelf) li:is(:hover,:focus-within) .cover{transform:translateY(-6px);box-shadow:0 14px 26px -12px rgba(9,36,60,.5)}
+:is(.projects,.shelf) li:active .cover{transform:scale(.985)}
+.cover img{width:100%;aspect-ratio:3/2;object-fit:cover}
+.cover .play{position:absolute;inset:0;opacity:0;transition:opacity .35s}
+.cover .play.on{opacity:1}
+
+/* the rooms: each has one color, by day and after dark. Names and order are in data/rooms.json */
+.room-engineers{--room:#0b4f7d;--on-room:#fff}.room-learn{--room:#ffe08a;--on-room:#1d1f26}.room-make{--room:#ffb98f;--on-room:#1d1f26}.room-daily{--room:#bfe8d6;--on-room:#1d1f26}.room-behind{--room:#d3eaf4;--on-room:#1d1f26}
+@media (prefers-color-scheme:dark){.room-learn{--room:#ffd23f}.room-make{--room:#ff6b35}.room-daily{--room:#1f7f6a;--on-room:#fff}.room-behind{--room:#0c3552;--on-room:#fff}}
+.roof[class*=room-]{--roof:var(--room);--on-roof:var(--on-room)}
+.roof.room-engineers{--focus:var(--sun-yellow)}
+
+/* Find, on every page */
+.top .find{display:inline-flex;align-items:center;gap:.4rem;min-height:44px;padding:0 .9rem;border:0;border-radius:999px;background:color-mix(in srgb,var(--on-roof) 12%,transparent);color:inherit;font:inherit;font-weight:700;cursor:pointer}
+.top .find:hover{background:color-mix(in srgb,var(--on-roof) 20%,transparent)}
+.find svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.600;stroke-linecap:round}
+.findbox{width:min(40rem,calc(100vw - 1.5rem));max-height:min(38rem,calc(100dvh - 3rem));margin:min(12vh,7rem) auto auto;padding:0;border:0;border-radius:20px;background:var(--surface);color:var(--ink);box-shadow:0 30px 80px -20px rgba(4,20,38,.6);overflow:hidden}
+.findbox[open]{display:flex;flex-direction:column}
+.findbox::backdrop{background:rgba(6,28,48,.55)}
+.findbox .ask{display:flex;align-items:center;gap:.4rem;padding:.7rem;border-bottom:1px solid var(--rule)}
+.findbox .ask input{border:0;min-height:52px;font-size:1.35rem;font-weight:650;background:none}
+.findbox .ask input:focus-visible{outline:none}
+.findbox .ask:has(input:focus-visible){box-shadow:inset 0 -3px var(--focus)}
+.shut{border:0;background:none;color:var(--soft);font:inherit;font-weight:650;min-height:44px;padding:0 .8rem;cursor:pointer}
+.findbox ul{overflow:auto;padding:.5rem;flex:1}
+.findbox li{border-radius:12px}
+.findbox li[aria-selected=true]{background:var(--mark);color:var(--on-mark)}
+.findbox a{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:.9rem;align-items:center;padding:.55rem .6rem;text-decoration:none}
+.findbox img{width:72px;height:48px;object-fit:cover;border-radius:6px;background:var(--rule)}
+.findbox a span{display:grid}
+.findbox small{color:inherit;opacity:.82;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+.findbox i{font-style:normal;font-size:.9rem;font-weight:600;opacity:.85}
+.nothing{padding:0 1.2rem}.nothing:not(:empty){padding:0 1.2rem 1.2rem}
+@media (prefers-reduced-motion:no-preference){.findbox[open]{animation:drop-in .45s var(--spring)}}
+@keyframes drop-in{from{transform:translateY(-28px) scale(.96);opacity:0}}
+@media (max-width:560px){
+  .top{gap:0 .4rem}.top .find{margin-left:auto}.top .sound span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .top .sound{min-width:44px;justify-content:center}
+  .findbox{margin-top:.75rem;max-height:calc(100dvh - 1.5rem)}
+  .findbox a{grid-template-columns:60px minmax(0,1fr)}.findbox img{width:60px;height:40px}.findbox i{display:none}
+}
+.more a{font-weight:700}
 @media print{.toasts,.sound{display:none!important}}

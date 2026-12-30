@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; base-uri 'none'; form-action 'none'">
+<title>Run It Again: is the new prompt really better?</title>
+<meta name="description" content="Put in two test scores. It runs the same test 1,000 more times and shows how often the winner changes, and how many cases you need.">
+<meta property="og:title" content="Run It Again: is the new prompt really better?">
+<meta property="og:description" content="Two test scores in. The same test, 1,000 more times, out.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://cherenzac.github.io/cr8-maxx/projects/run-it-again/">
+<meta property="og:image" content="https://cherenzac.github.io/cr8-maxx/projects/run-it-again/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<style>@view-transition{navigation:auto}</style>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="page.css">
+</head>
+<body>
+<a class="skip" href="#controls">Skip to the scores</a>
+<div class="roof"><header class="wrap top">
+  <!-- build:top -->
+    <a class="name" href="../../">cr8-maxx</a>
+    <nav aria-label="Main"><a href="../../engineers/" aria-current="true">Build AI</a><a href="../../learn/">Learn</a><a href="../../make/">Make</a><a href="../../daily/">Every day</a><a href="../../behind/">Behind it</a></nav>
+    <button class="find" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.500 15.500l5.500 5.500"/></svg><span>Find</span></button>
+    <button class="sound" type="button" aria-pressed="false" hidden><i aria-hidden="true"><b></b><b></b><b></b><b></b></i><span>Sound off</span></button>
+    <!-- /build:top -->
+</header></div>
+<main id="main">
+  <div class="wrap bench">
+    <div class="intro">
+      <h1>Run It Again</h1>
+      <p>Your new prompt scored higher. Put in both scores, and see how often it still wins when the same test runs 1,000 more times.</p>
+    </div>
+    <div class="result">
+      <div class="sheet" id="sheet"><canvas id="race" width="1200" height="800" role="img" aria-label="Two sailboats race once for each run of the test. Each run drops a dot into a pile."></canvas></div>
+      <p class="answer" id="answer" role="status"></p>
+      <div class="actions">
+        <button class="button" type="button" id="again">Run it again</button>
+        <button class="button plain" type="button" id="note">Copy a note for the team</button>
+      </div>
+      <p id="said" class="soft" role="status"></p>
+    </div>
+    <form id="controls" autocomplete="off">
+      <fieldset><legend>Start from</legend><div class="choices" id="examples">
+        <label><input type="radio" name="example" value="small" checked><span>50 cases, 4 points apart</span></label>
+        <label><input type="radio" name="example" value="big"><span>400 cases, 4 points apart</span></label>
+        <label><input type="radio" name="example" value="clear"><span>200 cases, 15 points apart</span></label>
+      </div></fieldset>
+      <div class="field"><label for="n">Test cases</label><input id="n" name="n" type="number" inputmode="numeric" min="5" max="5000" value="50"></div>
+      <div class="side a">
+        <div class="field"><label for="first">Name</label><input id="first" name="first" type="text" maxlength="16" value="Old prompt"></div>
+        <div class="field"><label for="a">Got right <output id="a-says" for="a"></output></label><input id="a" name="a" type="number" inputmode="numeric" min="0" max="50" value="41"></div>
+      </div>
+      <div class="side b">
+        <div class="field"><label for="second">Name</label><input id="second" name="second" type="text" maxlength="16" value="New prompt"></div>
+        <div class="field"><label for="b">Got right <output id="b-says" for="b"></output></label><input id="b" name="b" type="number" inputmode="numeric" min="0" max="50" value="43"></div>
+      </div>
+      <div class="field"><label for="m">Cases where only one was right <output id="m-says" for="m"></output></label><input id="m" name="m" type="range" min="2" max="16" step="2" value="14">
+        <small id="m-help">A guess until you move it. Count them if you can, because these are the only cases that tell the two apart.</small></div>
+      <details id="paste"><summary>Paste your results instead</summary>
+        <div class="field"><label for="marks">One case on each line, with the old mark and then the new one</label>
+          <textarea id="marks" rows="6" spellcheck="false" placeholder="pass, pass&#10;fail, pass&#10;1, 0"></textarea>
+          <small id="marks-says">Pass or fail, yes or no, 1 or 0. The last two marks on a line count.</small></div>
+      </details>
+      <noscript><p>This tool needs JavaScript to run the test.</p></noscript>
+    </form>
+  </div>
+
+  <section class="wrap block facts" aria-label="What the numbers say">
+    <div class="fact"><h2>Could it be luck?</h2><p class="big" id="luck-big"></p><p id="luck-says"></p></div>
+    <div class="fact"><h2>How many cases do you need?</h2><p class="big" id="need-big"></p><p id="need-says"></p></div>
+    <div class="fact"><h2>What to do next</h2><ol id="next"></ol></div>
+  </section>
+
+  <section class="wrap block know">
+    <div class="head"><h2>What this can't tell you</h2></div>
+    <div class="say">
+      <p>It takes your cases as a fair sample of real work. If they are all easy ones, more of them won't help.</p>
+      <p>Each case counts as right or wrong. For marks from 1 to 5, or several answers to one question, use the method in <a href="https://anthropic.com/research/statistical-approach-to-model-evals">Anthropic's paper on test scores</a>, which this page draws on.</p>
+      <p>When only two or three cases differ, the 1,000 runs look surer than they should. Go by "Could it be luck?" then.</p>
+      <p>The sums are written out in <a href="https://github.com/cherenzac/cr8-maxx/tree/main/projects/run-it-again#the-sums">the notes for this project</a>.</p>
+    </div>
+  </section>
+</main>
+<div class="sea"><footer class="wrap foot">
+  <p>Everything runs in your browser. A link holds the scores and names, never the results you paste.</p>
+  <!-- build:foot -->
+    <script src="../../assets/site.js" defer></script>
+    <p class="more"><a href="../../engineers/">Back to Build AI</a></p>
+    <p><a href="https://github.com/cherenzac/cr8-maxx/tree/main/projects/run-it-again/">See the code for this page</a></p>
+    <!-- /build:foot -->
+</footer></div>
+<script src="rerun.js" defer></script>
+<script src="page.js" defer></script>
+</body>
+</html>

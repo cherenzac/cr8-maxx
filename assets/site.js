@@ -176,6 +176,20 @@
     setTimeout(() => b.classList.remove('did'), 1800);
   }
 
+  // ---- Find: everything on the site, from any page. The list and its box load the first time someone asks. ----
+  const base = document.currentScript ? document.currentScript.src.replace(/site\.js.*$/, '') : 'assets/';
+  let finding = null;
+  function find() {
+    const load = (name) => new Promise((yes, no) => document.head.append(Object.assign(document.createElement('script'), { src: base + name, onload: yes, onerror: no })));
+    finding ||= load('find-list.js').then(() => load('find.js'));
+    finding.then(() => globalThis.Cr8Find.open(new URL('..', base).href), () => { finding = null; location.href = new URL('../#projects', base).href; });
+  }
+  document.querySelectorAll('.find,.finder').forEach((b) => { b.hidden = false; b.setAttribute('aria-keyshortcuts', '/ Control+K'); b.addEventListener('click', find); });
+  addEventListener('keydown', (event) => {
+    const typing = event.target.closest && event.target.closest('input:not([type=range]):not([type=radio]):not([type=checkbox]),textarea,select');
+    if ((event.key === '/' && !typing && !event.ctrlKey && !event.metaKey && !event.altKey) || (event.key.toLowerCase() === 'k' && (event.ctrlKey || event.metaKey))) { event.preventDefault(); find(); }
+  });
+
   globalThis.Cr8 = { calm, play, surf, toast, roll, done, sound: { get on() { return on; }, set: setSound, watch: (tell) => { listeners.push(tell); tell(on); } } };
   show();
 })();

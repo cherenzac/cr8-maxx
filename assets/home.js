@@ -2,19 +2,12 @@
    Without this script the page is whole: a still picture, a list of projects and a list of insights. */
 (function () {
   'use strict';
-  const { calm, play, surf, sound, roll } = globalThis.Cr8;
-  const press = globalThis.NightPress;
+  const { calm, play, surf, sound, toast } = globalThis.Cr8;
   const $ = (id) => document.getElementById(id);
   const two = (v) => String(v).padStart(2, '0');
 
-  // ---- today's print, in its frame ----
   const now = new Date();
-  const today = press.forDate(`${now.getFullYear()}-${two(now.getMonth() + 1)}-${two(now.getDate())}`);
-  const frame = $('office-print');
-  if (frame) {
-    frame.innerHTML = press.render(today).replace(/^<svg[^>]*>|<\/svg>$/g, '');
-    frame.closest('a').setAttribute('href', 'projects/night-press/' + press.toHash(today));
-  }
+  const big = globalThis.BigWord;
 
   // ---- light: four color tables, mixed by the time of day ----
   const LIGHT = globalThis.OfficeLight;
@@ -106,7 +99,9 @@
   let picked = false;
   const spoken = (t) => { const at = Math.round(t * 60) % 1440; const h = Math.floor(at / 60); return `${h % 12 || 12}:${two(at % 60)} ${h < 12 ? 'AM' : 'PM'}`; };
   const hawaii = () => { const [h, m] = new Date().toLocaleTimeString('en-GB', { timeZone: 'Pacific/Honolulu', hour: '2-digit', minute: '2-digit' }).split(':').map(Number); return (h % 24) + m / 60; };
+  let dawn = 0; // the first seconds, when the page runs through the morning
   const tell = () => {
+    if (dawn) return;
     clock.textContent = picked ? `It is ${spoken(time)} in the office now. In Hawaii it is ${spoken(hawaii())}.` : `This office is in Hawaii, where it is ${spoken(time)}. Drag the sun to change the time.`;
     slider.setAttribute('aria-valuetext', spoken(time));
   };
@@ -126,7 +121,7 @@
     })(start);
   }
   const pick = (t, smooth) => { picked = true; back.hidden = false; lamp = null; setTime(t, smooth); };
-  function tick() { if (!picked) setTime(hawaii()); else tell(); }
+  function tick() { if (!picked && !dawn) setTime(hawaii()); else tell(); }
   $('light').hidden = false;
   slider.addEventListener('input', () => pick(slider.value / 60));
   document.querySelectorAll('.hours button').forEach((b) => {
@@ -156,6 +151,7 @@
   });
   office.addEventListener('pointermove', (event) => {
     const p = spot(event);
+    if (!hold && event.pointerType === 'mouse' && !event.target.closest('a,.press')) office.classList.toggle('on-letter', !onStar(p) && big.pass(p));
     if (hold) { pick(hold.time + ((p.x - hold.x) / 410) * 12.6); return; }
     if (event.pointerType === 'mouse') {
       office.classList.toggle('near-sun', !event.target.closest('a,.press') && onStar(p));
@@ -168,6 +164,7 @@
   office.addEventListener('click', (event) => {
     if (event.target.closest('a,.press')) return;
     const p = spot(event);
+    if (!onStar(p) && big.poke(p)) return;
     if (p.y > HORIZON + 6 && p.y < 560 && !onStar(p)) { rings.push({ x: p.x, y: p.y, at: performance.now() }); play('drop'); if (!moving) still(); }
   });
 
@@ -204,6 +201,8 @@
     water.width = Math.round(w * sharp); water.height = Math.round(h * sharp);
     const k = Math.max(w / 1600, h / 720) * sharp;
     view = { k, x: water.width / 2 - 800 * k, y: water.height - 720 * k };
+    const wide = water.width / k; // how much of the picture is on the screen
+    big.fit(wide > 1250 ? 694 : 800, Math.min(910, wide * 0.92)); // between the palm on the left and the cliffs on the right
     place();
     if (!moving) still();
   }
@@ -258,6 +257,7 @@
       }
       pen.fill();
     }
+    big.draw(pen, t, { left, right, wave: (x) => lift(TOPS[0], x, t), foam: write(mix(colors.foam, [255, 255, 255, 1], 0.6)), night: star.sun ? 0 : 1 });
     for (let i = rings.length - 1; i >= 0; i--) {
       const age = (performance.now() - rings[i].at) / 1000;
       if (age > 2.2) { rings.splice(i, 1); continue; }
@@ -269,12 +269,12 @@
       }
     }
   }
-  const still = () => draw(12);
+  const still = () => { draw(12); };
   let last = 0;
   function loop(at) {
     if (!moving) return;
     requestAnimationFrame(loop);
-    if (at - last < 31) return; // about 30 pictures a second is plenty for water
+    if (at - last < (!big.busy ? 31 : 12)) return; // water needs about 30 pictures a second, jumping letters need more
     last = at;
     draw(at / 1000);
     if (sea) sea.height(0.5 + 0.5 * Math.sin((at / 1000) * TOPS[1].w));
@@ -289,43 +289,42 @@
   document.addEventListener('visibilitychange', run);
   calm.addEventListener('change', run);
   dark.addEventListener('change', paint);
-  tick();
+  globalThis.Sea = { once: () => { if (!moving) still(); } };
+  // The page opens before sunrise and runs through the day to the time it is in Hawaii.
+  if (calm.matches) { tick(); big.start(); } else {
+    dawn = 1; time = 4.6; paint();
+    const to = hawaii();
+    const end = to > 5 ? to : to + 24;
+    const from = performance.now();
+    setTimeout(() => big.start(), 500);
+    (function rise(at) {
+      if (picked) { dawn = 0; return; }
+      const t = Math.min(1, Math.max(0, (at - from) / 2600));
+      time = (4.6 + (end - 4.6) * (1 - (1 - t) ** 2.4)) % 24;
+      paint();
+      if (t < 1) requestAnimationFrame(rise); else { dawn = 0; tell(); }
+    })(from);
+  }
+  tell();
   setInterval(tick, 20000);
 
-  // ---- counts roll up once ----
-  document.querySelectorAll('[data-roll]').forEach((el) => { const to = el.textContent; if (!calm.matches) { el.dataset.from = '0'; roll(el, to); } });
-
-  // ---- each cover plays once when it comes into view, and again under a pointer ----
-  let turn = 0;
-  function start(cover) {
-    if (calm.matches || cover.dataset.busy) return;
-    cover.dataset.busy = 'yes';
-    const film = Object.assign(new Image(), { className: 'play', alt: '' });
-    film.onload = () => {
-      cover.querySelectorAll('.play').forEach((old) => setTimeout(() => old.remove(), 400));
-      cover.append(film);
-      requestAnimationFrame(() => requestAnimationFrame(() => film.classList.add('on')));
-      setTimeout(() => { delete cover.dataset.busy; }, 4600);
-    };
-    film.onerror = () => { delete cover.dataset.busy; };
-    film.src = `${cover.dataset.play}?${++turn}`; // a new address starts the picture from its beginning
-  }
-  const covers = [...document.querySelectorAll('[data-play]')];
-  const watch = new IntersectionObserver((entries) => {
-    entries.filter((e) => e.isIntersecting).forEach((e, i) => { watch.unobserve(e.target); setTimeout(() => start(e.target), 250 + i * 450); });
-  }, { threshold: 0.65 });
-  covers.forEach((cover) => {
-    watch.observe(cover);
-    cover.closest('li').addEventListener('pointerenter', (event) => { if (event.pointerType === 'mouse') start(cover); });
+  // ---- a link that carries the word ----
+  const send = $('send');
+  send.hidden = false;
+  send.addEventListener('click', async () => {
+    const word = $('word').value.trim() || 'aloha';
+    const link = `${location.origin}${location.pathname}#word=${encodeURIComponent(word)}`;
+    try { await navigator.clipboard.writeText(link); toast(`Link copied. It opens with "${word}" coming out of the sea.`); play('done'); }
+    catch { toast('Copying is blocked here, so the link is in your address bar.'); history.replaceState(null, '', link); }
   });
 
-  // ---- show one kind of project. The cards that stay slide to their new places. ----
+  // ---- show one room's projects. The cards that stay slide to their new places. ----
   const kinds = $('kinds');
   kinds.hidden = false;
   kinds.addEventListener('change', () => {
     const kind = kinds.elements.kind.value;
     const items = [...document.querySelectorAll('.projects li')];
-    const apply = () => items.forEach((li) => { li.hidden = !!kind && li.dataset.kind !== kind; });
+    const apply = () => items.forEach((li) => { li.hidden = !!kind && li.dataset.room !== kind; });
     if (calm.matches || !items[0].animate) { apply(); return; }
     const before = new Map(items.filter((li) => !li.hidden).map((li) => [li, li.getBoundingClientRect()]));
     apply();
