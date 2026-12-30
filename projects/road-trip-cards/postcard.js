@@ -679,7 +679,10 @@
     const lights = (at, h) =>
       `<rect x="5" y="${at}" width="11" height="${h}" rx="3" fill="#ff4a3a"/>` +
       `<rect x="84" y="${at}" width="11" height="${h}" rx="3" fill="#ff4a3a"/>` +
-      `${night ? `<circle cx="10" cy="${at + h / 2}" r="15" fill="#ff5a3c" opacity=".3"/>` + `<circle cx="90" cy="${at + h / 2}" r="15" fill="#ff5a3c" opacity=".3"/>` : ''}`;
+      (night
+        ? `<circle cx="10" cy="${at + h / 2}" r="15" fill="#ff5a3c" opacity=".3"/>` +
+          `<circle cx="90" cy="${at + h / 2}" r="15" fill="#ff5a3c" opacity=".3"/>`
+        : '');
     const base =
       `<ellipse cx="54" cy="1" rx="58" ry="7" fill="#12151d" opacity=".35"/>` +
       `<rect x="8" y="-18" width="16" height="19" rx="4" fill="${dark}"/>` +

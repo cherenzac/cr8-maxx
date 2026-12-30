@@ -21,14 +21,20 @@
     const people = [];
     let near = gap;
     for (let tries = 0; people.length < count; tries++) {
-      if (tries > 4000) { near *= 0.94; tries = 0; } // a full room: stand a little closer
+      if (tries > 4000) {
+        near *= 0.94;
+        tries = 0;
+      } // a full room: stand a little closer
       const x = rng.between(edge, w - edge);
       const y = rng.between(edge, h - edge);
       if (people.every((p) => (p.x - x) ** 2 + (p.y - y) ** 2 > near * near)) people.push({ x, y });
     }
     // Everyone knows the people around them, and two who are far away.
     people.forEach((p, i) => {
-      const order = people.map((q, j) => [j, (q.x - p.x) ** 2 + (q.y - p.y) ** 2]).filter(([j]) => j !== i).sort((a, b) => a[1] - b[1]);
+      const order = people
+        .map((q, j) => [j, (q.x - p.x) ** 2 + (q.y - p.y) ** 2])
+        .filter(([j]) => j !== i)
+        .sort((a, b) => a[1] - b[1]);
       p.knows = order.slice(0, 14).map(([j]) => j);
       for (let k = 0; k < 2; k++) p.knows.push(order[14 + Math.floor(rng() * (order.length - 14))][0]);
     });
@@ -46,8 +52,14 @@
     const from = people.map(() => -1);
     const rounds = [[]];
     const begin = [start < 0 ? middle : start];
-    while (begin.length < first) { const i = Math.floor(rng() * people.length); if (!begin.includes(i)) begin.push(i); }
-    begin.forEach((i) => { when[i] = 0; rounds[0].push(i); });
+    while (begin.length < first) {
+      const i = Math.floor(rng() * people.length);
+      if (!begin.includes(i)) begin.push(i);
+    }
+    begin.forEach((i) => {
+      when[i] = 0;
+      rounds[0].push(i);
+    });
     const asks = [[]];
     let told = 0;
     while (rounds[rounds.length - 1].length && rounds.length <= limit) {
@@ -60,10 +72,15 @@
           told++;
           const yes = rng() * 10 < joins;
           talks.push([i, j, yes && when[j] < 0]);
-          if (yes && when[j] < 0) { when[j] = rounds.length; from[j] = i; next.push(j); }
+          if (yes && when[j] < 0) {
+            when[j] = rounds.length;
+            from[j] = i;
+            next.push(j);
+          }
         }
       }
-      rounds.push(next); asks.push(talks);
+      rounds.push(next);
+      asks.push(talks);
     }
     if (!rounds[rounds.length - 1].length) rounds.pop();
     return { rounds, asks, when, from, told, total: rounds.reduce((sum, r) => sum + r.length, 0) };
@@ -80,8 +97,16 @@
     // The target is a number some setting really reaches, so it can always be solved.
     let target = 0;
     for (let i = 0; target < people.length * 0.12 || target > people.length * 0.9; i++) {
-      if (i > 400) { target = Math.round(people.length / 2); break; }
-      target = spread(people, { tells: 1 + Math.floor(rng() * 10), joins: 1 + Math.floor(rng() * 9), first: FIRST, seed: iso }).total;
+      if (i > 400) {
+        target = Math.round(people.length / 2);
+        break;
+      }
+      target = spread(people, {
+        tells: 1 + Math.floor(rng() * 10),
+        joins: 1 + Math.floor(rng() * 9),
+        first: FIRST,
+        seed: iso,
+      }).total;
     }
     return { target, tries: TRIES, first: FIRST };
   }
@@ -95,8 +120,16 @@
   /** What people send to a friend. It shows how the tries went and gives nothing away. */
   function share(iso, tries, target, size, link) {
     const won = tries.findIndex((t) => close(t.total, target, size));
-    const day = new Date(`${iso}T12:00:00Z`).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
-    return [`Word of Mouth, ${day}: ${won < 0 ? 'missed it' : `${won + 1} of ${TRIES} tries`}`, ...tries.map((t) => squares(t.total, target, size)), link].join('\n');
+    const day = new Date(`${iso}T12:00:00Z`).toLocaleDateString('en-US', {
+      month: 'short',
+      day: 'numeric',
+      timeZone: 'UTC',
+    });
+    return [
+      `Word of Mouth, ${day}: ${won < 0 ? 'missed it' : `${won + 1} of ${TRIES} tries`}`,
+      ...tries.map((t) => squares(t.total, target, size)),
+      link,
+    ].join('\n');
   }
 
   const api = { random, crowd, spread, brings, puzzle, squares, close, share, TRIES, FIRST };

@@ -220,7 +220,14 @@
         pages,
         svg:
           `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${n(wide)} ${n(h)}">` +
-          `${pages.map((number, i) => `<svg x="${n(i * w)}" width="${n(w)}" height="${n(h)}" viewBox="0 0 ${n(w)} ${n(h)}">` + `${page(s, number, w, h)}` + `</svg>`).join('')}` +
+          pages
+            .map(
+              (number, i) =>
+                `<svg x="${n(i * w)}" width="${n(w)}" height="${n(h)}" viewBox="0 0 ${n(w)} ${n(h)}">` +
+                page(s, number, w, h) +
+                `</svg>`,
+            )
+            .join('') +
           fold +
           `</svg>`,
       };

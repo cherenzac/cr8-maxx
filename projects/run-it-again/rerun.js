@@ -3,12 +3,24 @@
 (function (root) {
   'use strict';
   const MOST = 5000;
-  const whole = (value, lo, hi, or) => { const v = Math.round(Number(value)); return Number.isFinite(v) ? Math.min(hi, Math.max(lo, v)) : or; };
-  const text = (value, or) => String(value == null ? '' : value).replace(/\s+/g, ' ').trim().slice(0, 16) || or;
+  const whole = (value, lo, hi, or) => {
+    const v = Math.round(Number(value));
+    return Number.isFinite(v) ? Math.min(hi, Math.max(lo, v)) : or;
+  };
+  const text = (value, or) =>
+    String(value == null ? '' : value)
+      .replace(/\s+/g, ' ')
+      .trim()
+      .slice(0, 16) || or;
 
   function random(seed) {
     let s = seed >>> 0;
-    return () => { s = (s + 0x6d2b79f5) | 0; let t = Math.imul(s ^ (s >>> 15), 1 | s); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+    return () => {
+      s = (s + 0x6d2b79f5) | 0;
+      let t = Math.imul(s ^ (s >>> 15), 1 | s);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
   }
 
   /** The fewest and most cases on which only one of the two was right, given their scores. */
@@ -43,12 +55,24 @@
     const out = [];
     for (let i = 0; i < many; i++) {
       let [x, y, z] = [0, 0, 0];
-      for (let k = 0; k < s.n; k++) { const u = next(); if (u < p1) x++; else if (u < p2) y++; else if (u < p3) z++; }
+      for (let k = 0; k < s.n; k++) {
+        const u = next();
+        if (u < p1) x++;
+        else if (u < p2) y++;
+        else if (u < p3) z++;
+      }
       out.push([x + z, y + z]);
     }
     return out;
   }
-  const count = (list) => list.reduce((c, [a, b]) => { c[a > b ? 'first' : b > a ? 'second' : 'tie']++; return c; }, { first: 0, second: 0, tie: 0 });
+  const count = (list) =>
+    list.reduce(
+      (c, [a, b]) => {
+        c[a > b ? 'first' : b > a ? 'second' : 'tie']++;
+        return c;
+      },
+      { first: 0, second: 0, tie: 0 },
+    );
 
   /** If the two were equally good, how often would luck alone make a gap this big? The exact sign test, two-sided. */
   function luck(raw) {
@@ -57,7 +81,10 @@
     const less = Math.min(split(s).onlyA, split(s).onlyB);
     let term = -s.m * Math.LN2; // log of the chance of zero heads in m flips
     let sum = Math.exp(term);
-    for (let k = 1; k <= less; k++) { term += Math.log((s.m - k + 1) / k); sum += Math.exp(term); }
+    for (let k = 1; k <= less; k++) {
+      term += Math.log((s.m - k + 1) / k);
+      sum += Math.exp(term);
+    }
     return Math.min(1, 2 * sum);
   }
   /** Cases needed to see a gap this size 8 times in 10, when wrongly seeing one 1 time in 20 is all right. */
@@ -69,8 +96,16 @@
     return Math.max(5, Math.ceil((1.96 * Math.sqrt(p) + 0.8416 * Math.sqrt(Math.max(0, p - d * d))) ** 2 / (d * d)));
   }
   /** The smallest gap, in points out of 100, that this many cases would usually show. */
-  const smallest = (raw) => { const s = clean(raw); return Math.min(100, 280.16 * Math.sqrt(Math.max(s.m, 1) / s.n / s.n)); };
-  const verdict = (raw) => { const s = clean(raw); if (s.a === s.b) return 'level'; const p = luck(s); return p < 0.01 ? 'solid' : p < 0.05 ? 'likely' : 'close'; };
+  const smallest = (raw) => {
+    const s = clean(raw);
+    return Math.min(100, 280.16 * Math.sqrt(Math.max(s.m, 1) / s.n / s.n));
+  };
+  const verdict = (raw) => {
+    const s = clean(raw);
+    if (s.a === s.b) return 'level';
+    const p = luck(s);
+    return p < 0.01 ? 'solid' : p < 0.05 ? 'likely' : 'close';
+  };
 
   // ---- pasted results: one case on each line, with a mark for each prompt ----
   const YES = /^(1|1\.0|pass|passed|true|yes|y|ok|correct|right|✓|✅)$/i;
@@ -78,21 +113,61 @@
   function parse(raw) {
     const cases = [];
     const skipped = [];
-    String(raw).split(/\r?\n/).forEach((line, i) => {
-      if (!line.trim()) return;
-      const marks = line.split(/[,;\t|]|\s{1,}/).map((c) => c.trim().replace(/^["']|["']$/g, '')).filter((c) => YES.test(c) || NO.test(c)).map((c) => YES.test(c));
-      if (marks.length < 2) { skipped.push(i + 1); return; }
-      cases.push({ line: i + 1, a: marks[marks.length - 2], b: marks[marks.length - 1] });
-    });
+    String(raw)
+      .split(/\r?\n/)
+      .forEach((line, i) => {
+        if (!line.trim()) return;
+        const marks = line
+          .split(/[,;\t|]|\s{1,}/)
+          .map((c) => c.trim().replace(/^["']|["']$/g, ''))
+          .filter((c) => YES.test(c) || NO.test(c))
+          .map((c) => YES.test(c));
+        if (marks.length < 2) {
+          skipped.push(i + 1);
+          return;
+        }
+        cases.push({ line: i + 1, a: marks[marks.length - 2], b: marks[marks.length - 1] });
+      });
     const kept = cases.slice(0, MOST);
     const a = kept.filter((c) => c.a).length;
     const b = kept.filter((c) => c.b).length;
-    return { n: kept.length, a, b, m: kept.filter((c) => c.a !== c.b).length, differ: kept.filter((c) => c.a !== c.b), skipped };
+    return {
+      n: kept.length,
+      a,
+      b,
+      m: kept.filter((c) => c.a !== c.b).length,
+      differ: kept.filter((c) => c.a !== c.b),
+      skipped,
+    };
   }
 
   const KEYS = ['n', 'a', 'b', 'm', 'first', 'second'];
-  const toHash = (raw) => { const s = clean(raw); return '#' + KEYS.filter((k) => k !== 'm' || s.known).map((k) => `${k}=${encodeURIComponent(s[k])}`).join('&'); };
+  const toHash = (raw) => {
+    const s = clean(raw);
+    return (
+      '#' +
+      KEYS.filter((k) => k !== 'm' || s.known)
+        .map((k) => `${k}=${encodeURIComponent(s[k])}`)
+        .join('&')
+    );
+  };
   const fromHash = (hash) => clean(Object.fromEntries(new URLSearchParams(String(hash).replace(/^#/, ''))));
-  const api = { MOST, clean, range, usual, split, runs, count, luck, needed, smallest, verdict, parse, toHash, fromHash };
-  if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.Rerun = api;
+  const api = {
+    MOST,
+    clean,
+    range,
+    usual,
+    split,
+    runs,
+    count,
+    luck,
+    needed,
+    smallest,
+    verdict,
+    parse,
+    toHash,
+    fromHash,
+  };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  else root.Rerun = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

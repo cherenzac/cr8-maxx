@@ -2,20 +2,28 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
 import { stories, waysHtml } from '../projects/word-of-mouth/ways.mjs';
-const { crowd, spread, brings, puzzle, close, share, squares, TRIES } = createRequire(import.meta.url)('../projects/word-of-mouth/crowd.js');
+const { crowd, spread, brings, puzzle, close, share, squares, TRIES } = createRequire(import.meta.url)(
+  '../projects/word-of-mouth/crowd.js',
+);
 const people = crowd('town');
 const seeds = Array.from({ length: 40 }, (_, i) => `s${i}`);
-const mean = (options) => seeds.reduce((sum, seed) => sum + spread(people, { ...options, seed }).total, 0) / seeds.length;
+const mean = (options) =>
+  seeds.reduce((sum, seed) => sum + spread(people, { ...options, seed }).total, 0) / seeds.length;
 
 test('the same settings tell the same story', () => {
   assert.equal(people.length, 400);
-  assert.deepEqual(spread(people, { tells: 4, joins: 5, seed: 'a' }), spread(crowd('town'), { tells: 4, joins: 5, seed: 'a' }));
+  assert.deepEqual(
+    spread(people, { tells: 4, joins: 5, seed: 'a' }),
+    spread(crowd('town'), { tells: 4, joins: 5, seed: 'a' }),
+  );
 });
 
 test('nobody joins twice, and everyone who joined heard it from someone who had it', () => {
   const s = spread(people, { tells: 6, joins: 5, seed: 'b' });
   assert.equal(new Set(s.rounds.flat()).size, s.total);
-  s.from.forEach((i, j) => { if (i >= 0) assert.equal(s.when[i], s.when[j] - 1); });
+  s.from.forEach((i, j) => {
+    if (i >= 0) assert.equal(s.when[i], s.when[j] - 1);
+  });
 });
 
 test('the lesson is true: below one it stops, above one it reaches most people', () => {
@@ -35,13 +43,24 @@ test('every day for a year has a puzzle that can be solved', () => {
     const { target, first } = puzzle(iso, people);
     assert.deepEqual(puzzle(iso, people).target, target);
     let ways = 0;
-    for (let tells = 1; tells <= 10; tells++) for (let joins = 1; joins <= 9; joins++) if (close(spread(people, { tells, joins, first, seed: iso }).total, target, 400)) ways++;
+    for (let tells = 1; tells <= 10; tells++)
+      for (let joins = 1; joins <= 9; joins++)
+        if (close(spread(people, { tells, joins, first, seed: iso }).total, target, 400)) ways++;
     assert.ok(ways > 0, iso);
   }
 });
 
 test('the shared result shows how it went and not the settings', () => {
-  const text = share('2026-12-29', [{ tells: 4, joins: 5, total: 300 }, { tells: 3, joins: 4, total: 181 }], 183, 400, 'https://example.com/');
+  const text = share(
+    '2026-12-29',
+    [
+      { tells: 4, joins: 5, total: 300 },
+      { tells: 3, joins: 4, total: 181 },
+    ],
+    183,
+    400,
+    'https://example.com/',
+  );
   assert.match(text, /^Word of Mouth, Dec 29: 2 of 4 tries\n/);
   assert.doesNotMatch(text, /183|300|181/);
   assert.equal([...squares(183, 183, 400)].length, 10);

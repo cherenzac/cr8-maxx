@@ -10,8 +10,13 @@ const { made, tidy, LONGEST } = createRequire(import.meta.url)('../assets/made.j
 const rooms = json('data/rooms.json');
 
 test('every project and every idea is in exactly one room', () => {
-  for (const p of json('data/projects.json')) assert.equal(rooms.filter((r) => r.kinds.includes(p.kind)).length, 1, p.name);
-  for (const i of json('data/ideas.json')) assert.ok(rooms.some((r) => r.key === i.room), `${i.name} needs a room`);
+  for (const p of json('data/projects.json'))
+    assert.equal(rooms.filter((r) => r.kinds.includes(p.kind)).length, 1, p.name);
+  for (const i of json('data/ideas.json'))
+    assert.ok(
+      rooms.some((r) => r.key === i.room),
+      `${i.name} needs a room`,
+    );
 });
 test('an idea for AI tools says who it helps, why, and where that comes from', () => {
   for (const i of json('data/ideas.json').filter((x) => x.room === 'engineers')) {
@@ -21,8 +26,16 @@ test('an idea for AI tools says who it helps, why, and where that comes from', (
 });
 test('Find lists every project, lesson and room, and each entry opens a page that exists', () => {
   const list = JSON.parse(readFileSync(`${root}assets/find-list.js`, 'utf8').match(/Cr8List = (.*);/s)[1]);
-  for (const p of json('data/projects.json')) assert.ok(list.some((i) => i.p === p.path), p.name);
-  for (const r of rooms) assert.ok(list.some((i) => i.p === r.path), r.name);
+  for (const p of json('data/projects.json'))
+    assert.ok(
+      list.some((i) => i.p === p.path),
+      p.name,
+    );
+  for (const r of rooms)
+    assert.ok(
+      list.some((i) => i.p === r.path),
+      r.name,
+    );
   for (const i of list) {
     assert.ok(existsSync(`${root}${i.p.split('#')[0]}index.html`), i.p);
     assert.ok(existsSync(root + i.i), i.i);
@@ -47,8 +60,25 @@ test('every drawing for an idea is sound', () => {
 });
 test('each word does one thing outside, and any other word flies by behind a plane', () => {
   const { read, WORDS, ACTS, PICTURES } = createRequire(import.meta.url)('../assets/scenery.js');
-  const does = (word) => { const one = read(word); return one.picture || one.act; };
-  for (const [word, what] of Object.entries({ apple: 'apple', 'Two apples': 'apple', 'go run': 'runner', running: 'runner', happiness: 'smile', aloha: 'plane', 'ship it': 'boat', cherries: 'cherry', 'good dog': 'walker', leaves: 'leaf', 日本: 'plane', constructor: 'plane' })) assert.equal(does(word), what, word);
+  const does = (word) => {
+    const one = read(word);
+    return one.picture || one.act;
+  };
+  for (const [word, what] of Object.entries({
+    apple: 'apple',
+    'Two apples': 'apple',
+    'go run': 'runner',
+    running: 'runner',
+    happiness: 'smile',
+    aloha: 'plane',
+    'ship it': 'boat',
+    cherries: 'cherry',
+    'good dog': 'walker',
+    leaves: 'leaf',
+    日本: 'plane',
+    constructor: 'plane',
+  }))
+    assert.equal(does(word), what, word);
   for (const line of WORDS) {
     assert.ok(ACTS[line.act], line.act);
     if (line.act === 'picture') assert.ok(PICTURES[line.picture], line.picture);

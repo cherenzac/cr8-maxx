@@ -5,12 +5,20 @@
   const MOST = 5000;
   const KEYS = ['both', 'through', 'away', 'caught'];
   // both: you and the judge pass it. through: only the judge passes it. away: only you pass it. caught: both fail it.
-  const whole = (value) => { const v = Math.round(Number(value)); return Number.isFinite(v) ? Math.min(MOST, Math.max(0, v)) : 0; };
+  const whole = (value) => {
+    const v = Math.round(Number(value));
+    return Number.isFinite(v) ? Math.min(MOST, Math.max(0, v)) : 0;
+  };
   const clean = (raw) => Object.fromEntries(KEYS.map((k) => [k, whole((raw || {})[k])]));
 
   function random(seed) {
     let s = seed >>> 0;
-    return () => { s = (s + 0x6d2b79f5) | 0; let t = Math.imul(s ^ (s >>> 15), 1 | s); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+    return () => {
+      s = (s + 0x6d2b79f5) | 0;
+      let t = Math.imul(s ^ (s >>> 15), 1 | s);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
   }
 
   /** Shares from 0 to 1. luck is how often two judges would agree if they gave this many passes each, but on cases picked blindly.
@@ -25,7 +33,17 @@
     const luck = (good * passed + bad * (n - passed)) / (n * n);
     const agree = (s.both + s.caught) / n;
     const only = (good === n && passed === n) || (bad === n && passed === 0);
-    return { ...s, n, good, bad, agree, luck, beyond: only ? null : (agree - luck) / (1 - luck), yours: good / n, its: passed / n };
+    return {
+      ...s,
+      n,
+      good,
+      bad,
+      agree,
+      luck,
+      beyond: only ? null : (agree - luck) / (1 - luck),
+      yours: good / n,
+      its: passed / n,
+    };
   }
 
   /** Where the true value of beyond could be, 95 times in 100: draws new sets of cases in the same shares and cuts off both ends. */
@@ -37,7 +55,12 @@
     const out = [];
     for (let i = 0; i < many; i++) {
       let [both, through, away] = [0, 0, 0];
-      for (let k = 0; k < s.n; k++) { const u = next(); if (u < p1) both++; else if (u < p2) through++; else if (u < p3) away++; }
+      for (let k = 0; k < s.n; k++) {
+        const u = next();
+        if (u < p1) both++;
+        else if (u < p2) through++;
+        else if (u < p3) away++;
+      }
       const got = sums({ both, through, away, caught: s.n - both - through - away }).beyond;
       if (got !== null) out.push(got);
     }
@@ -73,13 +96,21 @@
   const mark = (cell) => (YES.test(cell) ? true : NO.test(cell) ? false : null);
   /** One line into cells. Tabs win, then commas and the like outside quotes, then spaces. */
   function cells(line) {
-    if (line.includes('\t')) return line.split('\t').map((c) => c.trim().replace(/^"(.*)"$/, '$1').replace(/""/g, '"'));
+    if (line.includes('\t'))
+      return line.split('\t').map((c) =>
+        c
+          .trim()
+          .replace(/^"(.*)"$/, '$1')
+          .replace(/""/g, '"'),
+      );
     const out = [''];
     let quoted = false;
     for (let i = 0; i < line.length; i++) {
       const ch = line[i];
-      if (ch === '"' && quoted && line[i + 1] === '"') { out[out.length - 1] += '"'; i++; }
-      else if (ch === '"' && (quoted || !out[out.length - 1].trim())) quoted = !quoted;
+      if (ch === '"' && quoted && line[i + 1] === '"') {
+        out[out.length - 1] += '"';
+        i++;
+      } else if (ch === '"' && (quoted || !out[out.length - 1].trim())) quoted = !quoted;
       else if (!quoted && /[,;|]/.test(ch)) out.push('');
       else out[out.length - 1] += ch;
     }
@@ -88,33 +119,58 @@
     return words.length <= 3 ? words : [line.trim()]; // more words than that is a sentence, not columns
   }
   function parse(raw) {
-    const rows = String(raw).split(/\r\n|\r|\n/).map((text, i) => ({ line: i + 1, text })).filter((r) => r.text.trim() && !/^[\s,;|]+$/.test(r.text))
-      .map((r) => { const c = cells(r.text); return { line: r.line, c, you: mark(c[c.length - 2] || ''), judge: mark(c[c.length - 1] || '') }; });
+    const rows = String(raw)
+      .split(/\r\n|\r|\n/)
+      .map((text, i) => ({ line: i + 1, text }))
+      .filter((r) => r.text.trim() && !/^[\s,;|]+$/.test(r.text))
+      .map((r) => {
+        const c = cells(r.text);
+        return { line: r.line, c, you: mark(c[c.length - 2] || ''), judge: mark(c[c.length - 1] || '') };
+      });
     const fits = (r) => r.c.length > 1 && r.you !== null && r.judge !== null;
     // most lines have the same number of columns. A shorter one has a mark missing, even if its case number looks like a mark.
     const sizes = {};
-    rows.filter(fits).forEach((r) => { sizes[r.c.length] = (sizes[r.c.length] || 0) + 1; });
+    rows.filter(fits).forEach((r) => {
+      sizes[r.c.length] = (sizes[r.c.length] || 0) + 1;
+    });
     const usual = Number((Object.entries(sizes).sort((a, b) => b[1] - a[1] || b[0] - a[0])[0] || [2])[0]);
     const kept = [];
     const skipped = [];
     let head = 0;
     rows.forEach((r, i) => {
       if (fits(r) && r.c.length >= usual) kept.push(r);
-      else if (i === 0 && r.c.length >= usual && r.you === null && r.judge === null && r.c[r.c.length - 1]) head = r.line;
+      else if (i === 0 && r.c.length >= usual && r.you === null && r.judge === null && r.c[r.c.length - 1])
+        head = r.line;
       else skipped.push(r.line);
     });
     const used = kept.slice(0, MOST);
-    const cases = used.map((r) => ({ line: r.line, text: r.c.slice(0, -2).join(', ').trim(), kind: r.you ? (r.judge ? 'both' : 'away') : (r.judge ? 'through' : 'caught') }));
+    const cases = used.map((r) => ({
+      line: r.line,
+      text: r.c.slice(0, -2).join(', ').trim(),
+      kind: r.you ? (r.judge ? 'both' : 'away') : r.judge ? 'through' : 'caught',
+    }));
     const counts = clean({});
-    cases.forEach((c) => { counts[c.kind]++; });
+    cases.forEach((c) => {
+      counts[c.kind]++;
+    });
     return { ...counts, n: cases.length, cases, skipped, head, over: kept.length - used.length };
   }
   /** The same marks with the two columns the other way round. */
   const SWAP = { both: 'both', through: 'away', away: 'through', caught: 'caught' };
-  const swap = (raw) => { const s = clean(raw); return { both: s.both, through: s.away, away: s.through, caught: s.caught }; };
+  const swap = (raw) => {
+    const s = clean(raw);
+    return { both: s.both, through: s.away, away: s.through, caught: s.caught };
+  };
 
-  const toHash = (raw) => { const s = clean(raw); return '#' + KEYS.map((k) => `${k}=${s[k]}`).join('&'); };
-  const fromHash = (hash) => { const link = new URLSearchParams(String(hash).replace(/^#/, '')); return KEYS.some((k) => link.has(k)) ? clean(Object.fromEntries(link)) : null; };
+  const toHash = (raw) => {
+    const s = clean(raw);
+    return '#' + KEYS.map((k) => `${k}=${s[k]}`).join('&');
+  };
+  const fromHash = (hash) => {
+    const link = new URLSearchParams(String(hash).replace(/^#/, ''));
+    return KEYS.some((k) => link.has(k)) ? clean(Object.fromEntries(link)) : null;
+  };
   const api = { MOST, KEYS, SWAP, clean, sums, range, share, verdict, parse, swap, toHash, fromHash };
-  if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.Judge = api;
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  else root.Judge = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

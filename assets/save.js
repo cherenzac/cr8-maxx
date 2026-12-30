@@ -5,7 +5,9 @@
   function download(blob, name, say) {
     const url = URL.createObjectURL(blob);
     const a = Object.assign(document.createElement('a'), { href: url, download: name });
-    document.body.append(a); a.click(); a.remove();
+    document.body.append(a);
+    a.click();
+    a.remove();
     setTimeout(() => URL.revokeObjectURL(url), 10000);
     say(`Saved ${name}.`);
     if (globalThis.Cr8) Cr8.done();
@@ -21,12 +23,25 @@
       URL.revokeObjectURL(url);
       canvas.toBlob((blob) => (blob ? download(blob, name, say) : failed()), 'image/png');
     };
-    image.onerror = () => { URL.revokeObjectURL(url); failed(); };
+    image.onerror = () => {
+      URL.revokeObjectURL(url);
+      failed();
+    };
     image.src = url;
   }
   async function copyLink(say) {
-    try { await navigator.clipboard.writeText(location.href); say('Link copied.'); if (globalThis.Cr8) Cr8.done(); }
-    catch { say('Copying is blocked here. The link is in your address bar.'); }
+    try {
+      await navigator.clipboard.writeText(location.href);
+      say('Link copied.');
+      if (globalThis.Cr8) Cr8.done();
+    } catch {
+      say('Copying is blocked here. The link is in your address bar.');
+    }
   }
-  globalThis.Save = { download, downloadSvg: (svg, name, say) => download(toBlob(svg), name, say), downloadPng, copyLink };
+  globalThis.Save = {
+    download,
+    downloadSvg: (svg, name, say) => download(toBlob(svg), name, say),
+    downloadPng,
+    copyLink,
+  };
 })();

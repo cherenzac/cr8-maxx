@@ -11,5 +11,6 @@
   picture.alt = 'An abstract poster in two inks';
   document.getElementById('poster').href = link;
   document.getElementById('open').href = link;
-  document.getElementById('date').textContent = `The poster for ${now.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' })}`;
+  document.getElementById('date').textContent =
+    `The poster for ${now.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' })}`;
 })();

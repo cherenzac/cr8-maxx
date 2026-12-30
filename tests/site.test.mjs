@@ -10,8 +10,26 @@ test('every page matches the data files', () => {
   execFileSync(process.execPath, [join(root, 'scripts/build.mjs'), '--check']);
 });
 
-const pages = ['index.html', 'engineers/index.html', 'learn/index.html', 'make/index.html', 'daily/index.html', 'behind/index.html', 'ideas/index.html', 'path/index.html', 'evals/index.html', 'insights/index.html', 'patterns/index.html', 'timeline/index.html', 'style/index.html', 'style/starter/index.html', ...readdirSync(join(root, 'projects')).map((name) => `projects/${name}/index.html`),
-  ...readdirSync(join(root, 'projects/ai-sketchbook/lessons')).map((file) => `projects/ai-sketchbook/${file.replace('.mjs', '')}/index.html`)];
+const pages = [
+  'index.html',
+  'engineers/index.html',
+  'learn/index.html',
+  'make/index.html',
+  'daily/index.html',
+  'behind/index.html',
+  'ideas/index.html',
+  'path/index.html',
+  'evals/index.html',
+  'insights/index.html',
+  'patterns/index.html',
+  'timeline/index.html',
+  'style/index.html',
+  'style/starter/index.html',
+  ...readdirSync(join(root, 'projects')).map((name) => `projects/${name}/index.html`),
+  ...readdirSync(join(root, 'projects/ai-sketchbook/lessons')).map(
+    (file) => `projects/ai-sketchbook/${file.replace('.mjs', '')}/index.html`,
+  ),
+];
 for (const page of pages) {
   test(`${page}: local links point at files, and nothing loads from another site`, () => {
     const html = readFileSync(join(root, page), 'utf8');
@@ -19,10 +37,17 @@ for (const page of pages) {
       if (/^(https:|#)/.test(url)) continue;
       const path = url.split('#')[0];
       const file = join(root, dirname(page), path);
-      assert.ok(existsSync(file) && (!path.endsWith('/') || !path.includes('/') || existsSync(join(file, 'index.html'))), `${url} is missing`);
+      assert.ok(
+        existsSync(file) && (!path.endsWith('/') || !path.includes('/') || existsSync(join(file, 'index.html'))),
+        `${url} is missing`,
+      );
     }
     assert.doesNotMatch(html, /<(script|img|link|iframe)[^>]+(src|href)="(https?:)?\/\//);
-    assert.match(html, /<style>@view-transition\{navigation:auto\}<\/style>/, 'the wave from page to page needs this rule in the head');
+    assert.match(
+      html,
+      /<style>@view-transition\{navigation:auto\}<\/style>/,
+      'the wave from page to page needs this rule in the head',
+    );
     assert.match(html, /Content-Security-Policy/);
     assert.match(html, /<title>[^<]+<\/title>/);
   });
@@ -56,21 +81,44 @@ test('the office draws with sound numbers in every hour', async () => {
 
 test('every asset is a real file with a picture and a changelog date', () => {
   const log = readFileSync(join(root, 'CHANGELOG.md'), 'utf8');
-  const all = [...JSON.parse(readFileSync(join(root, 'data/assets.json'), 'utf8')), ...JSON.parse(readFileSync(join(root, 'data/projects.json'), 'utf8'))];
+  const all = [
+    ...JSON.parse(readFileSync(join(root, 'data/assets.json'), 'utf8')),
+    ...JSON.parse(readFileSync(join(root, 'data/projects.json'), 'utf8')),
+  ];
   for (const item of all) {
-    for (const path of [item.path, item.cover, ...(item.files || []).map((f) => f[1])].filter(Boolean)) assert.ok(existsSync(join(root, path)), `${path} is missing`);
+    for (const path of [item.path, item.cover, ...(item.files || []).map((f) => f[1])].filter(Boolean))
+      assert.ok(existsSync(join(root, path)), `${path} is missing`);
     assert.ok(item.alt, `${item.name} needs alt text`);
-    assert.ok(log.includes(`## ${item.added}`), `${item.name} was added on ${item.added}, which is not in the changelog`);
+    assert.ok(
+      log.includes(`## ${item.added}`),
+      `${item.name} was added on ${item.added}, which is not in the changelog`,
+    );
   }
 });
 
 test('text can be read in light and dark', async () => {
   const { contrast, tokens } = await import('../scripts/colors.mjs');
   const { light, dark } = tokens(readFileSync(join(root, 'assets/site.css'), 'utf8'));
-  const pairs = [['--ink', '--ground'], ['--ink', '--surface'], ['--soft', '--ground'], ['--soft', '--surface'], ['--act', '--ground'], ['--on-act', '--act'], ['--on-roof', '--roof'], ['--on-sea', '--sea'], ['--on-sea-soft', '--sea'], ['--on-mark', '--mark']];
+  const pairs = [
+    ['--ink', '--ground'],
+    ['--ink', '--surface'],
+    ['--soft', '--ground'],
+    ['--soft', '--surface'],
+    ['--act', '--ground'],
+    ['--on-act', '--act'],
+    ['--on-roof', '--roof'],
+    ['--on-sea', '--sea'],
+    ['--on-sea-soft', '--sea'],
+    ['--on-mark', '--mark'],
+  ];
   for (const [mode, colors] of Object.entries({ light, dark })) {
-    for (const [a, b] of pairs) assert.ok(contrast(colors[a], colors[b]) >= 4.5, `${a} on ${b} in ${mode} is ${contrast(colors[a], colors[b]).toFixed(2)}`);
-    for (const back of ['--ground', '--surface']) assert.ok(contrast(colors['--edge'], colors[back]) >= 3, `--edge on ${back} in ${mode}`);
+    for (const [a, b] of pairs)
+      assert.ok(
+        contrast(colors[a], colors[b]) >= 4.5,
+        `${a} on ${b} in ${mode} is ${contrast(colors[a], colors[b]).toFixed(2)}`,
+      );
+    for (const back of ['--ground', '--surface'])
+      assert.ok(contrast(colors['--edge'], colors[back]) >= 3, `--edge on ${back} in ${mode}`);
   }
 });
 
@@ -89,7 +137,17 @@ test('every insight has a lasting link, a source and few words', () => {
 });
 
 test('nothing people read has a long dash', () => {
-  for (const file of [...pages, 'data/insights.json', 'data/ideas.json', 'data/projects.json', 'data/rooms.json', 'data/questions.json', 'data/groups.json', 'data/evals.json', 'CHANGELOG.md']) {
+  for (const file of [
+    ...pages,
+    'data/insights.json',
+    'data/ideas.json',
+    'data/projects.json',
+    'data/rooms.json',
+    'data/questions.json',
+    'data/groups.json',
+    'data/evals.json',
+    'CHANGELOG.md',
+  ]) {
     assert.doesNotMatch(readFileSync(join(root, file), 'utf8'), /[\u2013\u2014]/, `${file} has a long dash`);
   }
 });
@@ -99,7 +157,10 @@ test('every tool keeps its result and main button before its settings', () => {
     const html = readFileSync(join(root, page), 'utf8');
     if (!html.includes('wrap bench')) continue;
     const at = ['class="intro"', 'class="result"', 'class="button"', '<form'].map((part) => html.indexOf(part));
-    assert.ok(at.every((place, i) => place > 0 && (i === 0 || place > at[i - 1])), `${page} is out of order`);
+    assert.ok(
+      at.every((place, i) => place > 0 && (i === 0 || place > at[i - 1])),
+      `${page} is out of order`,
+    );
   }
 });
 
@@ -119,6 +180,11 @@ test('every tool that opens with an example says so and can be cleared', () => {
   for (const { path, name } of JSON.parse(readFileSync(join(root, 'data/projects.json'), 'utf8'))) {
     const html = readFileSync(join(root, path, 'index.html'), 'utf8');
     if (!html.includes('id="controls"')) continue;
-    assert.ok(/<form id="controls"[^>]* data-example="[^"]*example/.test(html) || /<legend>[^<]*(example|made-up)/.test(html) || path.includes('card-stack'), `${name} opens with an example and does not say so`);
+    assert.ok(
+      /<form id="controls"[^>]* data-example="[^"]*example/.test(html) ||
+        /<legend>[^<]*(example|made-up)/.test(html) ||
+        path.includes('card-stack'),
+      `${name} opens with an example and does not say so`,
+    );
   }
 });

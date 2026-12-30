@@ -279,7 +279,7 @@
       `</defs>` +
       ground +
       top +
-      `${lines ? `<path d="${lines}" fill="none" stroke="#1d1f26" stroke-opacity=".16" stroke-width=".07"/>` : ''}` +
+      (lines ? `<path d="${lines}" fill="none" stroke="#1d1f26" stroke-opacity=".16" stroke-width=".07"/>` : '') +
       `<path d="${stitches}" fill="none" stroke="#1d1f26" stroke-opacity=".26" stroke-width=".07" stroke-dasharray=".42 .3"/>` +
       `<rect x=".25" y=".25" width="${w - 0.5}" height="${h - 0.5}" fill="none" stroke="${s.colors[3]}" stroke-width=".5"/></svg>`
     );

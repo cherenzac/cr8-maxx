@@ -1,6 +1,7 @@
 export default {
   title: 'Five ways to spend less on tokens',
-  short: 'Send less, reuse the start, ask for less back, wait when you can, and give small jobs to small models. Do them in that order.',
+  short:
+    'Send less, reuse the start, ask for less back, wait when you can, and give small jobs to small models. Do them in that order.',
   thumb: 'Each step takes a slice off the bill.',
   added: '2026-12-28',
   label: 'A tall bill that gets shorter in five steps: send less, reuse, shorter answers, wait, smaller model.',
@@ -18,10 +19,19 @@ export default {
     heights.slice(0, 5).forEach((h, i) => {
       const at = { from: i + 1, until: i + 1 };
       const next = heights[i + 1];
-      s.add(s.box(70, 468 - h, 170, h, 'stone', { r: 6 }) + s.box(70, 468 - next, 170, next, fills[i], { r: 6 }), i === 4 ? { from: 5 } : at);
+      s.add(
+        s.box(70, 468 - h, 170, h, 'stone', { r: 6 }) + s.box(70, 468 - next, 170, next, fills[i], { r: 6 }),
+        i === 4 ? { from: 5 } : at,
+      );
       s.add(s.text('the bill', 155, 468 - h - 16, 30), i === 4 ? { from: 5 } : at);
     });
-    const names = [['1. send less', 'coral'], ['2. reuse the start', 'sun'], ['3. shorter answers', 'sun'], ['4. wait for a batch', 'leaf'], ['5. a smaller model', 'leaf']];
+    const names = [
+      ['1. send less', 'coral'],
+      ['2. reuse the start', 'sun'],
+      ['3. shorter answers', 'sun'],
+      ['4. wait for a batch', 'leaf'],
+      ['5. a smaller model', 'leaf'],
+    ];
     names.forEach(([w, f], i) => s.add(s.card(w, 330, 40 + i * 62, f, { size: 32, h: 50 }), { from: i + 1 }));
     const art = [
       () => s.pelican(600, 470, 0.62, { full: 0.1 }),
@@ -44,10 +54,17 @@ export default {
   ],
   mistake: 'Squeezing the wording of a prompt to save 50 tokens while a 20,000 token file goes along with every call.',
   words: {
-    'Batch': 'Many requests handed over together and answered within hours, for a lower price.',
-    'Trimming': 'Dropping old or useless text before sending.',
+    Batch: 'Many requests handed over together and answered within hours, for a lower price.',
+    Trimming: 'Dropping old or useless text before sending.',
     'Thinking tokens': 'Text some models write to themselves before they answer. It is billed as tokens out.',
   },
-  check: ['You sort 40,000 old support tickets by topic. Nobody is waiting. Which steps fit best?', 'Batch it, ask for one word back, and try a small model. Caching helps too if the instructions are long, because they are the same for all 40,000.'],
-  sources: [['Anthropic: prices, caching and batches', 'https://platform.claude.com/docs/en/about-claude/pricing'], ['OpenAI: prices and batches', 'https://developers.openai.com/api/docs/pricing'], ['Google: prices and batches', 'https://ai.google.dev/gemini-api/docs/pricing']],
+  check: [
+    'You sort 40,000 old support tickets by topic. Nobody is waiting. Which steps fit best?',
+    'Batch it, ask for one word back, and try a small model. Caching helps too if the instructions are long, because they are the same for all 40,000.',
+  ],
+  sources: [
+    ['Anthropic: prices, caching and batches', 'https://platform.claude.com/docs/en/about-claude/pricing'],
+    ['OpenAI: prices and batches', 'https://developers.openai.com/api/docs/pricing'],
+    ['Google: prices and batches', 'https://ai.google.dev/gemini-api/docs/pricing'],
+  ],
 };

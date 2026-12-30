@@ -1,9 +1,11 @@
 export default {
   title: 'Agents and the growing bill',
-  short: 'An agent is a model that uses tools in a loop until the job is done. Each turn sends the whole story again, so long jobs get expensive fast.',
+  short:
+    'An agent is a model that uses tools in a loop until the job is done. Each turn sends the whole story again, so long jobs get expensive fast.',
   thumb: 'Think, act, look, repeat.',
   added: '2026-12-28',
-  label: 'A pelican in the middle of a loop marked think, use a tool, read the result. Beside it, a stack that grows each turn.',
+  label:
+    'A pelican in the middle of a loop marked think, use a tool, read the result. Beside it, a stack that grows each turn.',
   steps: [
     'A chatbot answers once. An agent goes round a loop: it thinks, uses a tool such as search, reads the result, and thinks again.',
     'On turn one the bill is small: your request and the rules.',
@@ -22,11 +24,23 @@ export default {
     const turn = (n, from) => {
       const x = 500 + (n - 1) * 72;
       const fills = ['coral', 'sea', 'leaf', 'sun'];
-      s.add(Array.from({ length: n }, (_, k) => s.box(x, 420 - k * 52, 56, 46, fills[k], { r: 5, width: 4 })).join('') + s.text(String(n), x + 28, 512, 28), { from });
+      s.add(
+        Array.from({ length: n }, (_, k) => s.box(x, 420 - k * 52, 56, 46, fills[k], { r: 5, width: 4 })).join('') +
+          s.text(String(n), x + 28, 512, 28),
+        { from },
+      );
     };
-    turn(1, 2); turn(2, 3); turn(3, 3); turn(4, 3);
+    turn(1, 2);
+    turn(2, 3);
+    turn(3, 3);
+    turn(4, 3);
     s.add(s.text('tokens in, by turn', 636, 218, 26, { fill: 'soft' }), { from: 2, until: 3 });
-    s.add(s.card('done', 500, 60, 'leaf', { size: 26 }) + s.card('limit', 594, 60, 'coral', { size: 26 }) + s.card('ask', 690, 60, 'sun', { size: 26 }), { from: 4 });
+    s.add(
+      s.card('done', 500, 60, 'leaf', { size: 26 }) +
+        s.card('limit', 594, 60, 'coral', { size: 26 }) +
+        s.card('ask', 690, 60, 'sun', { size: 26 }),
+      { from: 4 },
+    );
     s.add(s.text('ways out', 640, 150, 30), { from: 4 });
   },
   why: [
@@ -41,11 +55,16 @@ export default {
   ],
   mistake: 'Building five agents that talk to each other when one model call and a search would do.',
   words: {
-    'Agent': 'A model that chooses its own next step, uses tools, and repeats until the job is done.',
-    'Tool': 'Something a model can ask your code to do, like search, read a file or send a message.',
-    'Workflow': 'Fixed steps written by a person, with a model doing some of them. Easier to test than an agent.',
-    'Turn': 'One trip round the loop.',
+    Agent: 'A model that chooses its own next step, uses tools, and repeats until the job is done.',
+    Tool: 'Something a model can ask your code to do, like search, read a file or send a message.',
+    Workflow: 'Fixed steps written by a person, with a model doing some of them. Easier to test than an agent.',
+    Turn: 'One trip round the loop.',
   },
-  check: ['An agent reads a 10,000 token page on turn 2 and works until turn 20. How many times do you send that page?', 'Eighteen times, on turns 3 to 20: about 180,000 tokens in, for one page. Trimming the page makes every repeat smaller, and a later lesson shows how to pay less for them.'],
-  sources: [['Anthropic: building effective agents', 'https://www.anthropic.com/engineering/building-effective-agents']],
+  check: [
+    'An agent reads a 10,000 token page on turn 2 and works until turn 20. How many times do you send that page?',
+    'Eighteen times, on turns 3 to 20: about 180,000 tokens in, for one page. Trimming the page makes every repeat smaller, and a later lesson shows how to pay less for them.',
+  ],
+  sources: [
+    ['Anthropic: building effective agents', 'https://www.anthropic.com/engineering/building-effective-agents'],
+  ],
 };
