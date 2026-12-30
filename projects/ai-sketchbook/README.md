@@ -32,7 +32,7 @@ At least one a week. If the newest `added` date in `lessons/` is 7 days old or m
    - `label`: the finished drawing in words, for people who cannot see it
    - `why`, `do`, `mistake`, `words`, `check` (a question and its answer) and `sources`
    - `added`: today's date
-   - `tryit`, only if a sum helps. Add the sum to `sums.js`, the box to `try.js` and a check to `tests/sketchbook.test.mjs`
+   - `tryit`, only if a sum helps. Add the sum to `sums.js`, the box to `try.js` and a check to `tests/projects/ai-sketchbook.test.mjs`
    - `poster`, if a step other than the last makes the best picture
 4. Put the slug in `course.mjs` where a reader is ready for it, and take the item out of `plan.json`.
 5. If fewer than ten items are left in `plan.json`, add new ones.
