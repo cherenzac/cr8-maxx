@@ -180,7 +180,7 @@
   let asked = 0;
   function remake() {
     const turn = ++asked;
-    const text = tidy(input.value).trim() || 'aloha';
+    const text = tidy(input.value || input.placeholder).trim() || 'aloha';
     const things = made(text);
     ['sign', 'poster', 'postcard', 'title'].forEach((key, i) => setTimeout(() => {
       if (turn !== asked) return;
@@ -213,20 +213,27 @@
   let show = [];
   let pick = Math.floor(Math.random() * WORDS.length);
   const label = () => { button.textContent = show.length ? 'Stop the show' : 'Surprise me'; };
-  function stop() { show.forEach(clearTimeout); show = []; label(); }
+  function stop() {
+    if (!show.length) return;
+    show.forEach(clearTimeout); show = []; label();
+    // a word that was half typed gets finished, so the gray word and the sea agree
+    if (!input.value) { input.placeholder = goal; set(goal); remake(); }
+  }
+  let goal = 'aloha';
   function perform(words) {
     let at = 0;
     const then = (ms, act) => { at += ms; show.push(setTimeout(act, at)); };
     for (const next of words) {
-      then(3600, () => { input.value = ''; set(''); });
+      then(0, () => { goal = next; });
+      then(3600, () => { input.placeholder = ''; set(''); });
       then(330, () => {});
-      [...next].forEach((_, i) => then(105, () => { input.value = next.slice(0, i + 1); set(input.value, { quick: true }); if (i === next.length - 1) remake(); }));
+      [...next].forEach((_, i) => then(105, () => { input.placeholder = next.slice(0, i + 1); set(input.placeholder, { quick: true }); if (i === next.length - 1) remake(); }));
     }
     then(300, () => { show = []; label(); });
     label();
   }
   input.addEventListener('input', () => { stop(); change(true); });
-  input.addEventListener('focus', () => { if (show.length) stop(); input.select(); });
+  input.addEventListener('focus', () => { if (show.length) stop(); if (input.value) input.select(); });
   input.form.addEventListener('submit', (event) => { event.preventDefault(); stop(); input.blur(); list.forEach((l, i) => setTimeout(() => poke({ x: l.x, y: LINE - 20 }), i * 70)); });
   button.addEventListener('click', () => {
     if (show.length) { stop(); return; }
@@ -242,10 +249,11 @@
     fit(m, wide) { middle = m; room = wide; place(true); },
     start() {
       const link = new URLSearchParams(location.hash.slice(1)).get('word');
-      input.value = tidy(link) || 'aloha';
-      set(input.value);
+      input.value = tidy(link);
+      input.placeholder = 'aloha';
+      set(input.value || 'aloha');
       if (link) remake();
-      else if (!calm.matches) perform(['ship it', 'aloha']);
+      else if (!calm.matches) perform(['ship it', 'why not', 'aloha']);
     },
     get busy() { return !!(drops.length || leaving.length || list.some((l) => l.wait > 0 || Math.abs(l.v) > 30)); },
     LONGEST, SEA,

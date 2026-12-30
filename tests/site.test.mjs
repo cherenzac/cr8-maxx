@@ -10,7 +10,7 @@ test('every page matches the data files', () => {
   execFileSync(process.execPath, [join(root, 'scripts/build.mjs'), '--check']);
 });
 
-const pages = ['index.html', 'engineers/index.html', 'learn/index.html', 'make/index.html', 'daily/index.html', 'behind/index.html', 'ideas/index.html', 'insights/index.html', 'patterns/index.html', 'timeline/index.html', 'style/index.html', 'style/starter/index.html', ...readdirSync(join(root, 'projects')).map((name) => `projects/${name}/index.html`),
+const pages = ['index.html', 'engineers/index.html', 'learn/index.html', 'make/index.html', 'daily/index.html', 'behind/index.html', 'ideas/index.html', 'path/index.html', 'evals/index.html', 'insights/index.html', 'patterns/index.html', 'timeline/index.html', 'style/index.html', 'style/starter/index.html', ...readdirSync(join(root, 'projects')).map((name) => `projects/${name}/index.html`),
   ...readdirSync(join(root, 'projects/ai-sketchbook/lessons')).map((file) => `projects/ai-sketchbook/${file.replace('.mjs', '')}/index.html`)];
 for (const page of pages) {
   test(`${page}: local links point at files, and nothing loads from another site`, () => {
@@ -89,7 +89,7 @@ test('every insight has a lasting link, a source and few words', () => {
 });
 
 test('nothing people read has a long dash', () => {
-  for (const file of [...pages, 'data/insights.json', 'data/ideas.json', 'data/projects.json', 'data/rooms.json', 'data/questions.json', 'CHANGELOG.md']) {
+  for (const file of [...pages, 'data/insights.json', 'data/ideas.json', 'data/projects.json', 'data/rooms.json', 'data/questions.json', 'data/groups.json', 'data/evals.json', 'CHANGELOG.md']) {
     assert.doesNotMatch(readFileSync(join(root, file), 'utf8'), /[\u2013\u2014]/, `${file} has a long dash`);
   }
 });

@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   const R = globalThis.Rerun;
-  const { calm, play, done } = globalThis.Cr8;
+  const { calm, play, done, ghost } = globalThis.Cr8;
   const $ = (id) => document.getElementById(id);
   const form = $('controls');
   const EXAMPLES = { small: { n: 50, a: 41, b: 43 }, big: { n: 400, a: 328, b: 344 }, clear: { n: 200, a: 120, b: 150 } };
@@ -221,7 +221,7 @@
   form.addEventListener('submit', (event) => event.preventDefault());
   form.addEventListener('input', (event) => {
     const from = event.target;
-    if (from.name === 'example') { pasted = null; known = false; $('marks').value = ''; seed = 1; update({ ...EXAMPLES[from.value], first: box('first').value, second: box('second').value }); return; }
+    if (from.name === 'example') { pasted = null; known = false; $('marks').value = ''; gray.tell(); seed = 1; update({ ...EXAMPLES[from.value], first: box('first').value, second: box('second').value }); return; }
     if (from.id === 'marks') {
       const got = R.parse(from.value);
       if (got.n < 5) { $('marks-says').textContent = from.value.trim() ? `That is ${got.n} ${got.n === 1 ? 'case' : 'cases'}. It takes at least 5.` : 'Pass or fail, yes or no, 1 or 0. The last two marks on a line count.'; return; }
@@ -257,6 +257,7 @@
     document.querySelectorAll('[name=example]').forEach((r) => { const e = EXAMPLES[r.value]; r.checked = !from.known && e.n === from.n && e.a === from.a && e.b === from.b; });
     update({ ...from, m: from.known ? from.m : null }, { keep: false });
   }
+  const gray = ghost($('marks'), ['pass, pass\nfail, pass\npass, pass\nfail, fail\npass, fail\nfail, pass', '1, 1\n0, 1\n1, 1\n1, 0\n0, 1\n1, 1', 'yes, yes\nno, yes\nyes, no\nyes, yes\nno, no\nno, yes']);
   addEventListener('hashchange', open);
   calm.addEventListener('change', go);
   (document.fonts ? document.fonts.load('750 20px "National Park"') : Promise.resolve()).finally(open);

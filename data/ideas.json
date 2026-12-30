@@ -1,15 +1,97 @@
 [
   {
-    "name": "Twin Tools",
+    "name": "You Be the Judge",
     "room": "engineers",
-    "what": "Paste the names and descriptions of your agent's tools. It shows which two look alike, and the words that make them look alike.",
-    "who": "The person adding a tool, before it ships.",
-    "why": "An agent chooses a tool by its name and description. In one count of 378 tool providers, about one in four had two tools whose words nearly match.",
+    "what": "Ten questions with two answers each. Pick the better one, fast. Then see which tricks fooled you, which of them fool AI judges, and the line that stops each one.",
+    "who": "Anyone about to let an AI pick the better answer.",
+    "why": "In one test, an answer that only repeated itself in new words beat the original 91 percent of the time with two early judges, and 9 percent with GPT-4.",
     "source": [
-      "Count by theopslog",
-      "https://dev.to/theopslog/nearly-half-of-mcp-servers-expose-tools-an-agent-could-plausibly-confuse-30om"
+      "Judging LLM-as-a-Judge",
+      "https://arxiv.org/abs/2306.05685"
+    ],
+    "for": [
+      "shippers",
+      "builders"
     ],
     "state": "next"
+  },
+  {
+    "name": "Same Judge, Twice",
+    "room": "engineers",
+    "what": "Run your judge on the same cases a few times and paste the marks. See which cases it can't make up its mind on, and how many votes it takes to settle them.",
+    "who": "The person whose pass rate moves when nothing changed.",
+    "why": "Asked the same question again, AI judges in one study changed which answer they liked 13.6 percent of the time.",
+    "source": [
+      "Paper on judge reliability",
+      "https://arxiv.org/html/2606.13685"
+    ],
+    "for": [
+      "shippers",
+      "builders"
+    ],
+    "state": "idea"
+  },
+  {
+    "name": "Who Checks?",
+    "room": "engineers",
+    "what": "Your AI answers 10,000 people today, and you have five people to check its work. Place them, press start and watch the day. Some mistakes get caught, and some reach a customer.",
+    "who": "The person whose name is on it when it goes wrong.",
+    "why": "In a study of 400 people who kept checking an agent's code, they said yes more often as the months went by, up from 30 to 37 percent, and wrote fewer comments.",
+    "source": [
+      "Habituation at the Gate",
+      "https://arxiv.org/abs/2606.22721"
+    ],
+    "for": [
+      "leaders"
+    ],
+    "state": "idea"
+  },
+  {
+    "name": "Why Did It Go Up?",
+    "room": "engineers",
+    "what": "A score jumps from 84 to 91 overnight. Look through the rows and find out why. Then type your own passed, failed and unfinished counts, and see the score both ways.",
+    "who": "Whoever shows the number to the team.",
+    "why": "When a row breaks, some tools drop it from the average. An open report on one of them says its score goes up as more rows fail.",
+    "source": [
+      "Ragas issue 3028",
+      "https://github.com/vibrantlabsai/ragas/issues/3028"
+    ],
+    "for": [
+      "shippers",
+      "leaders"
+    ],
+    "state": "idea"
+  },
+  {
+    "name": "Which Day?",
+    "room": "engineers",
+    "what": "A pass rate for each day comes in, one dot at a time. Press when you think the quality really dropped. Then see which day it was, and what a false alarm costs.",
+    "who": "People on call for something that answers customers.",
+    "why": "In a survey of 1,106 people building agents, 12 percent were very confident they would notice when one gets worse.",
+    "source": [
+      "LangChain survey",
+      "https://www.langchain.com/state-of-agent-engineering?report=2027"
+    ],
+    "for": [
+      "shippers",
+      "leaders"
+    ],
+    "state": "idea"
+  },
+  {
+    "name": "Moving Goalposts",
+    "room": "engineers",
+    "what": "Mark 20 of your own answers as good or bad. A few early ones come back without a word. Did you give them the same mark?",
+    "who": "The expert who decides what good means.",
+    "why": "People change what they call good while they grade, because reading answers is how they find out. One study named this criteria drift.",
+    "source": [
+      "Who Validates the Validators?",
+      "https://arxiv.org/abs/2404.12272"
+    ],
+    "for": [
+      "shippers"
+    ],
+    "state": "idea"
   },
   {
     "name": "Sorting Table",
@@ -21,53 +103,56 @@
       "Husain and Shankar",
       "https://hamel.dev/blog/posts/evals-faq/why-is-error-analysis-so-important-in-llm-evals-and-how-is-it-performed.html"
     ],
-    "state": "idea"
-  },
-  {
-    "name": "What Survives",
-    "room": "engineers",
-    "what": "Paste a long chat and mark the rules in it. Shrink the space, and see which rules are still there when the old messages are cut or summed up.",
-    "who": "People whose agents run for hours.",
-    "why": "When a long session is squeezed, the first instructions tend to go. In one study, rules given once at the start were kept 82 to 87 percent of the time without squeezing, and 22 to 32 percent with it.",
-    "source": [
-      "NeurIPS 2026",
-      "https://neurips.cc/virtual/2026/176245"
+    "for": [
+      "shippers",
+      "builders"
     ],
     "state": "idea"
   },
   {
-    "name": "Leaky Pipe",
+    "name": "Ship or Wait",
     "room": "engineers",
-    "what": "Lay out the steps of a job and how often each one works. A thousand jobs flow through, and you see where they drip out and which check saves the most.",
-    "who": "Whoever draws the agent on the whiteboard.",
-    "why": "Twenty steps that each work 95 times in 100 finish about 36 times in 100. The useful question is which step to fix.",
+    "what": "Read a test result, decide to ship or wait, and see what happens next. Ten rounds, with the same kinds of result your team argues about.",
+    "who": "The person everyone looks at after \"so, is it ready?\"",
+    "why": "On a well-known test of 164 questions, two versions have to be about 11 points apart before the gap means much.",
     "source": [
-      "Towards Data Science",
-      "https://towardsdatascience.com/the-math-thats-killing-your-ai-agent/"
+      "Paper on small tests",
+      "https://arxiv.org/html/2512.21326v2"
+    ],
+    "for": [
+      "shippers",
+      "leaders"
     ],
     "state": "idea"
   },
   {
-    "name": "Shared Start",
+    "name": "Loophole",
     "room": "engineers",
-    "what": "Paste two requests your app sent one after the other. It marks the first letter where they differ, and what that letter costs you in a month.",
-    "who": "The person who opens the bill.",
-    "why": "Stored prompts only save money when the start is exactly the same. One clock time near the top is enough to lose it.",
+    "what": "Paste the rule your judge uses. It lines up answers that are bad and still fit the rule, word for word. Fix the rule until nothing gets through.",
+    "who": "Whoever writes the instructions for the judge.",
+    "why": "The words \"Thought process:\" with no answer after them got a pass from GPT-4o 29 percent of the time in one test.",
     "source": [
-      "Claude docs",
-      "https://platform.claude.com/docs/en/build-with-claude/cache-diagnostics"
+      "One Token to Fool LLM-as-a-Judge",
+      "https://arxiv.org/html/2507.08794v1"
+    ],
+    "for": [
+      "builders"
     ],
     "state": "idea"
   },
   {
-    "name": "Side by Side",
+    "name": "Still Teaching",
     "room": "engineers",
-    "what": "List the steps your agent takes and how long each one runs. Drag two next to each other and watch the wait shrink.",
-    "who": "Anyone who has watched a spinner in a demo.",
-    "why": "One study put tool calls at 30 to 80 percent of the wait for a first answer. Steps that don't need each other's answers can run together.",
+    "what": "Paste which tests passed in each run. See which ones still tell you something, which always pass, and which flip for no reason.",
+    "who": "The person who waits an hour for the tests.",
+    "why": "A test that always passes will warn you when something breaks, but it can't show you that anything got better.",
     "source": [
-      "Paper",
-      "https://arxiv.org/html/2601.12967v1"
+      "Anthropic",
+      "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents"
+    ],
+    "for": [
+      "builders",
+      "shippers"
     ],
     "state": "idea"
   },
@@ -81,66 +166,205 @@
       "Paper",
       "https://arxiv.org/abs/2604.25359"
     ],
+    "for": [
+      "builders"
+    ],
+    "state": "idea"
+  },
+  {
+    "name": "Twin Tools",
+    "room": "engineers",
+    "what": "Paste the names and descriptions of your agent's tools. It shows which two look alike, and the words that make them look alike.",
+    "who": "The person adding a tool, before it ships.",
+    "why": "An agent chooses a tool by its name and description. In one count of 378 tool providers, about one in four had two tools whose words nearly match.",
+    "source": [
+      "Count by theopslog",
+      "https://dev.to/theopslog/nearly-half-of-mcp-servers-expose-tools-an-agent-could-plausibly-confuse-30om"
+    ],
+    "for": [
+      "builders"
+    ],
+    "state": "idea"
+  },
+  {
+    "name": "New Keys",
+    "room": "engineers",
+    "what": "Paste your agent's settings from before and after. Each new power shows up as a key on a ring, with one plain line such as \"It can now send email without asking.\"",
+    "who": "The person who has to say yes to the change.",
+    "why": "In a 2026 survey, 89 percent of teams with agents let them write data, up from 52 percent a year before.",
+    "source": [
+      "Amplify Partners",
+      "https://www.amplifypartners.com/blog-posts/the-2026-ai-engineering-report"
+    ],
+    "for": [
+      "shippers",
+      "leaders"
+    ],
+    "state": "idea"
+  },
+  {
+    "name": "Did It Run Twice?",
+    "room": "engineers",
+    "what": "An agent pays a bill, the line drops, and it tries again. Pick the safeguards that stop the second charge, and watch which one holds.",
+    "who": "People whose agents touch money or mail.",
+    "why": "One open report describes jobs on an agent service that ran past three minutes, were started again while the first was still going, and both finished.",
+    "source": [
+      "LangGraph issue 7417",
+      "https://github.com/langchain-ai/langgraph/issues/7417"
+    ],
+    "for": [
+      "builders"
+    ],
+    "state": "idea"
+  },
+  {
+    "name": "What Survives",
+    "room": "engineers",
+    "what": "Paste a long chat and mark the rules in it. Shrink the space, and see which rules are still there when the old messages are cut or summed up.",
+    "who": "People whose agents run for hours.",
+    "why": "When a long session is squeezed, the first instructions tend to go. In one study, rules given once at the start were kept 82 to 87 percent of the time without squeezing, and 22 to 32 percent with it.",
+    "source": [
+      "NeurIPS 2026",
+      "https://neurips.cc/virtual/2026/176245"
+    ],
+    "for": [
+      "builders"
+    ],
+    "state": "idea"
+  },
+  {
+    "name": "Leaky Pipe",
+    "room": "engineers",
+    "what": "Lay out the steps of a job and how often each one works. A thousand jobs flow through, and you see where they drip out and which check saves the most.",
+    "who": "Whoever draws the agent on the whiteboard.",
+    "why": "Twenty steps that each work 95 times in 100 finish about 36 times in 100. The useful question is which step to fix.",
+    "source": [
+      "Towards Data Science",
+      "https://towardsdatascience.com/the-math-thats-killing-your-ai-agent/"
+    ],
+    "for": [
+      "builders"
+    ],
+    "state": "idea"
+  },
+  {
+    "name": "Shared Start",
+    "room": "engineers",
+    "what": "Paste two requests your app sent one after the other. It marks the first letter where they differ, and what that letter costs you in a month.",
+    "who": "The person who opens the bill.",
+    "why": "Stored prompts only save money when the start is exactly the same. One clock time near the top is enough to lose it.",
+    "source": [
+      "Claude docs",
+      "https://platform.claude.com/docs/en/build-with-claude/cache-diagnostics"
+    ],
+    "for": [
+      "builders"
+    ],
+    "state": "idea"
+  },
+  {
+    "name": "Side by Side",
+    "room": "engineers",
+    "what": "List the steps your agent takes and how long each one runs. Drag two next to each other and watch the wait shrink.",
+    "who": "Anyone who has watched a spinner in a demo.",
+    "why": "One study put tool calls at 30 to 80 percent of the wait for a first answer. Steps that don't need each other's answers can run together.",
+    "source": [
+      "Paper",
+      "https://arxiv.org/html/2601.12967v1"
+    ],
+    "for": [
+      "builders"
+    ],
     "state": "idea"
   },
   {
     "name": "Agent Walkthrough",
     "room": "learn",
     "what": "Follow one job as an AI agent does it, step by step, and see where a person decides.",
+    "for": [
+      "leaders"
+    ],
     "state": "idea"
   },
   {
     "name": "Wave Lab",
     "room": "learn",
     "what": "Draw a wave and hear it. Then add a second one, and find out why some notes sound good together.",
+    "for": [
+      "everyone"
+    ],
     "state": "idea"
   },
   {
     "name": "Chance Room",
     "room": "learn",
     "what": "Flip a coin 10,000 times in a second, and see what luck looks like when there is enough of it.",
+    "for": [
+      "everyone"
+    ],
     "state": "idea"
   },
   {
     "name": "Green Wave",
     "room": "learn",
     "what": "Time the traffic lights on one street so the cars never have to stop.",
+    "for": [
+      "everyone"
+    ],
     "state": "idea"
   },
   {
     "name": "Lost Postcard",
     "room": "learn",
     "what": "Send a message across the internet, cut a cable, and watch it find another way.",
+    "for": [
+      "everyone"
+    ],
     "state": "idea"
   },
   {
     "name": "Quake Table",
     "room": "learn",
     "what": "Build a tower, shake the ground, and find out why one rhythm knocks it down.",
+    "for": [
+      "everyone"
+    ],
     "state": "idea"
   },
   {
     "name": "Ticket Booth",
     "room": "make",
     "what": "Type the name of an event and get a page of numbered tickets to print and cut out.",
+    "for": [
+      "everyone"
+    ],
     "state": "idea"
   },
   {
     "name": "Patch Maker",
     "room": "make",
     "what": "Type a word, pick a mountain, a wave or a star, and get a picture of an embroidered patch.",
+    "for": [
+      "everyone"
+    ],
     "state": "idea"
   },
   {
     "name": "Hub Map",
     "room": "daily",
     "what": "One map of every project here and on the two other sites in this hub, with a link to each.",
+    "for": [
+      "everyone"
+    ],
     "state": "idea"
   },
   {
     "name": "Topic Board",
     "room": "daily",
     "what": "Keep a board of tags, one for each part of your life. Tap one to open the page you start from.",
+    "for": [
+      "everyone"
+    ],
     "state": "idea"
   }
 ]

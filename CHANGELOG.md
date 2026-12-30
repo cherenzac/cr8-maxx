@@ -2,6 +2,16 @@
 
 Newest first. One entry per night of work, with only what actually changed.
 
+## 2026-12-30
+
+- Added Planted Mistakes, for anyone who lets an AI mark answers: paste one good answer, get copies with one mistake in each, and see which mistakes your AI judge never notices.
+- A page for evals puts five jobs in order, from finding what goes wrong to keeping watch, with the tools you can use now and the ones not built yet.
+- Pick your path: three doors for people who already work with AI. Say if you build it, ship it or answer for it, then pick the skill you need, and you get the projects that fit.
+- Added eleven ideas for people who build with AI, nine of them about evals and each with a source. You Be the Judge is next, and Twin Tools moves behind the evals.
+- Every project and idea has a tag for who it helps: Builders, Shippers, Leaders or everyone. Each tag opens that path.
+- The front page now speaks to people who build AI, ship it or answer for it. The room called Build AI is now AI tools.
+- Empty boxes type gray examples, so you can see what goes in, and one press takes the example. They are in the word on the front page, Find, Planted Mistakes, Second Judge and Run It Again.
+
 ## 2026-12-29
 
 - Added Second Judge, for anyone who lets an AI mark their tests: paste your marks beside the judge's, and see how much of the agreement is only luck, what it lets through and which cases to read first.

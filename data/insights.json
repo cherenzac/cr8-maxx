@@ -1,5 +1,20 @@
 [
   {
+    "id": "test-the-judge-with-known-mistakes",
+    "title": "Break a good answer to test the judge",
+    "short": "You know what is wrong with it, because you did it. So you know what the judge should say.",
+    "text": [
+      "Checking an AI judge on real answers takes a person who marks them first, and that is slow. There is a quicker first test. Take one answer you trust and break it in one place: a wrong number, a lost condition, a source nobody gave. A judge that passes it has shown you a blind spot, and you know the sentence to add to its instructions.",
+      "Keep two copies with nothing wrong in them. Without those, a judge that fails everything gets full marks.",
+      "Mistakes made on purpose are easier to see than real ones, so passing this test is only the start."
+    ],
+    "seen": [
+      "projects/planted-mistakes/",
+      "projects/second-judge/"
+    ],
+    "added": "2026-12-30"
+  },
+  {
     "id": "agreement-needs-a-tide-mark",
     "title": "Agreeing 90% of the time can mean nothing",
     "short": "A judge that passes every answer agrees with you 90% of the time when 90% of the answers are good.",

@@ -23,11 +23,12 @@
   const box = document.createElement('dialog');
   box.className = 'findbox';
   box.setAttribute('aria-label', 'Find anything on this site');
-  box.innerHTML = '<div class="ask"><input type="text" role="combobox" aria-expanded="true" aria-controls="found" aria-autocomplete="list" aria-label="Find" placeholder="Try poster, cost or luck" spellcheck="false" autocomplete="off" enterkeyhint="go"><button type="button" class="shut" aria-label="Close">Close</button></div><ul id="found" role="listbox" aria-label="Results"></ul><p class="nothing" role="status"></p>';
+  box.innerHTML = '<div class="ask"><input type="text" role="combobox" aria-expanded="true" aria-controls="found" aria-autocomplete="list" aria-label="Find" spellcheck="false" autocomplete="off" enterkeyhint="go"><button type="button" class="shut" aria-label="Close">Close</button></div><ul id="found" role="listbox" aria-label="Results"></ul><p class="nothing" role="status"></p>';
   document.body.append(box);
   const input = box.querySelector('input');
   const found = box.querySelector('ul');
   const nothing = box.querySelector('p');
+  const gray = globalThis.Cr8.ghost(input, ['trust an AI judge', 'is the new score luck', 'the bill went up', 'wrong tool', 'postcard'], { live: true, label: 'Try it' });
   let home = '';
   let at = 0;
   function mark(next) {
@@ -61,5 +62,5 @@
     if (event.key === 'Enter' && event.target === input) { event.preventDefault(); const a = found.children[at] && found.children[at].querySelector('a'); if (a) a.click(); }
   });
   box.addEventListener('click', (event) => { if (event.target === box || event.target.closest('.shut,a')) box.close(); });
-  globalThis.Cr8Find = { search, open(where) { home = where; if (box.open) return; input.value = ''; show(); box.showModal(); input.focus(); } };
+  globalThis.Cr8Find = { search, open(where) { home = where; if (box.open) return; input.value = ''; show(); box.showModal(); input.focus(); gray.again(); } };
 })();

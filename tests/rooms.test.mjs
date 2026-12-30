@@ -13,7 +13,7 @@ test('every project and every idea is in exactly one room', () => {
   for (const p of json('data/projects.json')) assert.equal(rooms.filter((r) => r.kinds.includes(p.kind)).length, 1, p.name);
   for (const i of json('data/ideas.json')) assert.ok(rooms.some((r) => r.key === i.room), `${i.name} needs a room`);
 });
-test('an idea for Build AI says who it helps, why, and where that comes from', () => {
+test('an idea for AI tools says who it helps, why, and where that comes from', () => {
   for (const i of json('data/ideas.json').filter((x) => x.room === 'engineers')) {
     assert.ok(i.who && i.why, i.name);
     assert.match(i.source[1], /^https:\/\//, i.name);

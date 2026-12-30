@@ -24,7 +24,7 @@
 <div class="roof"><header class="wrap top">
   <!-- build:top -->
     <a class="name" href="../../">cr8-maxx</a>
-    <nav aria-label="Main"><a href="../../engineers/" aria-current="true">Build AI</a><a href="../../learn/">Learn</a><a href="../../make/">Make</a><a href="../../daily/">Every day</a><a href="../../behind/">Behind it</a></nav>
+    <nav aria-label="Main"><a href="../../engineers/" aria-current="true">AI tools</a><a href="../../learn/">Learn</a><a href="../../make/">Make</a><a href="../../daily/">Every day</a><a href="../../behind/">Behind it</a></nav>
     <button class="find" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.500 15.500l5.500 5.500"/></svg><span>Find</span></button>
     <button class="sound" type="button" aria-pressed="false" hidden><i aria-hidden="true"><b></b><b></b><b></b><b></b></i><span>Sound off</span></button>
     <!-- /build:top -->
@@ -33,6 +33,9 @@
   <div class="wrap bench">
     <div class="intro">
       <h1>Second Judge</h1>
+      <!-- build:for -->
+    <p class="who-for"><span>For</span> <a class="t-shippers" href="../../path/#i-decide-if-it-ships"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 2v14H3ZM12 5l8 11h-8ZM2 18h20l-4 4H6Z"/></svg>Shippers</a> <a class="t-leaders" href="../../path/#i-answer-for-it"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 2h6v4H9ZM8 7h8l2 15H6ZM17 3l5-1v5l-5-1ZM7 3L2 2v5l5-1Z"/></svg>Leaders</a></p>
+    <!-- /build:for -->
       <p>An AI marks your tests. Paste your own marks beside its marks, and see how much of the agreement is only luck.</p>
     </div>
     <div class="result">
@@ -61,7 +64,7 @@
       </div></fieldset>
       <details id="paste"><summary>Paste your marks instead</summary>
         <div class="field"><label for="marks">One case on each line: the case, your mark, the judge's mark</label>
-          <textarea id="marks" rows="7" spellcheck="false" placeholder="Order 14, pass, pass&#10;Order 15, fail, pass&#10;Order 16, fail, fail"></textarea>
+          <textarea id="marks" rows="7" spellcheck="false"></textarea>
           <small id="marks-says" role="status">Copy the columns from a sheet, or type them. Pass or fail, yes or no, 1 or 0. The last two columns count.</small></div>
         <button class="button plain" type="button" id="swap">The judge's marks come first</button>
       </details>
@@ -97,7 +100,7 @@
   <p>Everything runs in your browser. A link holds the four counts, never the cases you paste.</p>
   <!-- build:foot -->
     <script src="../../assets/site.js" defer></script>
-    <p class="more">More to try: <a href="../../projects/run-it-again/">Run It Again</a>. <a href="../../engineers/">Back to Build AI</a></p>
+    <p class="more">More to try: <a href="../../projects/planted-mistakes/">Planted Mistakes</a>, <a href="../../projects/run-it-again/">Run It Again</a>. <a href="../../engineers/">Back to AI tools</a></p>
     <p><a href="https://github.com/cherenzac/cr8-maxx/tree/main/projects/second-judge/">See the code for this page</a></p>
     <!-- /build:foot -->
 </footer></div>

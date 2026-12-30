@@ -24,7 +24,7 @@
 <div class="roof"><header class="wrap top">
   <!-- build:top -->
     <a class="name" href="../../">cr8-maxx</a>
-    <nav aria-label="Main"><a href="../../engineers/" aria-current="true">Build AI</a><a href="../../learn/">Learn</a><a href="../../make/">Make</a><a href="../../daily/">Every day</a><a href="../../behind/">Behind it</a></nav>
+    <nav aria-label="Main"><a href="../../engineers/" aria-current="true">AI tools</a><a href="../../learn/">Learn</a><a href="../../make/">Make</a><a href="../../daily/">Every day</a><a href="../../behind/">Behind it</a></nav>
     <button class="find" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.500 15.500l5.500 5.500"/></svg><span>Find</span></button>
     <button class="sound" type="button" aria-pressed="false" hidden><i aria-hidden="true"><b></b><b></b><b></b><b></b></i><span>Sound off</span></button>
     <!-- /build:top -->
@@ -33,6 +33,9 @@
   <div class="wrap bench">
     <div class="intro">
       <h1>Run It Again</h1>
+      <!-- build:for -->
+    <p class="who-for"><span>For</span> <a class="t-shippers" href="../../path/#i-decide-if-it-ships"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 2v14H3ZM12 5l8 11h-8ZM2 18h20l-4 4H6Z"/></svg>Shippers</a> <a class="t-builders" href="../../path/#i-build-it"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h11q6 1 8 7q-4-3-8-2v2H2ZM6 11h5v11H6Z"/></svg>Builders</a></p>
+    <!-- /build:for -->
       <p>Your new prompt scored higher. Put in both scores, and see how often it still wins on 1,000 new sets of cases like yours.</p>
     </div>
     <div class="result">
@@ -63,7 +66,7 @@
         <small id="m-help">A guess until you move it. Count them if you can, because these are the only cases that tell the two apart.</small></div>
       <details id="paste"><summary>Paste your results instead</summary>
         <div class="field"><label for="marks">One case on each line, with the old mark and then the new one</label>
-          <textarea id="marks" rows="6" spellcheck="false" placeholder="pass, pass&#10;fail, pass&#10;1, 0"></textarea>
+          <textarea id="marks" rows="6" spellcheck="false"></textarea>
           <small id="marks-says">Pass or fail, yes or no, 1 or 0. The last two marks on a line count.</small></div>
       </details>
       <noscript><p>This tool needs JavaScript to run the test.</p></noscript>
@@ -91,7 +94,7 @@
   <p>Everything runs in your browser. A link holds the scores and names, never the results you paste.</p>
   <!-- build:foot -->
     <script src="../../assets/site.js" defer></script>
-    <p class="more">More to try: <a href="../../projects/second-judge/">Second Judge</a>. <a href="../../engineers/">Back to Build AI</a></p>
+    <p class="more">More to try: <a href="../../projects/planted-mistakes/">Planted Mistakes</a>, <a href="../../projects/second-judge/">Second Judge</a>. <a href="../../engineers/">Back to AI tools</a></p>
     <p><a href="https://github.com/cherenzac/cr8-maxx/tree/main/projects/run-it-again/">See the code for this page</a></p>
     <!-- /build:foot -->
 </footer></div>

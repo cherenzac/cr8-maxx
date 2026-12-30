@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; base-uri 'none'; form-action 'none'">
+<title>Planted Mistakes: what does your AI judge never notice?</title>
+<meta name="description" content="Paste one good answer. It makes copies with one mistake in each. Give them to your AI judge, bring its marks back, and see which mistakes it missed.">
+<meta property="og:title" content="Planted Mistakes: what does your AI judge never notice?">
+<meta property="og:description" content="Break a good answer on purpose, one mistake at a time, and see which ones your AI judge passes.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://cherenzac.github.io/cr8-maxx/projects/planted-mistakes/">
+<meta property="og:image" content="https://cherenzac.github.io/cr8-maxx/projects/planted-mistakes/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<style>@view-transition{navigation:auto}</style>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="page.css">
+</head>
+<body>
+<a class="skip" href="#controls">Skip to the answer</a>
+<div class="roof"><header class="wrap top">
+  <!-- build:top -->
+    <a class="name" href="../../">cr8-maxx</a>
+    <nav aria-label="Main"><a href="../../engineers/" aria-current="true">AI tools</a><a href="../../learn/">Learn</a><a href="../../make/">Make</a><a href="../../daily/">Every day</a><a href="../../behind/">Behind it</a></nav>
+    <button class="find" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.500 15.500l5.500 5.500"/></svg><span>Find</span></button>
+    <button class="sound" type="button" aria-pressed="false" hidden><i aria-hidden="true"><b></b><b></b><b></b><b></b></i><span>Sound off</span></button>
+    <!-- /build:top -->
+</header></div>
+<main id="main">
+  <div class="wrap bench">
+    <div class="intro">
+      <h1>Planted Mistakes</h1>
+      <!-- build:for -->
+    <p class="who-for"><span>For</span> <a class="t-shippers" href="../../path/#i-decide-if-it-ships"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 2v14H3ZM12 5l8 11h-8ZM2 18h20l-4 4H6Z"/></svg>Shippers</a> <a class="t-builders" href="../../path/#i-build-it"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h11q6 1 8 7q-4-3-8-2v2H2ZM6 11h5v11H6Z"/></svg>Builders</a></p>
+    <!-- /build:for -->
+      <p>Paste one good answer. You get copies of it with one mistake in each. Give them to your AI judge, bring its marks back, and see which mistakes it never noticed.</p>
+    </div>
+    <div class="result">
+      <div class="sheet" id="sheet"></div>
+      <p class="answer" id="answer" role="status"></p>
+      <div class="actions">
+        <button class="button" type="button" id="copy">Copy the test</button>
+        <button class="button plain" type="button" id="open-marks">Paste the judge's marks</button>
+      </div>
+      <p id="said" class="soft" role="status"></p>
+    </div>
+    <form id="controls" autocomplete="off">
+      <fieldset><legend>Start from an example</legend><div class="choices" id="examples">
+        <label><input type="radio" name="example" value="shop" checked><span>Help desk answer</span></label>
+        <label><input type="radio" name="example" value="report"><span>Report summary</span></label>
+        <label><input type="radio" name="example" value="agent"><span>Agent's status note</span></label>
+        <label><input type="radio" name="example" value="own"><span>Your own</span></label>
+      </div></fieldset>
+      <div class="field"><label for="ask">The question</label><input id="ask" name="ask" type="text" maxlength="600"></div>
+      <div class="field"><label for="good">An answer you know is right</label>
+        <textarea id="good" name="good" rows="7" maxlength="6000"></textarea>
+        <small id="good-says" role="status"></small></div>
+      <div class="field"><label for="source">What the judge may read, if you like</label>
+        <textarea id="source" name="source" rows="3" maxlength="12000"></textarea>
+        <small>Left empty, the judge gets your good answer to compare with. With nothing to compare, no judge can tell that a number is wrong.</small></div>
+      <fieldset><legend>Copy it as</legend><div class="choices" id="formats">
+        <label><input type="radio" name="format" value="text" checked><span>Plain text, for a chat</span></label>
+        <label><input type="radio" name="format" value="jsonl"><span>JSON lines, for a script</span></label>
+        <label><input type="radio" name="format" value="csv"><span>CSV, for a sheet</span></label>
+      </div></fieldset>
+      <div class="field" id="marks-field"><label for="marks">The judge's marks</label>
+        <textarea id="marks" rows="6" spellcheck="false"></textarea>
+        <small id="marks-says" role="status"></small></div>
+      <noscript><p>This tool needs JavaScript to break the answer.</p></noscript>
+    </form>
+  </div>
+
+  <section class="wrap block">
+    <div class="head"><h2 id="copies-title">The copies</h2><p id="copies-says"></p></div>
+    <ul class="copies" id="copies"></ul>
+    <p class="soft none" id="skipped"></p>
+  </section>
+
+  <section class="wrap block know" id="fix">
+    <div class="head"><h2>Lines to add to your judge</h2><p id="fix-says"></p>
+      <p class="actions"><button class="button plain" type="button" id="copy-lines">Copy these lines</button> <button class="button plain" type="button" id="note">Copy a note for the team</button></p><p id="fix-said" class="soft" role="status"></p></div>
+    <ul class="say" id="lines"></ul>
+    <div class="head"><h2>What this can't tell you</h2></div>
+    <div class="say">
+      <p>The mistakes are made by simple rules, not by a model. Read each copy first, and untick any that is still right.</p>
+      <p>Planted mistakes are easier to see than real ones. A judge that misses these will miss worse. A judge that finds them all has only passed the first test.</p>
+      <p>One answer is a small test. Try five different answers before you decide what your judge can't see.</p>
+      <p>Plain text puts all the copies in one message, so the judge can compare them with each other. In your real setup it sees one at a time. JSON lines let you test it that way.</p>
+      <p>To check your judge on real answers, compare its marks with yours in <a href="../second-judge/">Second Judge</a>.</p>
+      <p>The rules and their sources are in <a href="https://github.com/cherenzac/cr8-maxx/tree/main/projects/planted-mistakes#the-mistakes">the notes for this project</a>.</p>
+    </div>
+  </section>
+</main>
+<div class="sea"><footer class="wrap foot">
+  <p>Everything runs in your browser. Your answer and the marks are kept in this browser until you pick an example, and they never go in a link.</p>
+  <!-- build:foot -->
+    <script src="../../assets/site.js" defer></script>
+    <p class="more">More to try: <a href="../../projects/second-judge/">Second Judge</a>, <a href="../../projects/run-it-again/">Run It Again</a>. <a href="../../engineers/">Back to AI tools</a></p>
+    <p><a href="https://github.com/cherenzac/cr8-maxx/tree/main/projects/planted-mistakes/">See the code for this page</a></p>
+    <!-- /build:foot -->
+</footer></div>
+<script src="plant.js" defer></script>
+<script src="../second-judge/scene.js" defer></script>
+<script src="scene.js" defer></script>
+<script src="page.js" defer></script>
+</body>
+</html>

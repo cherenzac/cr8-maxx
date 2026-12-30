@@ -1,0 +1,46 @@
+[
+  {
+    "key": "builders",
+    "id": "i-build-it",
+    "name": "Builders",
+    "tap": "I build it",
+    "who": "Engineers and technical founders",
+    "know": "You have opened an agent's log to find out why it did that.",
+    "skills": [
+      { "name": "Context", "said": "It forgot the rules halfway through a long job.", "show": ["The context window", "Context engineering", "Retrieval, also called RAG", "What Survives"] },
+      { "name": "Testing", "said": "Our tests all pass, and the answers are still bad.", "show": ["Planted Mistakes", "Loophole", "Still Teaching", "Not In There"] },
+      { "name": "Agents and tools", "said": "Every extra step costs more and breaks more.", "show": ["Agents and the growing bill", "Twin Tools", "Did It Run Twice?", "Leaky Pipe"] },
+      { "name": "Cost and speed", "said": "We pay for the same instructions on every call.", "show": ["Prompt caching", "Five ways to spend less on tokens", "Shared Start", "Side by Side"] },
+      { "name": "Choosing models", "said": "Could a smaller model do this job?", "show": ["Small models and fine-tuning", "Choosing a model, and routing"] }
+    ]
+  },
+  {
+    "key": "shippers",
+    "id": "i-decide-if-it-ships",
+    "name": "Shippers",
+    "tap": "I decide if it ships",
+    "who": "Product, quality and engineering leads",
+    "know": "The room looks at you after \"so, is it ready?\"",
+    "skills": [
+      { "name": "Reading results", "said": "The new version scored higher. Is it really better?", "show": ["Run It Again", "Why Did It Go Up?", "Ship or Wait"] },
+      { "name": "Checking the judge", "said": "An AI marks our tests. Can I trust its marks?", "show": ["Second Judge", "Planted Mistakes", "You Be the Judge", "Same Judge, Twice"] },
+      { "name": "Saying what good means", "said": "We can't agree on what a good answer is.", "show": ["Evals: tests for answers", "Moving Goalposts", "Sorting Table"] },
+      { "name": "Keeping watch", "said": "Did it get worse this week, or is it just noise?", "show": ["Which Day?", "New Keys"] }
+    ]
+  },
+  {
+    "key": "leaders",
+    "id": "i-answer-for-it",
+    "name": "Leaders",
+    "tap": "I answer for it",
+    "who": "Executives, heads of AI, risk leads",
+    "know": "Your name is on it when it goes wrong.",
+    "skills": [
+      { "name": "Cost and return", "said": "The bill went up, and I can't say what we got for it.", "show": ["Cost per finished task", "Agents and the growing bill"] },
+      { "name": "Oversight", "said": "They tell me an AI checks the work. Who checks the AI?", "show": ["Second Judge", "Who Checks?", "New Keys", "Agent Walkthrough"] },
+      { "name": "Launch decisions", "said": "The demo was great. When can we launch?", "show": ["Vibe coding and AI engineering", "Evals: tests for answers", "Ship or Wait"] },
+      { "name": "Choosing models", "said": "Do we need the biggest model?", "show": ["Choosing a model, and routing", "Small models and fine-tuning"] },
+      { "name": "Getting people to use it", "said": "It works, but our people don't use it.", "show": ["Word of Mouth"] }
+    ]
+  }
+]

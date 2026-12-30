@@ -1,0 +1,119 @@
+/* Pick your path: three doors with something going on behind each. scripts/guides.mjs writes the page and the doors on the front page. */
+/* the doors should fit on the first screen */
+.room-path .lead{padding-block:clamp(.4rem,1.4vw,1.2rem) clamp(1rem,2vw,1.6rem)}
+.room-path .lead h1{font-size:clamp(3rem,7.4vw,6rem)}
+.paths>.block:first-child{padding-top:clamp(1.4rem,3vw,2.4rem)}
+.doorway{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(.9rem,3vw,2.6rem)}
+.doorway a{display:grid;gap:.9rem;text-decoration:none;color:inherit;text-align:center;justify-items:center;border-radius:20px}
+.arch{position:relative;display:block;width:100%;aspect-ratio:5/6;max-height:clamp(12rem,56svh,30rem);border-radius:50% 50% 14px 14px/42% 42% 3% 3%;overflow:hidden;box-shadow:0 0 0 clamp(5px,.8vw,11px) #7a4a2f,0 26px 40px -18px rgba(6,24,44,.55);perspective:900px;transition:transform .5s var(--spring);background:#7a4a2f}
+@media (min-width:900px){.arch{aspect-ratio:1/1}}
+.arch svg{position:absolute;inset:0;width:100%;height:100%}
+.shutter{position:absolute;top:0;bottom:0;width:50%;background:repeating-linear-gradient(#0000 0 14px,rgba(0,0,0,.2) 14px 18px),var(--leaf);box-shadow:inset 0 0 0 clamp(4px,.7vw,9px) color-mix(in srgb,var(--leaf) 84%,#000);transition:transform .9s var(--spring);backface-visibility:hidden}
+.shutter.l{left:0;transform-origin:0 50%;transform:rotateY(-72deg)}
+.shutter.r{right:0;transform-origin:100% 50%;transform:rotateY(72deg)}
+.d-builders{--leaf:#0b6f8c}.d-shippers{--leaf:#ff6b35}.d-leaders{--leaf:#e8a317}
+.doorway a:is(:hover,:focus-visible) .arch{transform:translateY(-6px)}
+.doorway a:is(:hover,:focus-visible,[aria-current]) .shutter.l{transform:rotateY(-96deg)}
+.doorway a:is(:hover,:focus-visible,[aria-current]) .shutter.r{transform:rotateY(96deg)}
+.doorway.picked a:not([aria-current],:hover,:focus-visible) .shutter.l{transform:rotateY(-38deg)}
+.doorway.picked a:not([aria-current],:hover,:focus-visible) .shutter.r{transform:rotateY(38deg)}
+.doorway b{display:inline-block;font-size:clamp(1.12rem,3vw,2.3rem);line-height:1.06;letter-spacing:-.025em;font-weight:800;text-wrap:balance}
+.doorway a:hover b{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:.16em}
+.doorway [aria-current] b{background:var(--mark);color:var(--on-mark);padding:.12em .5em;border-radius:12px}
+.doorway .who{font-size:1.05rem;line-height:1.35;color:var(--soft);display:block;padding-top:.5rem}
+.doorway .words{display:block}
+.paths .under{display:flex;flex-wrap:wrap;gap:.2rem 1.6rem;align-items:center;padding-top:1.6rem}
+.paths .under p{color:var(--soft)}
+.paths .under button{color:var(--ink)}
+.linkish{border:0;background:none;color:inherit;font:inherit;font-weight:700;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em;min-height:44px;padding:0;cursor:pointer}
+
+/* one group: what happened today on the left, and the project for it on the right */
+.group{scroll-margin-top:1rem}
+.group .head p{max-width:60ch}
+.asked{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:.7rem clamp(1.4rem,4vw,3.4rem);align-items:start}
+.asked>h3{grid-column:1;font-size:clamp(1.15rem,1.7vw,1.45rem);line-height:1.22;font-weight:750;letter-spacing:-.01em}
+.asked>h3 :is(b,span){display:block}
+.asked>h3 span{font-size:1.05rem;font-weight:500;letter-spacing:0;line-height:1.35;padding-top:.15rem}
+.asked>h3 button{display:block;width:100%;min-height:64px;padding:.8rem 1.1rem;border:0;border-radius:14px;background:var(--sea);color:var(--on-sea);font:inherit;letter-spacing:inherit;text-align:left;cursor:pointer;transition:transform .45s var(--spring),background-color var(--quick)}
+.asked>h3 button:hover{transform:translateX(5px)}
+.asked>h3 button[aria-expanded=true]{background:var(--mark);color:var(--on-mark)}
+.match{grid-column:2;display:grid;gap:1.1rem 1.4rem}
+.match li{display:grid;gap:.3rem;align-content:start}
+.match .cover{display:none}
+:is(.match,.later) h4{margin:0}
+.match h4{font-size:1.25rem}
+.match h4 a{display:inline-flex;align-items:center;min-height:44px}
+.asked:not(.on)>:is(h3,.match){border-top:2px solid var(--rule);padding-top:.9rem}
+.on .match{grid-row:1/span 30;grid-template-columns:repeat(2,minmax(0,1fr))}
+.on .match:not(.shown){display:none}
+.on .match .best{grid-column:1/-1}
+.on .match .best .cover{display:block}
+.on .match .best h4{font-size:clamp(1.8rem,3.2vw,2.8rem);letter-spacing:-.03em}
+.on .match .best h4 a{text-decoration:none}
+.on .match .best p{font-size:1.15rem}
+.best .actions{padding-top:.5rem}
+.best .cover{aspect-ratio:16/9}.best .cover img{width:100%;height:100%;object-fit:cover}
+.on .match li:not(.best){border-top:2px solid var(--rule);padding-top:.7rem}
+.not-yet{justify-self:start;background:var(--rule);color:var(--ink);font-size:var(--small);font-weight:700;border-radius:var(--round);padding:.15rem .6rem}
+@media (prefers-reduced-motion:no-preference){.on .shown{animation:come-in .5s var(--spring)}}
+@keyframes come-in{from{opacity:0;transform:translateY(22px)}}
+@media (scripting:enabled){.paths:not(.all) .group:not(.chosen){display:none}}
+
+/* what nobody has built yet, small */
+.later{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.4rem clamp(1rem,2vw,1.6rem)}
+.later li{display:grid;gap:.45rem;align-content:start}
+.later h4{font-size:1.2rem;line-height:1.2}
+.later .doodle{border-radius:12px;margin-bottom:.2rem}
+.later p{font-size:1rem;line-height:1.45;color:var(--soft)}
+.said{font-size:1.1rem;padding-bottom:1.2rem;margin-top:-.6rem}
+.sub{font-size:1.35rem;padding:2.4rem 0 1rem}
+
+/* evals: five jobs, one after the other */
+.stones{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.8rem}
+.stones a{display:grid;justify-items:center;gap:.7rem;text-align:center;text-decoration:none;font-weight:750;line-height:1.2;color:var(--on-sea)}
+.stones i{display:grid;place-items:center;width:clamp(3.4rem,8vw,6.2rem);aspect-ratio:1;border-radius:46% 54% 52% 48%/54% 48% 52% 46%;background:var(--mark);color:var(--on-mark);font-style:normal;font-weight:800;font-size:clamp(1.7rem,4vw,3rem);box-shadow:0 .5rem 0 rgba(4,30,54,.22);transition:transform .45s var(--spring)}
+.stones li:nth-child(even) a{padding-top:1.6rem}
+.stones a:hover i{transform:translateY(-8px) rotate(-6deg)}
+.stones a:hover span{text-decoration:underline;text-underline-offset:.2em}
+.pond{background:var(--sea);border-radius:22px;padding:clamp(1.2rem,3vw,2.4rem);margin-top:clamp(1.4rem,3vw,2.4rem)}
+.step{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.3fr);gap:1.6rem clamp(1.4rem,4vw,3.4rem);scroll-margin-top:1rem}
+.step .head{margin:0;align-content:start}
+.step .big{font-size:clamp(4.5rem,11vw,9rem);line-height:.8;font-weight:800;letter-spacing:-.05em;color:var(--act)}
+.step .later{grid-template-columns:repeat(3,minmax(0,1fr))}
+.step .shelf+.later{padding-top:2.2rem}
+
+@media (prefers-reduced-motion:no-preference){
+  .arch svg :is(.tap,.spark,.bob,.go,.stay,.beam){animation:3s ease-in-out infinite;transform-box:view-box}
+  .arch .tap{animation-name:tap;animation-duration:1.3s;transform-box:fill-box;transform-origin:0 100%}
+  .arch .spark{animation-name:spark;animation-duration:1.3s}
+  .arch .bob{animation-name:bob}.arch .d1{animation-delay:-1s}.arch .d2{animation-delay:-2s}
+  .arch .go{animation-name:up;animation-duration:7s}.arch .stay{animation-name:down;animation-duration:7s}
+  .arch .beam{animation-name:sweep;animation-duration:6s;animation-direction:alternate;transform-origin:0 0}
+  .arch .cloud-by{animation:drift-by 22s ease-in-out infinite alternate}
+  .stones i{animation:bob 3.4s ease-in-out infinite}.stones li:nth-child(2n) i{animation-delay:-1.6s}.stones li:nth-child(3n) i{animation-delay:-.8s}
+  .doorway .shutter{animation:open-l 1.3s var(--spring) .15s backwards}.doorway .shutter.r{animation-name:open-r}
+  .doorway li:nth-child(2) .shutter{animation-delay:.35s}.doorway li:nth-child(3) .shutter{animation-delay:.55s}
+}
+@keyframes tap{0%,55%{transform:rotate(-5deg)}72%,80%{transform:rotate(6deg)}100%{transform:rotate(-5deg)}}
+@keyframes spark{0%,70%{opacity:0;transform:scale(.4)}78%{opacity:1;transform:none}100%{opacity:0;transform:scale(1.25)}}
+@keyframes bob{0%,100%{transform:translateY(-5px) rotate(-1.6deg)}50%{transform:translateY(7px) rotate(1.8deg)}}
+@keyframes up{0%,42%{transform:translateY(290px)}50%,92%{transform:none}100%{transform:translateY(290px)}}
+@keyframes down{0%,42%{transform:none}50%,92%{transform:translateY(290px)}100%{transform:none}}
+@keyframes sweep{from{transform:rotate(-14deg)}to{transform:rotate(26deg)}}
+@keyframes drift-by{from{transform:translateX(-50px)}to{transform:translateX(60px)}}
+@keyframes open-l{from{transform:rotateY(0)}}
+@keyframes open-r{from{transform:rotateY(0)}}
+@media (max-width:900px){.later,.step .later{grid-template-columns:repeat(2,minmax(0,1fr))}.step{grid-template-columns:minmax(0,1fr)}.step .head{grid-template-columns:auto minmax(0,1fr);gap:.3rem 1rem;align-items:center}.step .head p{grid-column:1/-1}.step .big{font-size:4rem}}
+@media (max-width:760px){
+  .asked{grid-template-columns:minmax(0,1fr)}
+  .asked .match{grid-column:1}
+  .asked:not(.on)>.match{border-top:0;padding-top:0}
+  .on .match{grid-row:auto;padding-block:.6rem 1.2rem}
+}
+@media (max-width:640px){
+  .doorway .who{display:none}.shutter{background-size:auto}
+  .doorway a{gap:.9rem}
+  .stones{grid-template-columns:minmax(0,1fr);gap:.4rem}
+  .stones a{grid-template-columns:3.4rem minmax(0,1fr);justify-items:start;align-items:center;text-align:left;min-height:52px;font-size:1.15rem}
+  .stones li:nth-child(even) a{padding-top:0;padding-left:1.4rem}
+}

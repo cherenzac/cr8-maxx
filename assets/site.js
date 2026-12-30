@@ -190,6 +190,37 @@
     if ((event.key === '/' && !typing && !event.ctrlKey && !event.metaKey && !event.altKey) || (event.key.toLowerCase() === 'k' && (event.ctrlKey || event.metaKey))) { event.preventDefault(); find(); }
   });
 
-  globalThis.Cr8 = { calm, play, surf, toast, roll, done, sound: { get on() { return on; }, set: setSound, watch: (tell) => { listeners.push(tell); tell(on); } } };
+  // ---- gray examples that type themselves in an empty box ----
+  // They are the box's placeholder, never its value. Each is typed once and the last one stays. Typing stops them, and so does pressing into the box.
+  function ghost(box, examples, { taken, label = 'Use this example', live = false } = {}) {
+    let at = 0;
+    let timer = 0;
+    let seen = false;
+    const whole = () => { clearTimeout(timer); timer = 0; box.placeholder = examples[at]; };
+    const resting = () => box.value || document.hidden || !seen || calm.matches || (!live && document.activeElement === box);
+    function type(n) {
+      if (resting()) { whole(); return; }
+      const text = examples[at];
+      box.placeholder = text.slice(0, n);
+      if (n < text.length) { timer = setTimeout(type, 34, n + Math.ceil(text.length / 60)); return; }
+      if (at < examples.length - 1) timer = setTimeout(() => { if (resting()) { whole(); return; } at++; type(1); }, 2600);
+    }
+    const button = Object.assign(document.createElement('button'), { type: 'button', className: 'take', textContent: label });
+    const tell = () => { button.hidden = !!box.value; };
+    button.addEventListener('click', () => {
+      whole(); box.value = examples[at];
+      if (taken) taken(at);
+      box.dispatchEvent(new Event('input', { bubbles: true }));
+      box.focus(); play('pluck');
+    });
+    if (label) box.after(button);
+    box.addEventListener('input', () => { if (timer) whole(); tell(); });
+    box.addEventListener('focus', () => { if (!live) whole(); });
+    whole(); tell();
+    new IntersectionObserver((entries, watch) => { if (!entries.some((e) => e.isIntersecting)) return; seen = true; watch.disconnect(); if (!box.value) type(1); }, { threshold: 0.6 }).observe(box);
+    return { tell, again() { at = 0; tell(); clearTimeout(timer); if (box.value) whole(); else type(1); } };
+  }
+
+  globalThis.Cr8 = { calm, ghost, play, surf, toast, roll, done, sound: { get on() { return on; }, set: setSound, watch: (tell) => { listeners.push(tell); tell(on); } } };
   show();
 })();

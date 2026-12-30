@@ -8,6 +8,10 @@
     "to": "projects/second-judge/"
   },
   {
+    "ask": "Our AI judge passes nearly everything. What does it miss?",
+    "to": "projects/planted-mistakes/"
+  },
+  {
     "ask": "Our bill went up and the traffic didn't.",
     "to": "projects/ai-sketchbook/cost-per-outcome/"
   },

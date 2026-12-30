@@ -312,19 +312,19 @@
   const send = $('send');
   send.hidden = false;
   send.addEventListener('click', async () => {
-    const word = $('word').value.trim() || 'aloha';
+    const word = ($('word').value || $('word').placeholder).trim() || 'aloha';
     const link = `${location.origin}${location.pathname}#word=${encodeURIComponent(word)}`;
     try { await navigator.clipboard.writeText(link); toast(`Link copied. It opens with "${word}" coming out of the sea.`); play('done'); }
     catch { toast('Copying is blocked here, so the link is in your address bar.'); history.replaceState(null, '', link); }
   });
 
-  // ---- show one room's projects. The cards that stay slide to their new places. ----
+  // ---- show the projects for one group. The cards that stay slide to their new places. ----
   const kinds = $('kinds');
   kinds.hidden = false;
   kinds.addEventListener('change', () => {
     const kind = kinds.elements.kind.value;
     const items = [...document.querySelectorAll('.projects li')];
-    const apply = () => items.forEach((li) => { li.hidden = !!kind && li.dataset.room !== kind; });
+    const apply = () => items.forEach((li) => { li.hidden = !!kind && !li.dataset.for.split(' ').includes(kind); });
     if (calm.matches || !items[0].animate) { apply(); return; }
     const before = new Map(items.filter((li) => !li.hidden).map((li) => [li, li.getBoundingClientRect()]));
     apply();

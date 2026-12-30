@@ -3,7 +3,7 @@
   'use strict';
   const J = globalThis.Judge;
   const S = globalThis.JudgeScene;
-  const { calm, play, done } = globalThis.Cr8;
+  const { calm, play, done, ghost } = globalThis.Cr8;
   const $ = (id) => document.getElementById(id);
   const form = $('controls');
   const EXAMPLES = { soft: { both: 88, through: 8, away: 2, caught: 2 }, yes: { both: 90, through: 10, away: 0, caught: 0 }, keen: { both: 45, through: 5, away: 5, caught: 45 } };
@@ -199,7 +199,7 @@
   form.addEventListener('submit', (event) => event.preventDefault());
   form.addEventListener('input', (event) => {
     const { name, id, value } = event.target;
-    if (name === 'example') { from = 'example'; pasted = null; $('marks').value = ''; $('marks-says').textContent = HELP; update(EXAMPLES[value]); return; }
+    if (name === 'example') { from = 'example'; pasted = null; $('marks').value = ''; gray.tell(); $('marks-says').textContent = HELP; update(EXAMPLES[value]); return; }
     if (id === 'marks') { read(); return; }
     if (J.KEYS.includes(name)) { from = 'typed'; pasted = null; pick(''); if ($('marks').value.trim()) $('marks-says').textContent = 'You changed the counts by hand, so these lines are not in use.'; update(Object.fromEntries(J.KEYS.map((k) => [k, box(k).value])), { slow: true }); }
   });
@@ -229,5 +229,6 @@
   }
   addEventListener('hashchange', open);
   calm.addEventListener('change', () => show(sum, J.verdict(now)));
+  const gray = ghost($('marks'), ['Ticket 41, pass, pass\nTicket 42, fail, pass\nTicket 43, pass, pass\nTicket 44, fail, fail\nTicket 45, pass, fail\nTicket 46, pass, pass', 'Refund answer, pass, pass\nAngry customer, fail, pass\nPrice question, pass, pass\nLate order, fail, fail\nWrong size, pass, pass\nTwo questions at once, fail, pass', 'Contract summary, pass, pass\nBoard memo, fail, pass\nRisk report, fail, fail\nBudget note, pass, pass\nVendor letter, pass, pass\nAudit reply, fail, pass']);
   open();
 })();

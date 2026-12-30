@@ -2,9 +2,9 @@
   {
     "key": "engineers",
     "path": "engineers/",
-    "name": "Build AI",
-    "line": "For people who build products with AI. Bring a real problem from work and leave with a number or a picture you can show your team.",
-    "lead": "Tools for people who build products with AI. Each one starts from a question that comes up at work.",
+    "name": "AI tools",
+    "line": "For people who already work with AI. Bring a real problem and leave with a number or a picture you can show your team.",
+    "lead": "For people who build AI, ship it or answer for it. Each tool starts from a question that comes up at work.",
     "kinds": ["engineer"]
   },
   {

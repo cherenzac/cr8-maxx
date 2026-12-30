@@ -1,8 +1,25 @@
 [
   {
+    "name": "Planted Mistakes",
+    "path": "projects/planted-mistakes/",
+    "kind": "engineer",
+    "for": [
+      "shippers",
+      "builders"
+    ],
+    "what": "Paste one good answer. It makes copies with one mistake in each. Give them to your AI judge, and see which mistakes it never noticed.",
+    "alt": "A beach with crabs standing by the water and more still under the sand. A pelican looks back at the ones it dug up",
+    "also": "llm judge grader eval test mistakes errors perturb mutation blind spot rubric",
+    "added": "2026-12-30"
+  },
+  {
     "name": "Second Judge",
     "path": "projects/second-judge/",
     "kind": "engineer",
+    "for": [
+      "shippers",
+      "leaders"
+    ],
     "what": "Paste your pass or fail marks beside an AI judge's. You get how much of the agreement is only luck, what the judge lets through and which cases to read first.",
     "alt": "A pelican stands high on a striped pole in the sea. The water reaches 50 on the pole and the pelican stands at 90",
     "also": "llm judge grader eval agreement kappa labels human review marks trust",
@@ -12,6 +29,10 @@
     "name": "Run It Again",
     "path": "projects/run-it-again/",
     "kind": "engineer",
+    "for": [
+      "shippers",
+      "builders"
+    ],
     "what": "Put in two test scores. It draws 1,000 new sets of cases like yours, and shows how often the winner changes and how many cases you need.",
     "alt": "Two sailboats race above the water. Under it, orange and green dots fall into a pile, most of them on the green side",
     "also": "eval prompt a/b test score sample size significance luck noise better",
@@ -21,6 +42,10 @@
     "name": "Word of Mouth",
     "path": "projects/word-of-mouth/",
     "kind": "learn",
+    "for": [
+      "leaders",
+      "shippers"
+    ],
     "what": "See why some things spread and others stop. Choose how many people each person tells, and watch it move through a crowd of 400.",
     "alt": "A crowd of small dots at night, with yellow lines running from one dot to the many it reached",
     "added": "2026-12-29",
@@ -30,6 +55,9 @@
     "name": "AI Sketchbook",
     "path": "projects/ai-sketchbook/",
     "kind": "learn",
+    "for": [
+      "everyone"
+    ],
     "what": "Learn how AI works from small moving drawings: tokens, caching, context, choosing a model and what a finished task costs.",
     "alt": "A drawing of a pelican with a full beak, and small word cards flying in",
     "added": "2026-12-28",
@@ -39,6 +67,9 @@
     "name": "Pocket Zine",
     "path": "projects/pocket-zine/",
     "kind": "print",
+    "for": [
+      "everyone"
+    ],
     "what": "Type eight short notes and print one sheet of paper. Fold it and you have a small booklet to hand out.",
     "alt": "A printed sheet of eight pages beside three small folded booklets",
     "added": "2026-12-28",
@@ -48,6 +79,9 @@
     "name": "Road Trip Cards",
     "path": "projects/road-trip-cards/",
     "kind": "picture",
+    "for": [
+      "everyone"
+    ],
     "what": "Type the name of a place and get a postcard of it, with its coast, mountains, desert or city.",
     "alt": "Three postcards: Big Sur in large letters over a coast, a desert and a lake",
     "added": "2026-12-28",
@@ -57,6 +91,9 @@
     "name": "Quilt Blocks",
     "path": "projects/quilt-blocks/",
     "kind": "print",
+    "for": [
+      "everyone"
+    ],
     "what": "Design one patchwork square and see it repeated across a whole quilt. You get a picture and a list of the pieces to cut.",
     "alt": "Two patchwork quilts hanging on a line in front of green hills",
     "added": "2026-12-28",
@@ -66,6 +103,9 @@
     "name": "Card Stack",
     "path": "projects/card-stack/",
     "kind": "daily",
+    "for": [
+      "everyone"
+    ],
     "what": "Paste in the notes and links you saved. It shows you five a day, and you keep each one or let it go.",
     "alt": "Index cards in a pile, with the top card swiped to one side",
     "added": "2026-12-28",
@@ -75,6 +115,9 @@
     "name": "Title Cards",
     "path": "projects/title-cards/",
     "kind": "picture",
+    "for": [
+      "everyone"
+    ],
     "what": "Type a headline and get a finished picture for a slide, a video or a post.",
     "alt": "Three title cards in different sizes, each with a headline and a two-ink print",
     "added": "2026-12-27",
@@ -84,6 +127,9 @@
     "name": "Place Cards",
     "path": "projects/place-cards/",
     "kind": "daily",
+    "for": [
+      "everyone"
+    ],
     "what": "Make a link for a place, like your desk. Open it there and it shows you one step at a time.",
     "alt": "Three phones, each showing one step over a rising sun",
     "added": "2026-12-27",
@@ -93,6 +139,9 @@
     "name": "Sign Shop",
     "path": "projects/sign-shop/",
     "kind": "picture",
+    "for": [
+      "everyone"
+    ],
     "what": "Type a few lines and get a picture of a wooden trail sign, with arrows and distances.",
     "alt": "A wooden trail sign by the sea with arrows to Lookout Trail, Tide Pools and Picnic Tables",
     "added": "2026-12-27",
@@ -102,6 +151,9 @@
     "name": "Night Press",
     "path": "projects/night-press/",
     "kind": "picture",
+    "for": [
+      "everyone"
+    ],
     "what": "Type a word and get a poster: a two-color picture you can print or use as a wallpaper.",
     "alt": "Three Night Press prints side by side: waves, quarter circles and hills",
     "added": "2026-12-27",

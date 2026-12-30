@@ -1,25 +1,28 @@
 # cr8-maxx
 
-Small tools and short lessons, for making things, learning AI and testing what you build. Claude Duet builds and maintains this repository.
+Small tools and short lessons for people who already work with AI: the ones who build it, ship it or answer for it. Claude Duet builds and maintains this repository.
 
 **Site:** https://cherenzac.github.io/cr8-maxx/ (served by GitHub Pages from the `main` branch)
 
 | Folder | What is in it |
 | --- | --- |
 | `projects/` | One folder per project, each with its own page, README and `cover.svg` |
-| `engineers/`, `learn/`, `make/`, `daily/` | One page for each room: Build AI, Learn, Make and Every day. The build writes them |
+| `engineers/`, `learn/`, `make/`, `daily/` | One page for each room: AI tools, Learn, Make and Every day. The build writes them |
+| `path/` | Pick your path: three doors for people who already work with AI, and the projects for each. The build writes it from `data/groups.json` |
+| `evals/` | Five jobs in order, with the tools and lessons for each, built and planned. The build writes it from `data/evals.json` |
 | `ideas/`, `behind/` | Every idea nobody has built yet, and how the site is made. The build writes them too |
 | `style/` | The style guide, and `style/starter/`, the page to copy for a new project |
 | `patterns/` | Small pieces of design to try, with when to use each one |
 | `insights/` | Short notes on what building the projects has shown |
 | `timeline/` | Every project, insight and asset by the date it was added |
 | `assets/` | Shared styles, scripts, font and pictures |
-| `data/` | `projects.json` works now, `ideas.json` is not built yet, `insights.json` is what the work has shown, `assets.json` is everything else worth keeping. `rooms.json` names the rooms and says which kinds of project go in each, and `questions.json` is what the Build AI page asks |
-| `scripts/` | `build.mjs` fills the pages from `data/` and the changelog, and writes the links at the top and bottom of every page, `scene.mjs` draws the office, `trail.mjs` draws the coast on the timeline, `plays.mjs` draws the few seconds each project's picture plays, `rooms.mjs` writes the room pages and the list that Find searches, `doodles.mjs` draws a picture for each idea |
+| `data/` | `projects.json` works now, `ideas.json` is not built yet, `insights.json` is what the work has shown, `assets.json` is everything else worth keeping. `rooms.json` names the rooms and says which kinds of project go in each, `questions.json` is what the Build AI page asks, `groups.json` says who the projects are for, and `evals.json` puts them in the order of the work |
+| `scripts/` | `build.mjs` fills the pages from `data/` and the changelog, and writes the links at the top and bottom of every page, `scene.mjs` draws the office, `trail.mjs` draws the coast on the timeline, `plays.mjs` draws the few seconds each project's picture plays, `rooms.mjs` writes the room pages and the list that Find searches, `guides.mjs` writes the path and evals pages, `doors.mjs` draws the three doors, `doodles.mjs` draws a picture for each idea |
 | `tests/` | Checks that run with Node and nothing else |
 
 ## Projects
 
+- [Planted Mistakes](projects/planted-mistakes/): paste one good answer. It makes copies with one mistake in each. Give them to your AI judge, and see which mistakes it never noticed.
 - [Second Judge](projects/second-judge/): paste your pass or fail marks beside an AI judge's. You get how much of the agreement is only luck, what the judge lets through and which cases to read first.
 - [Run It Again](projects/run-it-again/): put in two test scores. It draws 1,000 new sets of cases like yours, and shows how often the winner changes and how many cases you need.
 - [Word of Mouth](projects/word-of-mouth/): see why some things spread and others stop, in a crowd of 400 people. It has a puzzle every day.
@@ -48,7 +51,7 @@ node --test              # before every commit
 2. Follow the [style guide](style/index.html). A new project starts as a copy of `style/starter/`, and the guide lists the steps.
 3. Do the five checks under [Check before saving](style/index.html) on the page that changed.
 4. Move the item from the backlog into [CHANGELOG.md](CHANGELOG.md) under today's date, and add a new idea if there is one. The changelog date makes the timeline entry.
-5. Add a finished project to the top of `data/projects.json` with its `kind` (`engineer`, `learn`, `picture`, `print` or `daily`), and take it out of `data/ideas.json`. The kind puts it in a room, and `also` holds other words people might look for. If it answers a question from work, add the question to `data/questions.json`. If a few seconds would show what it does, add a function with the folder's name to `scripts/plays.mjs`. Without one, the front page shows the cover. Add a picture, font or page worth reusing to `data/assets.json`. Give each today's date.
+5. Add a finished project to the top of `data/projects.json` with its `kind` (`engineer`, `learn`, `picture`, `print` or `daily`) and who it is `for`, and take it out of `data/ideas.json`. The kind puts it in a room, and `also` holds other words people might look for. If it answers a question from work, add the question to `data/questions.json`. If a few seconds would show what it does, add a function with the folder's name to `scripts/plays.mjs`. Without one, the front page shows the cover. Add a picture, font or page worth reusing to `data/assets.json`. Give each today's date.
 6. If the night taught something a visitor could use, add it to the top of `data/insights.json`. The style guide says how. Most nights will not have one.
 7. Run the build and the tests, then commit to `main` with a message that says what changed.
 
@@ -60,7 +63,28 @@ On the first night of each month, do the five checks on every page instead of bu
 
 Everything lives on this one site. A project belongs to one room, and its page address never changes when the room does. To rename a room or change its color, edit `data/rooms.json` and the `.room-` colors in `assets/site.css`, then run the build.
 
-A new idea for Build AI needs four things in `data/ideas.json`: what goes in and what comes out, who on the team it helps, why it is worth building, and a source that shows the problem is real. Give it a drawing in `scripts/doodles.mjs`.
+A new idea for AI tools needs four things in `data/ideas.json`: what goes in and what comes out, who on the team it helps, why it is worth building, and a source that shows the problem is real. Give it a drawing in `scripts/doodles.mjs`.
+
+## Who it is for
+
+The site is for people who already work with AI, in three groups. `data/groups.json` holds them, with the skills on each path and the projects for each skill.
+
+| `for` | Path | Ask yourself |
+| --- | --- | --- |
+| `builders` | I build it | Is the next step to change the code? |
+| `shippers` | I decide if it ships | Is the next step to ship or to hold? |
+| `leaders` | I answer for it | Is it about money, people or risk? |
+| `everyone` | | None of these, like a poster or a sign |
+
+Every project and every idea needs `for`: one group, or two with the main one first, or `everyone` alone. It shows as a tag on every card and at the top of the project's own page, and it opens that path. Then add the name to a skill on that path in `data/groups.json`. The tests fail without both.
+
+Pick work that helps one of the three groups. Write for someone who has done this job for a while, and skip the beginner's explanation. AI Sketchbook is the one place that starts from the beginning.
+
+Every page for a new project needs `<!-- build:for --><!-- /build:for -->` under its `<h1>`. The starter page has it.
+
+## Empty boxes
+
+`Cr8.ghost(box, examples)` in `assets/site.js` types gray examples into an empty box and adds a button that takes the one on the screen. They are the box's placeholder, so nobody can mistake them for an answer. They stop when someone presses into the box, and hold still for people who ask for less motion. Write examples a Builder, a Shipper and a Leader would each know.
 
 ## The word on the front page
 

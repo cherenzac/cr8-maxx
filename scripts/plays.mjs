@@ -16,6 +16,7 @@ const crowd = load('word-of-mouth/crowd.js');
 const rerun = load('run-it-again/rerun.js');
 const judge = load('second-judge/judge.js');
 const pool = load('second-judge/scene.js');
+const beach = load('planted-mistakes/scene.js');
 
 const W = 1200;
 const H = 800;
@@ -302,7 +303,36 @@ function secondJudge() {
   return p.file();
 }
 
+/** The judge walks along the beach. The mistakes it notices jump out of the sand, and the others open their eyes and stay. */
+function plantedMistakes() {
+  const p = new Play('#ffd9ae');
+  const NOTICED = [0, 1, 5, 9];
+  const many = 11;
+  const step = 0.3; // seconds from one mistake to the next
+  const at0 = 0.7;
+  p.add(beach.back + beach.sand);
+  for (let i = 0; i < many; i++) {
+    const spot = beach.spot(i, 13);
+    const when = at0 + i * step;
+    const put = (x, y, s, part) => `<g transform="translate(${n(x)} ${n(y)}) scale(${s})">${part}</g>`;
+    if (NOTICED.includes(i)) {
+      const top = beach.TOP - 26;
+      p.add(put(spot.x, spot.y, 1, p.go(beach.crab('', 'asleep'), { 0: 'opacity:1', 100: 'opacity:0' }, when, 0.05, { ease: 'linear' }).replace('<g ', '<g opacity="0" ')));
+      p.add(put(spot.x, spot.y, 1, p.come(beach.hole, 'opacity:0', when, { time: 0.05, ease: 'linear' })));
+      p.add(put(spot.x, top, 1, p.come(p.come(beach.crab('', 'caught'), `transform:translateY(${n(spot.y - top)}px) scale(.8)`, when, { time: 0.75 }), 'opacity:0', when, { time: 0.05, ease: 'linear' })));
+    } else {
+      p.add(put(spot.x, spot.y, 1, p.come(beach.crab('', 'asleep'), 'opacity:1', 0, { time: 0.01 })));
+      p.add(put(spot.x, spot.y, 1, p.come(beach.crab('', 'missed'), 'opacity:0', when, { time: 0.2, ease: 'linear' })));
+    }
+  }
+  const hops = Object.fromEntries(Array.from({ length: 21 }, (_, k) => [k * 5, `transform:translate(${n(-1060 + (1060 * k) / 20)}px,${k % 2 && k < 20 ? -18 : 0}px)`]));
+  p.add(`<g transform="translate(930 ${beach.TOP - 8}) scale(1.15)">${p.go(pool.bird('worried'), hops, 0.3, at0 + many * step, { ease: 'linear' })}</g>`);
+  p.add(p.come(p.write(String(NOTICED.length), 60, 190, 190, '#10202e'), 'opacity:0;transform:translateY(24px)', 4.2, { time: 0.5 }) + p.come(p.write(`OF ${many}`, 62 + wide(String(NOTICED.length), 190) + 26, 190, 96, '#10202e'), 'opacity:0;transform:translateY(24px)', 4.3, { time: 0.5 }));
+  return p.file();
+}
+
 export const plays = {
+  'planted-mistakes': plantedMistakes,
   'second-judge': secondJudge,
   'run-it-again': runItAgain,
   'word-of-mouth': wordOfMouth, 'ai-sketchbook': sketchbook, 'pocket-zine': pocketZine, 'road-trip-cards': roadTrip, 'quilt-blocks': quiltBlocks,

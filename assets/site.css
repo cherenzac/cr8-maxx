@@ -92,6 +92,18 @@ small{color:var(--soft);font-size:var(--small)}
 .intro h1{font-size:clamp(2.2rem,4vw,3rem)}
 .actions{display:flex;flex-wrap:wrap;gap:.6rem}
 
+/* who a project or an idea is for. The build writes these from "for" in the data */
+.who-for{display:flex;flex-wrap:wrap;gap:.35rem .45rem;align-items:center;font-size:var(--small);font-weight:700;line-height:1.2;color:var(--soft)}
+.who-for :is(a,b){display:inline-flex;align-items:center;gap:.35rem;min-height:30px;padding:.2rem .7rem .2rem .55rem;border-radius:99px;text-decoration:none;font-weight:700;color:#1d1f26;transition:transform .35s var(--spring)}
+.who-for a:hover{transform:translateY(-2px);text-decoration:underline;text-underline-offset:.18em}
+.who-for svg{width:16px;height:16px;fill:currentColor;flex:none}
+.who-for .t-builders{background:#0b6f8c;color:#fff}.who-for .t-shippers{background:#ff9166}.who-for .t-leaders{background:#ffc845}
+.who-for .t-everyone{background:none;box-shadow:inset 0 0 0 1.5px var(--edge);color:var(--ink);padding-inline:.7rem}
+
+/* gray example words that type themselves in an empty box, and the button that takes one */
+::placeholder{color:var(--soft);opacity:1}
+.take{justify-self:start;display:inline-flex;align-items:center;min-height:44px;padding:0;border:0;background:none;color:var(--act);font:inherit;font-weight:700;text-decoration:underline;text-underline-offset:.2em;cursor:pointer}
+
 /* a tool that makes something: .intro, then .result (the thing and its buttons), then the form.
    The result stays on the screen while the form scrolls. Give .sheet its shape with --ratio. */
 .bench{--most:calc(100vh - 13.5rem);display:grid;grid-template:"result intro" auto "result form" 1fr / minmax(0,1fr) minmax(0,26.5rem);gap:1.35rem clamp(1.5rem,4vw,3.5rem);align-items:start;padding-top:1.6rem}
@@ -186,8 +198,8 @@ code{font:.92em/1.4 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflo
 .cover .play.on{opacity:1}
 
 /* the rooms: each has one color, by day and after dark. Names and order are in data/rooms.json */
-.room-engineers{--room:#0b4f7d;--on-room:#fff}.room-learn{--room:#ffe08a;--on-room:#1d1f26}.room-make{--room:#ffb98f;--on-room:#1d1f26}.room-daily{--room:#bfe8d6;--on-room:#1d1f26}.room-behind{--room:#d3eaf4;--on-room:#1d1f26}
-@media (prefers-color-scheme:dark){.room-learn{--room:#ffd23f}.room-make{--room:#ff6b35}.room-daily{--room:#1f7f6a;--on-room:#fff}.room-behind{--room:#0c3552;--on-room:#fff}}
+.room-engineers{--room:#0b4f7d;--on-room:#fff}.room-learn{--room:#ffe08a;--on-room:#1d1f26}.room-make{--room:#ffb98f;--on-room:#1d1f26}.room-daily{--room:#bfe8d6;--on-room:#1d1f26}.room-behind{--room:#d3eaf4;--on-room:#1d1f26}.room-path{--room:#ffd9ae;--on-room:#1d1f26}.room-evals{--room:#a9dcec;--on-room:#1d1f26}
+@media (prefers-color-scheme:dark){.room-learn{--room:#ffd23f}.room-make{--room:#ff6b35}.room-daily{--room:#1f7f6a;--on-room:#fff}.room-behind{--room:#0c3552;--on-room:#fff}.room-path{--room:#ff7a45}.room-evals{--room:#0b4f7d;--on-room:#fff}}
 .roof[class*=room-]{--roof:var(--room);--on-roof:var(--on-room)}
 .roof.room-engineers{--focus:var(--sun-yellow)}
 
@@ -200,6 +212,7 @@ code{font:.92em/1.4 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflo
 .findbox::backdrop{background:rgba(6,28,48,.55)}
 .findbox .ask{display:flex;align-items:center;gap:.4rem;padding:.7rem;border-bottom:1px solid var(--rule)}
 .findbox .ask input{border:0;min-height:52px;font-size:1.35rem;font-weight:650;background:none}
+.findbox .ask .take{white-space:nowrap;padding-inline:.4rem}
 .findbox .ask input:focus-visible{outline:none}
 .findbox .ask:has(input:focus-visible){box-shadow:inset 0 -3px var(--focus)}
 .shut{border:0;background:none;color:var(--soft);font:inherit;font-weight:650;min-height:44px;padding:0 .8rem;cursor:pointer}

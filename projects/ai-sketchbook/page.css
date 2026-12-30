@@ -97,7 +97,7 @@ summary{cursor:pointer;font-weight:700;min-height:44px;display:inline-flex;align
 .hello .short{font-size:1.4rem}
 @media (max-width:900px){
   .hello{grid-template-columns:minmax(0,1fr);padding-top:1.4rem;gap:1rem}
-  .hello .intro{display:contents}.hello .intro>*{order:2}.hello :is(h1,.short){order:0}
+  .hello .intro{display:contents}.hello .intro>*{order:2}.hello :is(h1,.short,.who-for){order:0}
   .hello .paper{order:1;margin-inline:calc(-1*var(--gutter));border-radius:0}
 }
 .parts{display:grid;gap:clamp(2.4rem,5vw,3.8rem);padding-top:var(--gap-xl)}

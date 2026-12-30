@@ -16,7 +16,7 @@
 <div class="roof"><header class="wrap top">
   <!-- build:top -->
     <a class="name" href="../">cr8-maxx</a>
-    <nav aria-label="Main"><a href="../engineers/">Build AI</a><a href="../learn/">Learn</a><a href="../make/">Make</a><a href="../daily/">Every day</a><a href="../behind/" aria-current="true">Behind it</a></nav>
+    <nav aria-label="Main"><a href="../engineers/">AI tools</a><a href="../learn/">Learn</a><a href="../make/">Make</a><a href="../daily/">Every day</a><a href="../behind/" aria-current="true">Behind it</a></nav>
     <button class="find" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.500 15.500l5.500 5.500"/></svg><span>Find</span></button>
     <button class="sound" type="button" aria-pressed="false" hidden><i aria-hidden="true"><b></b><b></b><b></b><b></b></i><span>Sound off</span></button>
     <!-- /build:top -->
@@ -88,8 +88,8 @@
       <li><b>Two ways to move.</b> <code>--spring</code> is for things a person moves or presses. <code>--settle</code> is for things that open. Presses take under a quarter of a second, and page-size moves under one.</li>
       <li><b>Waves are the theme.</b> Water marks the bottom of a page and the way to the next one. Use another picture for anything else.</li>
       <li><b>Play once, then rest.</b> Only the sea, the clouds, the fish and the letters standing in the water keep going, and only while they are on the screen.</li>
-      <li><b>The page goes first.</b> Show the thing at work before anyone presses it, then stop at the first press or key. The front page types a word by itself. Run It Again starts its race.</li>
-      <li><b>Each room has one color.</b> Deep water for Build AI, butter for Learn, apricot for Make, mint for Every day and shallows for Behind it. They are the <code>--room</code> colors in <code>site.css</code>.</li>
+      <li><b>The page goes first.</b> Show the thing at work before anyone presses it, then stop at the first press or key. The front page types a gray word by itself. Run It Again starts its race.</li>
+      <li><b>Each room has one color.</b> Deep water for AI tools, butter for Learn, apricot for Make, mint for Every day and shallows for Behind it. They are the <code>--room</code> colors in <code>site.css</code>.</li>
       <li><b>Less motion means none.</b> Someone who asks their device for less motion gets the finished picture straight away.</li>
       <li><b>Sound is a guest.</b> It is off until someone turns it on. One sound has one meaning, and nothing depends on hearing it. Call <code>Cr8.play('done')</code> with one of the seven names.</li>
       <li><b>Offer a way back.</b> After removing something, call <code>Cr8.toast('Removed', { undo })</code>. Ask first only when it cannot be undone.</li>
@@ -102,6 +102,7 @@
       <li><b>The result stays on the screen.</b> Put the picture and its buttons in <code>.result</code>. They hold still while the settings scroll, on a computer and on a phone.</li>
       <li><b>The main button is under the result.</b> Nobody should scroll past every setting to download.</li>
       <li><b>Every box has a name people can see.</b> An example inside an empty box disappears when someone types, so it cannot be the only name.</li>
+      <li><b>Gray words show what goes in.</b> Call <code>Cr8.ghost(box, examples)</code> on a box that starts empty. It types a few examples, then rests, and a button takes the one on the screen.</li>
       <li><b>The link holds the settings.</b> Say at the bottom of the page what the link carries and who can read it. When people paste in things that may be private, keep them in the browser instead, and say that.</li>
       <li><b>The work area can look like its subject.</b> The top, the type and the buttons stay the same on every page. The picture, and the colors inside it, belong to the project.</li>
     </ul>
@@ -146,7 +147,7 @@
     <ol class="rules steps">
       <li>Copy <code>style/starter/</code> to <code>projects/your-name/</code> and build there.</li>
       <li>Add a <code>README.md</code>, and a <code>cover.svg</code> 1200 wide and 800 tall.</li>
-      <li>Add the project to the top of <code>data/projects.json</code> with today's date and its <code>kind</code>: <code>engineer</code>, <code>learn</code>, <code>picture</code>, <code>print</code> or <code>daily</code>. That puts it in a room, on the front page, in Find and on the timeline.</li>
+      <li>Add the project to the top of <code>data/projects.json</code> with today's date and its <code>kind</code>: <code>engineer</code>, <code>learn</code>, <code>picture</code>, <code>print</code> or <code>daily</code>, and who it is <code>for</code>: <code>builders</code>, <code>shippers</code>, <code>leaders</code> or <code>everyone</code>. That puts it in a room, on the front page, in Find and on the timeline.</li>
       <li>To let its picture play, add a function with the folder's name to <code>scripts/plays.mjs</code>. About five seconds: what goes in, then what comes out.</li>
       <li>Take it out of <code>data/ideas.json</code> if it was there, and write a line in <code>CHANGELOG.md</code>.</li>
       <li>Run <code>node scripts/build.mjs</code>, then <code>node --test</code>.</li>
