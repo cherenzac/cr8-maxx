@@ -4,7 +4,6 @@ New projects come from `data/ideas.json`, which the front page shows. A nightly 
 or something better that turned up while working. Finished items leave this list and go in the changelog.
 
 - AI Sketchbook: a new lesson at least once a week, in the order of `projects/ai-sketchbook/plan.json`. Its README says how.
-- Second Judge: paste two columns of marks. Agreement, agreement beyond luck, and the cases to read first. The reader in `projects/run-it-again/rerun.js` already takes pasted marks.
 - Twin Tools, first night: paste tool names and descriptions, get the pairs that share the most words, with the shared words marked. Say on the page that words are not meaning: two tools can clash without sharing any.
 - Twin Tools, second night: rewrite one description beside the other and watch the two move apart.
 - January 1: the five checks from the style guide on every page, instead of a new project.
@@ -14,6 +13,7 @@ or something better that turned up while working. Finished items leave this list
 - What Survives: paste a long chat, mark the rules, shrink the space, and see which rules are left when the oldest messages go or are summed up.
 - Leaky Pipe: steps, how often each works, retries and checks. A thousand jobs flow through. The sums are easy, so the picture has to show which step to fix.
 - Run It Again: a way in for marks from 1 to 5, and three prompts at once.
+- Second Judge: marks from 1 to 5, where being one off counts less than being four off, and the true pass rate worked out from the judge's misses.
 - Wave Lab: draw one wave and hear it, add a second, and see when two notes fit. The sounds in `assets/site.js` are a start.
 - Chance Room: coins, dice and birthdays, 10,000 at a time, with a guess before each run.
 - Shared Start: two requests in a row, the first letter where they differ, and what it costs.

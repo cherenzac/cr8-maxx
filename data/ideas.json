@@ -1,17 +1,5 @@
 [
   {
-    "name": "Second Judge",
-    "room": "engineers",
-    "what": "Paste your own pass or fail marks beside the ones an AI judge gave. You get how often the two agree beyond luck, and the cases to read first.",
-    "who": "Anyone about to let a model mark their tests.",
-    "why": "Two judges who both say yes most of the time agree a lot by accident. In a study of 21 AI judges, plain agreement on one test looked 33 to 41 points better than agreement beyond luck.",
-    "source": [
-      "Paper",
-      "https://arxiv.org/abs/2606.19544"
-    ],
-    "state": "next"
-  },
-  {
     "name": "Twin Tools",
     "room": "engineers",
     "what": "Paste the names and descriptions of your agent's tools. It shows which two look alike, and the words that make them look alike.",
@@ -21,7 +9,7 @@
       "Count by theopslog",
       "https://dev.to/theopslog/nearly-half-of-mcp-servers-expose-tools-an-agent-could-plausibly-confuse-30om"
     ],
-    "state": "idea"
+    "state": "next"
   },
   {
     "name": "Sorting Table",

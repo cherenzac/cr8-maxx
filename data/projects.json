@@ -1,5 +1,14 @@
 [
   {
+    "name": "Second Judge",
+    "path": "projects/second-judge/",
+    "kind": "engineer",
+    "what": "Paste your pass or fail marks beside an AI judge's. You get how much of the agreement is only luck, what the judge lets through and which cases to read first.",
+    "alt": "A pelican stands high on a striped pole in the sea. The water reaches 50 on the pole and the pelican stands at 90",
+    "also": "llm judge grader eval agreement kappa labels human review marks trust",
+    "added": "2026-12-29"
+  },
+  {
     "name": "Run It Again",
     "path": "projects/run-it-again/",
     "kind": "engineer",

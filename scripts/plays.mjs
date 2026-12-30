@@ -14,6 +14,8 @@ const roads = load('road-trip-cards/postcard.js');
 const zines = load('pocket-zine/zine.js');
 const crowd = load('word-of-mouth/crowd.js');
 const rerun = load('run-it-again/rerun.js');
+const judge = load('second-judge/judge.js');
+const pool = load('second-judge/scene.js');
 
 const W = 1200;
 const H = 800;
@@ -283,7 +285,25 @@ function runItAgain() {
   return p.file();
 }
 
+/** The tide lifts the judge as far as luck would, then it climbs the rest by itself. */
+function secondJudge() {
+  const s = judge.sums({ both: 45, through: 5, away: 5, caught: 45 });
+  const p = new Play('#7fcdec');
+  const [tide, deck] = [pool.at(s.luck), pool.at(s.agree)];
+  const low = pool.at(0.06) - tide;
+  const rise = 0.4;
+  p.add(pool.sky + pool.pole);
+  p.add(`<g transform="translate(0 ${n(deck + 4)})">${p.go(pool.judge('happy'), { 0: `transform:translateY(${n(low + tide - deck)}px)`, 38: `transform:translateY(${n(tide - deck)}px)`, 52: `transform:translateY(${n(tide - deck)}px)`, 100: 'transform:none' }, rise, 4.4, { ease: 'cubic-bezier(.4,0,.3,1)' })}</g>`);
+  p.add(`<g transform="translate(0 ${n(tide)})">${p.come(pool.water, `transform:translateY(${n(low)}px)`, rise, { time: 1.67, ease: 'cubic-bezier(.4,0,.3,1)' })}</g>`);
+  p.add(`<g transform="translate(0 ${n(tide + 110)})">${p.come(pool.life, 'opacity:0', 1.6, { time: 0.5, ease: 'linear' })}</g>` + pool.floor);
+  const big = (v, x, y, when, color) => p.add(p.come(p.write(String(v), x, y, 170, color), 'opacity:0;transform:translateY(24px)', when));
+  big(Math.round(s.luck * 100), 90, tide - 40, 2, '#0b4f7d');
+  big(Math.round(s.agree * 100), 880, deck + 96, 4.2, '#10202e');
+  return p.file();
+}
+
 export const plays = {
+  'second-judge': secondJudge,
   'run-it-again': runItAgain,
   'word-of-mouth': wordOfMouth, 'ai-sketchbook': sketchbook, 'pocket-zine': pocketZine, 'road-trip-cards': roadTrip, 'quilt-blocks': quiltBlocks,
   'card-stack': cardStack, 'title-cards': titleCards, 'place-cards': placeCards, 'sign-shop': signShop, 'night-press': nightPress,

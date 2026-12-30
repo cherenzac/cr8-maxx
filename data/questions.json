@@ -4,6 +4,10 @@
     "to": "projects/run-it-again/"
   },
   {
+    "ask": "An AI marks our tests. Can we trust its marks?",
+    "to": "projects/second-judge/"
+  },
+  {
     "ask": "Our bill went up and the traffic didn't.",
     "to": "projects/ai-sketchbook/cost-per-outcome/"
   },

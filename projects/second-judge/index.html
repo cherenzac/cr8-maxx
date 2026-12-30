@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; base-uri 'none'; form-action 'none'">
+<title>Second Judge: can you trust an AI to mark your tests?</title>
+<meta name="description" content="Paste your pass or fail marks beside an AI judge's. See how much of the agreement is only luck, what the judge lets through and which cases to read first.">
+<meta property="og:title" content="Second Judge: can you trust an AI to mark your tests?">
+<meta property="og:description" content="Paste your marks beside the judge's. See how much of the agreement is only luck.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://cherenzac.github.io/cr8-maxx/projects/second-judge/">
+<meta property="og:image" content="https://cherenzac.github.io/cr8-maxx/projects/second-judge/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<style>@view-transition{navigation:auto}</style>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="page.css">
+</head>
+<body>
+<a class="skip" href="#controls">Skip to the scores</a>
+<div class="roof"><header class="wrap top">
+  <!-- build:top -->
+    <a class="name" href="../../">cr8-maxx</a>
+    <nav aria-label="Main"><a href="../../engineers/" aria-current="true">Build AI</a><a href="../../learn/">Learn</a><a href="../../make/">Make</a><a href="../../daily/">Every day</a><a href="../../behind/">Behind it</a></nav>
+    <button class="find" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.500 15.500l5.500 5.500"/></svg><span>Find</span></button>
+    <button class="sound" type="button" aria-pressed="false" hidden><i aria-hidden="true"><b></b><b></b><b></b><b></b></i><span>Sound off</span></button>
+    <!-- /build:top -->
+</header></div>
+<main id="main">
+  <div class="wrap bench">
+    <div class="intro">
+      <h1>Second Judge</h1>
+      <p>An AI marks your tests. Paste your own marks beside its marks, and see how much of the agreement is only luck.</p>
+    </div>
+    <div class="result">
+      <div class="sheet" id="sheet"></div>
+      <p class="answer" id="answer" role="status"></p>
+      <div class="actions">
+        <button class="button" type="button" id="open-paste">Paste your marks</button>
+        <button class="button plain" type="button" id="note">Copy a note for the team</button>
+      </div>
+      <p id="said" class="soft" role="status"></p>
+    </div>
+    <form id="controls" autocomplete="off">
+      <fieldset><legend>Three judges that agree 90% of the time</legend><div class="choices" id="examples">
+        <label><input type="radio" name="example" value="soft" checked><span>Passes nearly all</span></label>
+        <label><input type="radio" name="example" value="yes"><span>Passes everything</span></label>
+        <label><input type="radio" name="example" value="keen"><span>Catches most bad ones</span></label>
+      </div></fieldset>
+      <fieldset class="four-ways"><legend>Or type how many cases there were</legend><div class="grid">
+        <span></span><b id="col-pass">Judge passed</b><b id="col-fail">Judge failed</b>
+        <b id="row-pass">You passed</b>
+        <input class="ok" id="both" name="both" type="number" inputmode="numeric" min="0" max="5000" value="88" aria-labelledby="row-pass col-pass">
+        <input class="off" id="away" name="away" type="number" inputmode="numeric" min="0" max="5000" value="2" aria-labelledby="row-pass col-fail">
+        <b id="row-fail">You failed</b>
+        <input class="off" id="through" name="through" type="number" inputmode="numeric" min="0" max="5000" value="8" aria-labelledby="row-fail col-pass">
+        <input class="ok" id="caught" name="caught" type="number" inputmode="numeric" min="0" max="5000" value="2" aria-labelledby="row-fail col-fail">
+      </div></fieldset>
+      <details id="paste"><summary>Paste your marks instead</summary>
+        <div class="field"><label for="marks">One case on each line: the case, your mark, the judge's mark</label>
+          <textarea id="marks" rows="7" spellcheck="false" placeholder="Order 14, pass, pass&#10;Order 15, fail, pass&#10;Order 16, fail, fail"></textarea>
+          <small id="marks-says" role="status">Copy the columns from a sheet, or type them. Pass or fail, yes or no, 1 or 0. The last two columns count.</small></div>
+        <button class="button plain" type="button" id="swap">The judge's marks come first</button>
+      </details>
+      <noscript><p>This tool needs JavaScript to do the sums.</p></noscript>
+    </form>
+  </div>
+
+  <section class="wrap block facts" aria-label="What the numbers say">
+    <div class="fact"><h2>How much is more than luck?</h2><p class="big" id="more-big"></p><p id="more-says"></p></div>
+    <div class="fact"><h2>What does it let through?</h2><p class="big" id="miss-big"></p><p id="miss-says"></p></div>
+    <div class="fact"><h2>What score would it report?</h2><p class="big" id="score-big"></p><p id="score-says"></p></div>
+  </section>
+
+  <section class="wrap block first">
+    <div class="head"><h2>Read these first</h2><p id="first-says"></p></div>
+    <div class="piles" id="piles"></div>
+  </section>
+
+  <section class="wrap block know">
+    <div class="head"><h2>What to do next</h2></div>
+    <ol id="next"></ol>
+    <div class="head"><h2>What this can't tell you</h2></div>
+    <div class="say">
+      <p>It takes your marks as right. If you marked in a hurry, some of the judge's mistakes are yours.</p>
+      <p>No single number means "good enough". That depends on what a missed case costs you.</p>
+      <p>When nearly every case passes, the number above luck drops fast, even for a careful judge. Look at what it lets through as well.</p>
+      <p>It reads pass or fail only. Marks from 1 to 5 need a different sum.</p>
+      <p>The sums and their sources are in <a href="https://github.com/cherenzac/cr8-maxx/tree/main/projects/second-judge#the-sums">the notes for this project</a>.</p>
+    </div>
+  </section>
+</main>
+<div class="sea"><footer class="wrap foot">
+  <p>Everything runs in your browser. A link holds the four counts, never the cases you paste.</p>
+  <!-- build:foot -->
+    <script src="../../assets/site.js" defer></script>
+    <p class="more">More to try: <a href="../../projects/run-it-again/">Run It Again</a>. <a href="../../engineers/">Back to Build AI</a></p>
+    <p><a href="https://github.com/cherenzac/cr8-maxx/tree/main/projects/second-judge/">See the code for this page</a></p>
+    <!-- /build:foot -->
+</footer></div>
+<script src="judge.js" defer></script>
+<script src="scene.js" defer></script>
+<script src="page.js" defer></script>
+</body>
+</html>

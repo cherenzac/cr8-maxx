@@ -1,5 +1,19 @@
 [
   {
+    "id": "agreement-needs-a-tide-mark",
+    "title": "Agreeing 90% of the time can mean nothing",
+    "short": "A judge that passes every answer agrees with you 90% of the time when 90% of the answers are good.",
+    "text": [
+      "Second Judge opens with three AI judges. Each one agrees with a person on 90 of 100 cases.",
+      "The first passes nearly everything and stops 2 of the 10 bad answers. The second passes everything and stops none. The third saw 50 bad answers and stopped 45. The usual score, agreement, is the same for all three.",
+      "So ask two more things before you trust a judge: how often luck alone would agree with you, and how many bad answers got through."
+    ],
+    "seen": [
+      "projects/second-judge/"
+    ],
+    "added": "2026-12-29"
+  },
+  {
     "id": "a-win-can-be-luck",
     "title": "A better score can be luck",
     "short": "A 4-point win on 50 test cases loses about 1 time in 4 on a new set of cases like them.",

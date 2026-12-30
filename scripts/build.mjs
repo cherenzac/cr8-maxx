@@ -173,6 +173,7 @@ const files = {
   ...Object.fromEntries(Object.entries(drawn).map(([name, svg]) => [`projects/${name}/play.svg`, svg])),
   'projects/word-of-mouth/cover.svg': still(drawn['word-of-mouth']),
   'projects/run-it-again/cover.svg': still(drawn['run-it-again']),
+  'projects/second-judge/cover.svg': still(drawn['second-judge']),
   ...sketchbook.files,
   'timeline/trail-day.svg': trail('day'),
   'timeline/trail-night.svg': trail('night'),

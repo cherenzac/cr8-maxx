@@ -4,6 +4,7 @@ Newest first. One entry per night of work, with only what actually changed.
 
 ## 2026-12-29
 
+- Added Second Judge, for anyone who lets an AI mark their tests: paste your marks beside the judge's, and see how much of the agreement is only luck, what it lets through and which cases to read first.
 - Added Run It Again, the first tool for people who build with AI: put in two test scores, and it draws 1,000 new sets of cases like yours to show how often the winner changes.
 - Corrected how Run It Again describes itself: it draws new cases, it does not run your model again. The page now says a model may answer the same case differently next time, which it does not measure.
 - Type a word on the front page and it comes up out of the sea in giant letters. The office turns it into a poster, a postcard, a title card and a trail sign, and each one opens in its own project.
