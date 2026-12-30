@@ -100,7 +100,7 @@
   const spoken = (t) => { const at = Math.round(t * 60) % 1440; const h = Math.floor(at / 60); return `${h % 12 || 12}:${two(at % 60)} ${h < 12 ? 'AM' : 'PM'}`; };
   const hawaii = () => { const [h, m] = new Date().toLocaleTimeString('en-GB', { timeZone: 'Pacific/Honolulu', hour: '2-digit', minute: '2-digit' }).split(':').map(Number); return (h % 24) + m / 60; };
   const tell = () => {
-    clock.textContent = picked ? `It is ${spoken(time)} in the office now. In Hawaii it is ${spoken(hawaii())}.` : `This office is in Hawaii, where it is ${spoken(time)}. Drag the sun to change the time.`;
+    clock.textContent = picked || lent !== null ? `It is ${spoken(time)} in the office now. In Hawaii it is ${spoken(hawaii())}.` : `This office is in Hawaii, where it is ${spoken(time)}. Drag the sun to change the time.`;
     slider.setAttribute('aria-valuetext', spoken(time));
   };
   let glide = 0;
@@ -187,7 +187,7 @@
 
   // ---- the sea: three bands of water, each the sum of two waves ----
   const water = $('water');
-  const font = getComputedStyle(document.body).fontFamily;
+  const font = getComputedStyle(document.querySelector('h1')).fontFamily;
   const pen = water.getContext('2d');
   const rings = [];
   let moving = false;
@@ -277,11 +277,13 @@
   function face(much) {
     if (much) smile.setAttribute('transform', `translate(${star.x.toFixed(1)} ${star.y.toFixed(1)}) scale(${star.sun ? 1 : 0.76})`);
     smile.style.opacity = much;
-    if (!much && lent !== null && !Scenery.busy) { const to = lent; lent = null; setTime(to === 'now' ? hawaii() : to, true, 2.4); }
+    if (!much && lent !== null && !Scenery.busy) giveBack();
   }
+  function giveBack() { const to = lent; lent = null; setTime(to === 'now' ? hawaii() : to, true, 2.4); }
   /** A new word: some words also ask for another time of day. */
   globalThis.Outside = {
     begin(one) {
+      if (lent !== null && one.act !== 'smile') giveBack();
       if (one.hour) pick(one.hour, true, 2);
       // The palm or a window post can hide the sun. To smile, it comes out where everyone can see it, and later goes back.
       if (one.act === 'smile' && !(star.sun && star.x > 575 && star.x < 690)) { if (lent === null) lent = picked ? time : 'now'; setTime(15.3, true, 2.4); }

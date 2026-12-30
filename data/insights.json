@@ -45,11 +45,11 @@
   {
     "id": "the-page-goes-first",
     "title": "Let the page go first",
-    "short": "The front page now types a word by itself, so you see what it does before you touch it.",
+    "short": "The front page now shows what a word does as you arrive, before you touch it.",
     "text": [
       "The front page used to wait. It had a headline, two buttons and a picture, and nothing happened until you scrolled or pressed something.",
-      "Now a word comes up out of the sea as you arrive, and the office makes four things with it. Then the page types a second word and stops. You have seen the whole idea before reading a line about it.",
-      "It stops the moment you press or type, and it never starts for people who ask their device for less motion."
+      "Now a small plane flies by outside the window with a word behind it, and the gray words in the box show what else to try. You have seen the whole idea before reading a line about it.",
+      "The first version did far more: giant letters rose from the sea and changed every picture in the room. It was too much. One quiet thing at a time says the same and lets people read."
     ],
     "seen": [
       "./"

@@ -8,7 +8,32 @@
   const input = $('word');
   const said = $('said');
   const EXAMPLES = ['aloha', 'go for a run', 'happiness', 'an apple', 'a little rain'];
-  const SURPRISES = ['go for a run', 'happiness', 'an apple', 'ship it', 'good idea', 'coffee', 'whale', 'surf’s up', 'fly a kite', 'walk the dog', 'sunset', 'fix the bug', 'love', 'road trip', 'pineapple', 'dolphins', 'a little rain', 'good morning', 'lift off', 'hello mom', 'turtle', 'it works, hooray', 'my robot', 'take it slow'];
+  const SURPRISES = [
+    'go for a run',
+    'happiness',
+    'an apple',
+    'ship it',
+    'good idea',
+    'coffee',
+    'whale',
+    'surf’s up',
+    'fly a kite',
+    'walk the dog',
+    'sunset',
+    'fix the bug',
+    'love',
+    'road trip',
+    'pineapple',
+    'dolphins',
+    'a little rain',
+    'good morning',
+    'lift off',
+    'hello mom',
+    'turtle',
+    'it works, hooray',
+    'my robot',
+    'take it slow',
+  ];
 
   let shown = '';
   let later = 0;
@@ -16,7 +41,10 @@
   function soon(text, wait) {
     clearTimeout(later);
     const word = text.trim();
-    if (!word) { shown = ''; return; }
+    if (!word) {
+      shown = '';
+      return;
+    }
     later = setTimeout(() => {
       if (word === shown && wait) return;
       shown = word;
@@ -28,7 +56,12 @@
     }, wait);
   }
   input.addEventListener('input', () => soon(input.value, 700));
-  input.form.addEventListener('submit', (event) => { event.preventDefault(); input.blur(); if (!input.value) input.value = input.placeholder; soon(input.value, 0); });
+  input.form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    input.blur();
+    if (!input.value) input.value = input.placeholder;
+    soon(input.value, 0);
+  });
 
   const surprise = $('surprise');
   let at = Math.floor(Math.random() * SURPRISES.length);

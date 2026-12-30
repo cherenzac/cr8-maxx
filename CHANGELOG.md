@@ -4,6 +4,7 @@ Newest first. One entry per night of work, with only what actually changed.
 
 ## 2026-12-30
 
+- New lettering on every page: Bricolage Grotesque for headings and Hanken Grotesk for text, chosen after setting the real pages in seven pairs of fonts. It is more grown-up and still a little playful.
 - The word you type on the front page is calmer now. It changes one small thing outside: an apple shows up in the clouds, a runner crosses the water, the sun smiles, and any other word goes by behind a small plane. The office and its screen stay still.
 - Added Planted Mistakes, for anyone who lets an AI mark answers: paste one good answer, get copies with one mistake in each, and see which mistakes your AI judge never notices.
 - A page for evals puts five jobs in order, from finding what goes wrong to keeping watch, with the tools you can use now and the ones not built yet.

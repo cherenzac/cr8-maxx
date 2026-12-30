@@ -20,9 +20,9 @@
     const probe = Object.assign(document.createElement('canvas'), { width: Math.round(w), height: Math.round(h) });
     const p = probe.getContext('2d', { willReadFrequently: true });
     let size = h * 0.92;
-    p.font = `800 ${size}px "National Park",sans-serif`;
+    p.font = `800 ${size}px "Bricolage Grotesque",sans-serif`;
     size *= Math.min(1, (w * 0.86) / p.measureText(text).width);
-    p.font = `800 ${size}px "National Park",sans-serif`;
+    p.font = `800 ${size}px "Bricolage Grotesque",sans-serif`;
     p.textAlign = 'center'; p.textBaseline = 'middle';
     p.fillText(text, w / 2, h / 2 + size * 0.04);
     const data = p.getImageData(0, 0, probe.width, probe.height).data;
@@ -103,5 +103,5 @@
     if (should && !going) { going = true; requestAnimationFrame(swim); wait = setTimeout(() => { gathered = true; }, 900); }
     if (!should) { going = false; clearTimeout(wait); }
   }, { threshold: 0.25 }).observe(canvas);
-  (document.fonts ? document.fonts.load('800 100px "National Park"') : Promise.resolve()).finally(() => new ResizeObserver(fit).observe(canvas));
+  (document.fonts ? document.fonts.load('800 100px "Bricolage Grotesque"') : Promise.resolve()).finally(() => new ResizeObserver(fit).observe(canvas));
 })();

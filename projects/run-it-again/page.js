@@ -59,7 +59,7 @@
     const [lo, hi] = [Math.min(...scores), Math.max(...scores)];
     boats = { a: 0.5, b: 0.5, va: 0, vb: 0, lo, hi: Math.max(hi, lo + 1) };
   }
-  const label = (text, x, y, size, color, align = 'center', weight = 750) => { pen.font = `${weight} ${size}px "National Park", sans-serif`; pen.textAlign = align; pen.fillStyle = color; pen.fillText(text, x, y); };
+  const label = (text, x, y, size, color, align = 'center', weight = 750) => { pen.font = `${weight} ${size}px "Bricolage Grotesque", sans-serif`; pen.textAlign = align; pen.fillStyle = color; pen.fillText(text, x, y); };
 
   function wave(y, tall, long, t, color) {
     pen.fillStyle = color; pen.beginPath(); pen.moveTo(0, SEA + 40);
@@ -99,7 +99,7 @@
     const name = (text, y, score, color) => {
       pen.fillStyle = C.ink; pen.beginPath(); pen.roundRect(22, y - 34, 290, 50, 25); pen.fill();
       pen.fillStyle = color; pen.beginPath(); pen.arc(45, y - 9, 10, 0, 7); pen.fill();
-      pen.font = '750 23px "National Park", sans-serif'; let short = text; while (short.length > 4 && pen.measureText(short).width > 142) short = short.slice(0, -1);
+      pen.font = '750 23px "Bricolage Grotesque", sans-serif'; let short = text; while (short.length > 4 && pen.measureText(short).width > 142) short = short.slice(0, -1);
       label(short, 66, y - 1, 23, '#fff', 'left'); label(`${Math.round((score / now.n) * 100)}%`, 296, y - 1, 26, color, 'right', 800);
     };
     name(now.first, 190, run[0], C.first); name(now.second, 268, run[1], C.second);
@@ -260,5 +260,5 @@
   const gray = ghost($('marks'), ['pass, pass\nfail, pass\npass, pass\nfail, fail\npass, fail\nfail, pass', '1, 1\n0, 1\n1, 1\n1, 0\n0, 1\n1, 1', 'yes, yes\nno, yes\nyes, no\nyes, yes\nno, no\nno, yes']);
   addEventListener('hashchange', open);
   calm.addEventListener('change', go);
-  (document.fonts ? document.fonts.load('750 20px "National Park"') : Promise.resolve()).finally(open);
+  (document.fonts ? document.fonts.load('750 20px "Bricolage Grotesque"') : Promise.resolve()).finally(open);
 })();

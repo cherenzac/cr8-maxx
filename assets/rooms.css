@@ -1,6 +1,6 @@
 /* The pages for each room, the ideas and how the site is made. scripts/rooms.mjs writes them. */
 .lead{padding-block:clamp(1rem,3vw,2.6rem) clamp(1.8rem,4vw,3.4rem)}
-.lead h1{font-size:clamp(3.2rem,10vw,8rem);letter-spacing:-.05em;line-height:.95;padding-bottom:.12em;font-weight:800}
+.lead h1{font-size:clamp(3.2rem,10vw,8rem);letter-spacing:-.035em;line-height:.95;padding-bottom:.12em;font-weight:800}
 .lead p{font-size:clamp(1.15rem,1.8vw,1.45rem);max-width:44ch}
 .head h2 a{text-decoration-thickness:3px}
 
@@ -12,7 +12,7 @@
 .shelf li:hover h3 a{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.2em}
 .shelf.one{grid-template-columns:minmax(0,1fr)}
 .shelf.one li{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(1.2rem,3vw,2.6rem);align-items:center}
-.shelf.one h3{font-size:clamp(2rem,4vw,3.4rem);letter-spacing:-.03em}
+.shelf.one h3{font-size:clamp(2rem,4vw,3.4rem);letter-spacing:-.02em}
 .shelf.one p{font-size:1.2rem}
 
 /* two other ways in, at the top of Build AI */
@@ -20,7 +20,7 @@
 .ways a{display:grid;gap:.4rem;align-content:start;height:100%;padding:1.4rem 1.5rem 1.6rem;border-radius:20px;background:#0b4f7d;color:#fff;text-decoration:none;transition:transform .45s var(--spring)}
 .ways li+li a{background:#ff7a45;color:#1d1f26}
 .ways a:hover{transform:translateY(-5px)}
-.ways b{font-size:clamp(1.7rem,3vw,2.6rem);line-height:1.05;letter-spacing:-.025em}
+.ways b{font-size:clamp(1.7rem,3vw,2.6rem);line-height:1.05;letter-spacing:-.018em}
 .ways a:hover b{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:.16em}
 .ways span{font-size:1.12rem;max-width:44ch}
 

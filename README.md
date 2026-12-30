@@ -115,4 +115,4 @@ To add a word, put it in a line of `WORDS`. A new picture is a list of colors an
 - Colors come from the names in `assets/site.css`: light by day, strong in dark mode and at night. A test checks that text can be read in light and dark.
 - The office shows Hawaii through land, sea and weather. No sacred objects, ceremonies or costume.
 
-The font is [National Park](assets/fonts/OFL-national-park.txt), drawn after the carved signs in American national parks, under the SIL Open Font License.
+Headings are in [Bricolage Grotesque](assets/fonts/OFL-bricolage-grotesque.txt) and text is in [Hanken Grotesk](assets/fonts/OFL-hanken-grotesk.txt). The signs, posters and postcards people make still use the letters of [National Park](assets/fonts/OFL-national-park.txt). All three are under the SIL Open Font License.

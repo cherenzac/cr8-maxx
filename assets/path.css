@@ -17,7 +17,7 @@
 .doorway a:is(:hover,:focus-visible,[aria-current]) .shutter.r{transform:rotateY(96deg)}
 .doorway.picked a:not([aria-current],:hover,:focus-visible) .shutter.l{transform:rotateY(-38deg)}
 .doorway.picked a:not([aria-current],:hover,:focus-visible) .shutter.r{transform:rotateY(38deg)}
-.doorway b{display:inline-block;font-size:clamp(1.12rem,3vw,2.3rem);line-height:1.06;letter-spacing:-.025em;font-weight:800;text-wrap:balance}
+.doorway b{display:inline-block;font-size:clamp(1.12rem,3vw,2.3rem);line-height:1.06;letter-spacing:-.018em;font-weight:800;text-wrap:balance}
 .doorway a:hover b{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:.16em}
 .doorway [aria-current] b{background:var(--mark);color:var(--on-mark);padding:.12em .5em;border-radius:12px}
 .doorway .who{font-size:1.05rem;line-height:1.35;color:var(--soft);display:block;padding-top:.5rem}
@@ -48,7 +48,7 @@
 .on .match:not(.shown){display:none}
 .on .match .best{grid-column:1/-1}
 .on .match .best .cover{display:block}
-.on .match .best h4{font-size:clamp(1.8rem,3.2vw,2.8rem);letter-spacing:-.03em}
+.on .match .best h4{font-size:clamp(1.8rem,3.2vw,2.8rem);letter-spacing:-.02em}
 .on .match .best h4 a{text-decoration:none}
 .on .match .best p{font-size:1.15rem}
 .best .actions{padding-top:.5rem}
@@ -78,7 +78,7 @@
 .pond{background:var(--sea);border-radius:22px;padding:clamp(1.2rem,3vw,2.4rem);margin-top:clamp(1.4rem,3vw,2.4rem)}
 .step{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.3fr);gap:1.6rem clamp(1.4rem,4vw,3.4rem);scroll-margin-top:1rem}
 .step .head{margin:0;align-content:start}
-.step .big{font-size:clamp(4.5rem,11vw,9rem);line-height:.8;font-weight:800;letter-spacing:-.05em;color:var(--act)}
+.step .big{font-size:clamp(4.5rem,11vw,9rem);line-height:.8;font-weight:800;letter-spacing:-.03em;color:var(--act)}
 .step .later{grid-template-columns:repeat(3,minmax(0,1fr))}
 .step .shelf+.later{padding-top:2.2rem}
 

@@ -264,7 +264,7 @@ function room(frames, live = false) {
   out += path('M1232 516h32v26q0 6 -6 6h-20q-6 0 -6 -6Z', v('mug')) + line('M1265 523q13 1 11 10q-2 7 -12 6', v('mug'), 5) + box(1232, 522, 32, 4, v('roof')) + box(1232, 529, 32, 2.5, v('roof'));
   out += poly([[1172, 548], [1220, 548], [1224, 542], [1178, 542]], v('mug'));
   // pennant pinned to the steel
-  out += `<g transform="translate(1424 206) rotate(7)">${poly([[0, 0], [128, 26], [0, 52]], v('pennant'))}${box(0, 0, 11, 52, v('quilt-b'))}<text x="20" y="34" font-size="25" font-weight="800" fill="${v('quilt-b')}" font-family="'National Park',sans-serif">cr8</text></g>`;
+  out += `<g transform="translate(1424 206) rotate(7)">${poly([[0, 0], [128, 26], [0, 52]], v('pennant'))}${box(0, 0, 11, 52, v('quilt-b'))}<text x="20" y="34" font-size="25" font-weight="800" fill="${v('quilt-b')}" font-family="'Bricolage Grotesque',sans-serif">cr8</text></g>`;
   return out;
 }
 

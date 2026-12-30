@@ -1,7 +1,9 @@
 /* Shared styles for every page. Colors go through three levels:
    a raw color (--coral), what it means (--act), and the part that uses it (.button).
    Pages and projects use the second level only, so a color can change in one place. */
-@font-face{font-family:"National Park";src:url("fonts/national-park-latin-wght-normal.woff2") format("woff2");font-weight:200 800;font-display:swap}
+/* Headings and big numbers are Bricolage Grotesque, text is Hanken Grotesk. style/index.html shows both. */
+@font-face{font-family:"Bricolage Grotesque";src:url("fonts/bricolage-grotesque-latin-opsz-normal.woff2") format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:"Hanken Grotesk";src:url("fonts/hanken-grotesk-latin-wght-normal.woff2") format("woff2");font-weight:100 900;font-display:swap}
 :root{
   color-scheme:light dark;
   /* raw colors, taken from the front page picture: lighter ones for the day, stronger ones for the night */
@@ -32,13 +34,15 @@
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--ground);color:var(--ink);font:400 var(--text)/1.55 "National Park",system-ui,sans-serif}
+body{margin:0;background:var(--ground);color:var(--ink);font:400 var(--text)/1.55 "Hanken Grotesk",system-ui,sans-serif}
 a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.2em}
 a:hover{text-decoration-thickness:2px}
 :focus-visible{outline:3px solid var(--focus);outline-offset:3px}
-h1,h2,h3{line-height:1.08;margin:0;font-weight:750;text-wrap:balance}
-h1{font-size:var(--h1);letter-spacing:-.015em}
-h2{font-size:var(--h2);letter-spacing:-.01em}
+h1,h2,h3{line-height:1.08;margin:0;font-weight:700;letter-spacing:-.012em;text-wrap:balance}
+/* the display font: headings, the name, and the numbers and names set large */
+h1,h2,h3,.top .name,.display,.big,.ask,.door b,.doorway b,.ways b,.stones i,.tally .roll,.brings .roll,.dials output{font-family:"Bricolage Grotesque","Hanken Grotesk",system-ui,sans-serif}
+h1{font-size:var(--h1);letter-spacing:-.024em}
+h2{font-size:var(--h2);letter-spacing:-.018em}
 h3{font-size:var(--h3)}
 p{margin:0;max-width:62ch;text-wrap:pretty}
 ul,ol{margin:0;padding:0;list-style:none}
@@ -54,7 +58,7 @@ img{max-width:100%;height:auto;display:block}
 .top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 1.5rem;padding-block:.6rem}
 .top nav{display:flex;flex-wrap:wrap;gap:0 clamp(1.05rem,2vw,1.4rem);font-weight:600}
 .top a{min-height:44px;display:inline-flex;align-items:center}
-.top .name{font-weight:800;font-size:1.4rem;text-decoration:none}
+.top .name{font-weight:750;font-size:1.4rem;letter-spacing:-.02em;text-decoration:none}
 .top [aria-current]{text-decoration-thickness:3px}
 
 .button{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:.55rem 1.25rem;border:0;border-radius:var(--round);background:var(--act);color:var(--on-act);font:inherit;font-weight:700;text-decoration:none;cursor:pointer}
