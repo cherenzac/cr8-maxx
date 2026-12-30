@@ -97,12 +97,16 @@ small{color:var(--soft);font-size:var(--small)}
 .who-for :is(a,b){display:inline-flex;align-items:center;gap:.35rem;min-height:30px;padding:.2rem .7rem .2rem .55rem;border-radius:99px;text-decoration:none;font-weight:700;color:#1d1f26;transition:transform .35s var(--spring)}
 .who-for a:hover{transform:translateY(-2px);text-decoration:underline;text-underline-offset:.18em}
 .who-for svg{width:16px;height:16px;fill:currentColor;flex:none}
-.who-for .t-builders{background:#0b6f8c;color:#fff}.who-for .t-shippers{background:#ff9166}.who-for .t-leaders{background:#ffc845}
+.who-for .t-builders{background:#0f5f7a;color:#fff}.who-for .t-shippers{background:#ffb79a}.who-for .t-leaders{background:#f6d27a}
 .who-for .t-everyone{background:none;box-shadow:inset 0 0 0 1.5px var(--edge);color:var(--ink);padding-inline:.7rem}
 
 /* gray example words that type themselves in an empty box, and the button that takes one */
 ::placeholder{color:var(--soft);opacity:1}
 .take{justify-self:start;display:inline-flex;align-items:center;min-height:44px;padding:0;border:0;background:none;color:var(--act);font:inherit;font-weight:700;text-decoration:underline;text-underline-offset:.2em;cursor:pointer}
+
+/* says that a tool has opened with an example in it */
+.sample{padding:.7rem .9rem;border-radius:var(--round);background:var(--sea);color:var(--on-sea);font-size:1rem;line-height:1.4}
+.sample button{min-height:30px;padding:0;border:0;background:none;color:inherit;font:inherit;font-weight:700;text-decoration:underline;text-underline-offset:.2em;cursor:pointer}
 
 /* a tool that makes something: .intro, then .result (the thing and its buttons), then the form.
    The result stays on the screen while the form scrolls. Give .sheet its shape with --ratio. */

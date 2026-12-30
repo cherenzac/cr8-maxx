@@ -10,7 +10,8 @@ Newest first. One entry per night of work, with only what actually changed.
 - Added eleven ideas for people who build with AI, nine of them about evals and each with a source. You Be the Judge is next, and Twin Tools moves behind the evals.
 - Every project and idea has a tag for who it helps: Builders, Shippers, Leaders or everyone. Each tag opens that path.
 - The front page now speaks to people who build AI, ship it or answer for it. The room called Build AI is now AI tools.
-- Empty boxes type gray examples, so you can see what goes in, and one press takes the example. They are in the word on the front page, Find, Planted Mistakes, Second Judge and Run It Again.
+- Every tool opens with an example already running, says that it is one, and clears it in one press.
+- Empty boxes type gray examples, so you can see what goes in, and one press takes the example. They are in Find and in every tool with a box to type in.
 
 ## 2026-12-29
 

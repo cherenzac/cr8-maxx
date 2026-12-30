@@ -114,3 +114,11 @@ test('every project has a kind, and its play draws with sound numbers and loads 
     assert.ok(svg.length < 200_000, `${p.name}'s play is over 200 KB`);
   }
 });
+
+test('every tool that opens with an example says so and can be cleared', () => {
+  for (const { path, name } of JSON.parse(readFileSync(join(root, 'data/projects.json'), 'utf8'))) {
+    const html = readFileSync(join(root, path, 'index.html'), 'utf8');
+    if (!html.includes('id="controls"')) continue;
+    assert.ok(/<form id="controls"[^>]* data-example="[^"]*example/.test(html) || /<legend>[^<]*(example|made-up)/.test(html) || path.includes('card-stack'), `${name} opens with an example and does not say so`);
+  }
+});

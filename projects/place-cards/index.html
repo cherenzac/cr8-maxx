@@ -41,9 +41,9 @@
     <div class="rest">
       <form id="controls" autocomplete="off">
         <fieldset><legend>Start from an example</legend><div class="choices" id="examples"></div></fieldset>
-        <div class="field"><label for="place">Place</label><input id="place" name="place" type="text" maxlength="30" placeholder="Desk"></div>
+        <div class="field"><label for="place">Place</label><input id="place" name="place" type="text" maxlength="30" data-gray="Desk|Meeting room|Airport gate"></div>
         <fieldset><legend>Quiet minutes before the first step</legend><div class="choices five" id="quiet"></div></fieldset>
-        <div class="field"><label for="steps">Steps, one on each line</label><textarea id="steps" name="steps" rows="7" aria-describedby="steps-help" placeholder="Open the laptop"></textarea><small id="steps-help">Up to 12. Put the easiest one first.</small></div>
+        <div class="field"><label for="steps">Steps, one on each line</label><textarea id="steps" name="steps" rows="7" aria-describedby="steps-help" data-gray="Open last night's failed runs\nRead three of them\nWrite down what went wrong|Read the test results\nAsk what changed\nSay ship or hold|Open the bill\nFind the biggest line\nAsk what we got for it" data-take="Use these steps"></textarea><small id="steps-help">Up to 12. Put the easiest one first.</small></div>
         <noscript><p>This tool needs JavaScript.</p></noscript>
       </form>
       <h2>Put it where you need it</h2>

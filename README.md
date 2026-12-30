@@ -82,9 +82,19 @@ Pick work that helps one of the three groups. Write for someone who has done thi
 
 Every page for a new project needs `<!-- build:for --><!-- /build:for -->` under its `<h1>`. The starter page has it.
 
-## Empty boxes
+## Open on an example
 
-`Cr8.ghost(box, examples)` in `assets/site.js` types gray examples into an empty box and adds a button that takes the one on the screen. They are the box's placeholder, so nobody can mistake them for an answer. They stop when someone presses into the box, and hold still for people who ask for less motion. Write examples a Builder, a Shipper and a Leader would each know.
+A tool opens with a finished example already running, so people see what it does before they read or type. The page has to say that it is an example, and one press has to clear it.
+
+- Put `data-example="This poster is an example."` on the tool's `<form>`. The page then says so above the boxes, with a button that empties them and a way to put it back. The line goes when someone types, and it does not show when a link opens the page with their own work.
+- When there are several examples, offer them as choices under "Start from an example", with "Your own" or "Blank" beside them.
+- Say "made up" when an example has names, scores or answers in it.
+
+## Gray words in an empty box
+
+A box that is empty types a few gray examples, so people see what goes in it. Put `data-gray="first|second"` on the box, with `\n` for a new line, and `data-take="Use this word"` for a button that takes the one on the screen. Scripts can call `Cr8.ghost(box, examples)`.
+
+The gray words are the box's placeholder, so nobody can mistake them for an answer. Each is typed once, and then they rest. They stop when someone presses into the box, and hold still for people who ask for less motion. In a tool for work, write one that a Builder, a Shipper and a Leader would each know.
 
 ## The word on the front page
 

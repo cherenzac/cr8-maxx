@@ -17,9 +17,10 @@
     }
   }
 
-  function addLine(line) {
+  function addLine(line, i) {
     const li = document.createElement('li');
     const text = Object.assign(document.createElement('input'), { type: 'text', maxLength: 32, value: line.text });
+    if (i === 0) text.dataset.gray = 'Demo day|Lunch|Quiet room';
     const far = Object.assign(document.createElement('input'), { type: 'text', maxLength: 8, value: line.far });
     const arrow = document.createElement('select');
     for (const [key, name] of Object.entries(shop.ARROWS)) arrow.add(new Option(name, key));

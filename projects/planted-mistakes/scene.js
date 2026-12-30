@@ -24,11 +24,11 @@
   /** One crab, its middle at 0,0. state: asleep, caught, missed or unsure. */
   function crab(no, state) {
     const up = state === 'caught';
-    const shell = { asleep: '#d98f66', caught: '#ff6b35', missed: '#e5484d', unsure: '#f0a03c' }[state];
+    const shell = { asleep: '#d98f66', caught: '#e8733f', missed: '#b9423f', unsure: '#f0a03c' }[state];
     const eye = (x) => l(`M${x} -30V-46`, shell, 7) + (state === 'asleep' ? l(`M${x - 8} -50q8 7 16 0`, '#3b1f16', 4) : c(x, -52, 11, '#fff') + c(x + (state === 'missed' ? 3 : 0), -52, 5, '#1d1f26'));
     const claw = (s) => `<g transform="scale(${s} 1)">${l(up ? 'M40 -10Q66 -22 62 -48' : 'M40 -2Q62 0 64 -18', shell, 10)}<g transform="translate(${up ? 62 : 65} ${up ? -58 : -28}) rotate(${up ? 10 : 24})">${p('M-15 6C-22 -14 -8 -26 -2 -26L0 -8L8 -26C20 -20 20 0 11 8Z', shell)}</g></g>`;
     return `<g>${l('M-34 14L-52 26M-28 22L-42 38M34 14L52 26M28 22L42 38', shell, 7)}${claw(1)}${claw(-1)}${eye(-15)}${eye(15)}<ellipse cx="0" cy="0" rx="46" ry="33" fill="${shell}"/>` +
-      `<ellipse cx="0" cy="-9" rx="34" ry="18" fill="#fff" opacity=".16"/>${state === 'missed' ? l('M-13 21q13 9 26 0', '#3b1f16', 4) : ''}<text y="${state === 'missed' ? 10 : 13}" text-anchor="middle" font-size="36" fill="${state === 'asleep' || state === 'unsure' ? '#3b1f16' : '#fff'}">${no}</text></g>`;
+      `<ellipse cx="0" cy="-9" rx="34" ry="18" fill="#fff" opacity=".16"/><text y="13" text-anchor="middle" font-size="36" fill="${state === 'asleep' || state === 'unsure' ? '#3b1f16' : '#fff'}">${no}</text></g>`;
   }
   /** A shell is a copy with nothing wrong in it. state: asleep, clear, alarm or unsure. */
   function shell(no, state) {

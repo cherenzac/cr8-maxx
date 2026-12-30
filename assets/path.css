@@ -11,7 +11,7 @@
 .shutter{position:absolute;top:0;bottom:0;width:50%;background:repeating-linear-gradient(#0000 0 14px,rgba(0,0,0,.2) 14px 18px),var(--leaf);box-shadow:inset 0 0 0 clamp(4px,.7vw,9px) color-mix(in srgb,var(--leaf) 84%,#000);transition:transform .9s var(--spring);backface-visibility:hidden}
 .shutter.l{left:0;transform-origin:0 50%;transform:rotateY(-72deg)}
 .shutter.r{right:0;transform-origin:100% 50%;transform:rotateY(72deg)}
-.d-builders{--leaf:#0b6f8c}.d-shippers{--leaf:#ff6b35}.d-leaders{--leaf:#e8a317}
+.arch{--leaf:#2a5566}
 .doorway a:is(:hover,:focus-visible) .arch{transform:translateY(-6px)}
 .doorway a:is(:hover,:focus-visible,[aria-current]) .shutter.l{transform:rotateY(-96deg)}
 .doorway a:is(:hover,:focus-visible,[aria-current]) .shutter.r{transform:rotateY(96deg)}
@@ -84,13 +84,14 @@
 
 @media (prefers-reduced-motion:no-preference){
   .arch svg :is(.tap,.spark,.bob,.go,.stay,.beam){animation:3s ease-in-out infinite;transform-box:view-box}
+  /* one door moves at a time: the one under the pointer, or the one that was picked */
+  .doorway a:not(:hover,:focus-visible,[aria-current]) .arch svg *{animation-play-state:paused}
   .arch .tap{animation-name:tap;animation-duration:1.3s;transform-box:fill-box;transform-origin:0 100%}
   .arch .spark{animation-name:spark;animation-duration:1.3s}
   .arch .bob{animation-name:bob}.arch .d1{animation-delay:-1s}.arch .d2{animation-delay:-2s}
   .arch .go{animation-name:up;animation-duration:7s}.arch .stay{animation-name:down;animation-duration:7s}
   .arch .beam{animation-name:sweep;animation-duration:6s;animation-direction:alternate;transform-origin:0 0}
   .arch .cloud-by{animation:drift-by 22s ease-in-out infinite alternate}
-  .stones i{animation:bob 3.4s ease-in-out infinite}.stones li:nth-child(2n) i{animation-delay:-1.6s}.stones li:nth-child(3n) i{animation-delay:-.8s}
   .doorway .shutter{animation:open-l 1.3s var(--spring) .15s backwards}.doorway .shutter.r{animation-name:open-r}
   .doorway li:nth-child(2) .shutter{animation-delay:.35s}.doorway li:nth-child(3) .shutter{animation-delay:.55s}
 }

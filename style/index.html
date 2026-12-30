@@ -102,7 +102,7 @@
       <li><b>The result stays on the screen.</b> Put the picture and its buttons in <code>.result</code>. They hold still while the settings scroll, on a computer and on a phone.</li>
       <li><b>The main button is under the result.</b> Nobody should scroll past every setting to download.</li>
       <li><b>Every box has a name people can see.</b> An example inside an empty box disappears when someone types, so it cannot be the only name.</li>
-      <li><b>Gray words show what goes in.</b> Call <code>Cr8.ghost(box, examples)</code> on a box that starts empty. It types a few examples, then rests, and a button takes the one on the screen.</li>
+      <li><b>Gray words show what goes in.</b> Put <code>data-gray</code> on a box that can be empty. It types a few examples, then rests, and a button takes the one on the screen.</li>
       <li><b>The link holds the settings.</b> Say at the bottom of the page what the link carries and who can read it. When people paste in things that may be private, keep them in the browser instead, and say that.</li>
       <li><b>The work area can look like its subject.</b> The top, the type and the buttons stay the same on every page. The picture, and the colors inside it, belong to the project.</li>
     </ul>
@@ -127,7 +127,7 @@
       <li><b>Say it once.</b> If the screen already shows it, leave the sentence out. Keep the notes people need, like what a link shares.</li>
       <li><b>Leave out the sales talk.</b> No big claims, no slogans, no dashes for drama and no closing line that repeats the page.</li>
       <li><b>Tell the truth.</b> Call something a project only when it works. Mark examples as examples.</li>
-      <li><b>Open on something real.</b> A tool starts with a finished example, never an empty box.</li>
+      <li><b>Open on something real.</b> A tool starts with a finished example, never an empty box. Put <code>data-example</code> on its form, so the page says it is an example and one press clears it.</li>
     </ul>
   </section>
 

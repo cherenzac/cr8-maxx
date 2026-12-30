@@ -38,16 +38,16 @@
     </div>
     <p id="said" class="soft" role="status"></p>
   </div>
-  <form id="controls" autocomplete="off">
-    <div class="field"><label for="title">Headline</label><textarea id="title" name="title" rows="2" maxlength="120"></textarea></div>
-    <div class="field"><label for="small">Small line, if you want one</label><input id="small" name="small" type="text" maxlength="60"></div>
+  <form id="controls" autocomplete="off" data-example="This title is an example.">
+    <div class="field"><label for="title">Headline</label><textarea id="title" name="title" rows="2" maxlength="120" data-gray="How we test our agents|Ready to ship?|What we got for the money" data-take="Use this headline"></textarea></div>
+    <div class="field"><label for="small">Small line, if you want one</label><input id="small" name="small" type="text" maxlength="60" data-gray="Team meeting, Thursday"></div>
     <p id="left" class="soft" role="status"></p>
     <fieldset><legend>Size</legend><div class="choices two" id="size"></div></fieldset>
     <fieldset><legend>Layout</legend><div class="choices" id="layout"></div></fieldset>
     <fieldset><legend>Behind the words</legend><div class="choices two" id="tone"></div></fieldset>
     <div class="field">
       <label for="word">Word that draws the print</label>
-      <div class="with"><input id="word" name="word" type="text" maxlength="60" spellcheck="false"><button class="button plain" type="button" id="shuffle">Shuffle</button></div>
+      <div class="with"><input id="word" name="word" type="text" maxlength="60" spellcheck="false" data-keep><button class="button plain" type="button" id="shuffle">Shuffle</button></div>
     </div>
     <fieldset><legend>Pattern</legend><div class="choices" id="pattern"></div></fieldset>
     <fieldset><legend>Inks</legend><div class="choices inks" id="inks"></div></fieldset>

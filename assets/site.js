@@ -213,13 +213,41 @@
       box.dispatchEvent(new Event('input', { bubbles: true }));
       box.focus(); play('pluck');
     });
-    if (label) box.after(button);
+    if (label) (box.closest('.with') || box).after(button);
+    // a button or a link can fill the box too
+    addEventListener('click', () => setTimeout(tell)); addEventListener('hashchange', () => setTimeout(tell));
     box.addEventListener('input', () => { if (timer) whole(); tell(); });
     box.addEventListener('focus', () => { if (!live) whole(); });
     whole(); tell();
     new IntersectionObserver((entries, watch) => { if (!entries.some((e) => e.isIntersecting)) return; seen = true; watch.disconnect(); if (!box.value) type(1); }, { threshold: 0.6 }).observe(box);
     return { tell, again() { at = 0; tell(); clearTimeout(timer); if (box.value) whole(); else type(1); } };
   }
+
+  // ---- a tool opens with an example already in it ----
+  // <form data-example="This poster is an example."> says so at the top, and one press empties the boxes. It goes when someone types.
+  // <input data-gray="first|second"> types gray examples while that box is empty, and data-take="Use this word" adds a button for them.
+  const grays = new WeakMap();
+  const gray = (box) => { if (!grays.has(box)) grays.set(box, ghost(box, box.dataset.gray.split('|').map((t) => t.replace(/\\n/g, '\n')), { label: box.dataset.take || '' })); return grays.get(box); };
+  function example(form) {
+    const boxes = () => [...form.querySelectorAll('input[type=text],textarea')].filter((b) => !b.hasAttribute('data-keep'));
+    const line = Object.assign(document.createElement('p'), { className: 'sample', textContent: `${form.dataset.example} ` });
+    const fill = (values) => boxes().forEach((b, i) => { b.value = values[i] || ''; b.dispatchEvent(new Event('input', { bubbles: true })); });
+    if (boxes().length) {
+      const button = Object.assign(document.createElement('button'), { type: 'button', textContent: 'Clear it and use your own' });
+      button.addEventListener('click', () => {
+        const before = boxes().map((b) => b.value);
+        fill([]); line.hidden = true;
+        form.querySelectorAll('[data-gray]').forEach((b) => gray(b).again());
+        boxes()[0].focus();
+        toast('Example cleared', { undo: () => { fill(before); line.hidden = false; }, act: 'Put it back' });
+      });
+      line.append(button);
+    }
+    line.hidden = location.hash.length > 1; // a link holds someone's own work
+    form.addEventListener('input', (event) => { if (event.isTrusted) line.hidden = true; });
+    form.prepend(line);
+  }
+  addEventListener('DOMContentLoaded', () => { document.querySelectorAll('[data-gray]').forEach(gray); document.querySelectorAll('form[data-example]').forEach(example); });
 
   globalThis.Cr8 = { calm, ghost, play, surf, toast, roll, done, sound: { get on() { return on; }, set: setSound, watch: (tell) => { listeners.push(tell); tell(on); } } };
   show();

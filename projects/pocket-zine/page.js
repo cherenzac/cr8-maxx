@@ -18,7 +18,7 @@
       $(name).append(make('label', {}, make('input', { type: 'radio', name, value: key }), text));
     }
   }
-  const boxes = zine.NAMES.map((name) => { const box = make('textarea', { rows: 2, maxLength: zine.MOST }); $('pages').append(make('label', {}, name, box)); return box; });
+  const boxes = zine.NAMES.map((name, i) => { const box = make('textarea', { rows: 2, maxLength: zine.MOST }); if (i < 2) box.dataset.gray = ['How we test our agent|Before you launch|Reading the bill', 'Read ten real answers first.|Ask who is on call.|Count finished jobs, not calls.'][i]; $('pages').append(make('label', {}, name, box)); return box; });
   const paper = document.head.appendChild(make('style')); // tells the printer the size and to turn the page sideways
 
   let now;

@@ -60,7 +60,7 @@
     $('more').textContent = waiting === 1 ? 'See the last one' : `See ${Math.min(Stack.HAND, waiting)} more`;
     $('again').hidden = !!card || !!waiting || !kept.length;
     $('examples').hidden = !!card || !!stack.cards.length;
-    $('tally').textContent = Stack.isExample(stack) ? 'These are examples. They leave when you add your own.' : stack.cards.length ? `${many(waiting, 'card')} in the pile, ${kept.length.toLocaleString('en-US')} kept.` : '';
+    $('tally').textContent = Stack.isExample(stack) ? 'The cards here are examples. They leave when you add your own.' : stack.cards.length ? `${many(waiting, 'card')} in the pile, ${kept.length.toLocaleString('en-US')} kept.` : '';
     $('kept').hidden = !stack.cards.length;
     $('kept-title').textContent = kept.length ? `Kept (${kept.length.toLocaleString('en-US')})` : 'Your cards';
     $('none').hidden = !!kept.length;
