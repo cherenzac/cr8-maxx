@@ -3,22 +3,16 @@
 (function (root) {
   'use strict';
   const node = typeof module !== 'undefined' && module.exports;
-  const load = (path, name) => (node ? require(`../projects/${path}`) : root[name]);
-  const press = load('night-press/press.js', 'NightPress');
-  const signs = load('sign-shop/sign.js', 'SignShop');
-  const titles = load('title-cards/card.js', 'TitleCards');
-  const roads = load('road-trip-cards/postcard.js', 'RoadTripCards');
-  const letters = load('sign-shop/letters.js', 'SignLetters');
+  const load = (path, name) => (node ? require(`../../${path}`) : root[name]);
+  const press = load('projects/night-press/press.js', 'NightPress');
+  const signs = load('projects/sign-shop/sign.js', 'SignShop');
+  const titles = load('projects/title-cards/card.js', 'TitleCards');
+  const roads = load('projects/road-trip-cards/postcard.js', 'RoadTripCards');
+  const lettering = load('assets/lettering/lettering.js', 'Lettering');
 
   const LONGEST = 14;
   /** The letters the big word can use: what the font has, one space at a time. */
-  const tidy = (text) =>
-    [...String(text == null ? '' : text)]
-      .filter((ch) => letters[ch])
-      .join('')
-      .replace(/\s+/g, ' ')
-      .replace(/^ /, '')
-      .slice(0, LONGEST);
+  const tidy = (text) => lettering.drawable(text).replace(/\s+/g, ' ').replace(/^ /, '').slice(0, LONGEST);
   function number(text) {
     let s = 2166136261;
     for (let i = 0; i < text.length; i++) s = Math.imul(s ^ text.charCodeAt(i), 16777619);

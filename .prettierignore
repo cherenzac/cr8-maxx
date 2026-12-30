@@ -1,7 +1,7 @@
 # Written by scripts/build.mjs or made from the font, so nobody edits them by hand
-assets/find-list.js
-assets/light.js
-projects/sign-shop/letters.js
+assets/shared/find-list.js
+assets/home/light.js
+assets/lettering/letters.js
 *.html
 *.svg
 

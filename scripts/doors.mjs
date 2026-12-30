@@ -1,5 +1,5 @@
 // The three doors on the Pick your path page and the front page. Behind each one: a boat being built, a boat waiting to leave, and the boats already at sea.
-// 600 by 720. The parts that move have a class, and assets/path.css moves them.
+// 600 by 720. The parts that move have a class, and assets/pages/path.css moves them.
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 const { bird } = createRequire(import.meta.url)(

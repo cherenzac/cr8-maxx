@@ -4,7 +4,7 @@
 import { doodle } from './doodles.mjs';
 import { door, icon } from './doors.mjs';
 
-/** The three doors. On the front page they are links, and on path/ assets/path.js opens one in place. */
+/** The three doors. On the front page they are links, and on path/ assets/pages/path.js opens one in place. */
 export const doorway = ({ escape, groups }, to = '') => `<ul class="doorway">
       ${groups.map((g) => `<li>` + `<a class="d-${g.key}" href="${to}#${g.id}">` + `<span class="arch">` + door(g.key) + `<span class="shutter l"></span>` + `<span class="shutter r"></span></span>` + `<span class="words">` + `<b>` + escape(g.tap) + `</b>` + `<span class="who">` + escape(g.who) + `</span></span></a></li>`).join('\n      ')}
     </ul>`;
@@ -124,7 +124,7 @@ export function guides(kit) {
     share: 'path/share.png',
     room: 'path',
     main: ' class="paths"',
-    styles: ['assets/path.css'],
+    styles: ['assets/pages/path.css'],
     title: 'Pick your path: cr8-maxx',
     name: 'Pick your path',
     lead: 'For people who already work with AI. Say what your part is, then pick the skill you need today.',
@@ -133,7 +133,8 @@ export function guides(kit) {
     <div class="under"><button class="linkish" type="button" id="every" hidden>Show me everything</button><p>New to AI? Start with <a href="../projects/ai-sketchbook/">AI Sketchbook</a>.</p><p id="kept" hidden>This browser remembers your pick, and nothing is sent. <button class="linkish" type="button" id="forget">Forget it</button></p></div>
   </section>
 ${groups.map(group).join('\n')}`,
-    scripts: '<script src="../assets/path.js" defer></script>\n<script src="../assets/covers.js" defer></script>\n',
+    scripts:
+      '<script src="../assets/pages/path.js" defer></script>\n<script src="../assets/shared/covers.js" defer></script>\n',
   });
 
   // ---- the five jobs of an eval ----
@@ -150,7 +151,7 @@ ${groups.map(group).join('\n')}`,
   files['evals/index.html'] = page({
     path: 'evals/',
     room: 'evals',
-    styles: ['assets/path.css'],
+    styles: ['assets/pages/path.css'],
     title: 'Evals: cr8-maxx',
     name: 'Evals',
     lead: 'How to know your AI is good enough, in five jobs. Each has tools you can use today, and what we are building next.',
@@ -159,7 +160,7 @@ ${groups.map(group).join('\n')}`,
     </ol></nav>
 ${evals.map(step).join('\n')}
   <section class="wrap block"><div class="head"><h2>What gets built, and when</h2><p>The next one is <b>${escape((kit.ideas.find((i) => i.state === 'next') || {}).name || 'not picked yet')}</b>. <a href="../ideas/">Every idea is on one page</a>, in the order it will be built, with the problem behind it and a source.</p></div></section>`,
-    scripts: '<script src="../assets/covers.js" defer></script>\n',
+    scripts: '<script src="../assets/shared/covers.js" defer></script>\n',
   });
   return files;
 }

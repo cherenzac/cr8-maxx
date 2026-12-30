@@ -4,7 +4,8 @@
   'use strict';
   const node = typeof module !== 'undefined' && module.exports;
   const press = node ? require('../night-press/press.js') : root.NightPress;
-  const letters = node ? require('../sign-shop/letters.js') : root.SignLetters;
+  const lettering = node ? require('../../assets/lettering/lettering.js') : root.Lettering;
+  const { missing, measure, write } = lettering;
 
   const SIZES = {
     slide: { name: 'Slide or video', w: 1920, h: 1080 },
@@ -18,18 +19,16 @@
 
   const n = (v) => String(Math.round(v * 10) / 10);
   const own = (table, key, fallback) => (Object.prototype.hasOwnProperty.call(table, key) ? key : fallback);
-  const one = (text) =>
-    String(text == null ? '' : text)
-      .replace(/\s+/g, ' ')
-      .replace(/—/g, '–');
+  /** One line of text the letters can draw: single spaces, short dashes. */
   const drawable = (text) =>
-    [...one(text)]
-      .filter((ch) => letters[ch])
-      .join('')
+    lettering
+      .drawable(
+        String(text == null ? '' : text)
+          .replace(/\s+/g, ' ')
+          .replace(/—/g, '–'),
+      )
       .replace(/ +/g, ' ')
       .trim();
-  /** The characters in a text that the font does not have, each once. */
-  const missing = (text) => [...new Set([...one(text)].filter((ch) => !letters[ch]))];
 
   function clean(raw) {
     const s = raw || {};
@@ -54,7 +53,6 @@
     };
   }
 
-  const measure = (text) => [...text].reduce((sum, ch) => sum + letters[ch][0], 0);
   /** Break words into lines no wider than a limit. */
   function wrap(words, limit) {
     const lines = [];
@@ -87,16 +85,6 @@
       if (size > best.size + 0.01) best = { size, lines };
     }
     return best;
-  }
-
-  function write(text, x, y, size) {
-    let at = 0;
-    let out = '';
-    for (const ch of text) {
-      if (letters[ch][1]) out += `<path transform="translate(${at})" d="${letters[ch][1]}"/>`;
-      at += letters[ch][0];
-    }
-    return `<g transform="translate(${n(x)} ${n(y)}) scale(${n(size * 10) / 10000})">${out}</g>`;
   }
 
   /** The print, without its paper margin, filling a box. */

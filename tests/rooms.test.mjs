@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { doodle } from '../scripts/doodles.mjs';
 const root = fileURLToPath(new URL('..', import.meta.url));
 const json = (path) => JSON.parse(readFileSync(root + path, 'utf8'));
-const { made, tidy, LONGEST } = createRequire(import.meta.url)('../assets/made.js');
+const { made, tidy, LONGEST } = createRequire(import.meta.url)('../assets/home/made.js');
 const rooms = json('data/rooms.json');
 
 test('every project and every idea is in exactly one room', () => {
@@ -25,7 +25,7 @@ test('an idea for AI tools says who it helps, why, and where that comes from', (
   }
 });
 test('Find lists every project, lesson and room, and each entry opens a page that exists', () => {
-  const list = JSON.parse(readFileSync(`${root}assets/find-list.js`, 'utf8').match(/Cr8List = (.*);/s)[1]);
+  const list = JSON.parse(readFileSync(`${root}assets/shared/find-list.js`, 'utf8').match(/Cr8List = (.*);/s)[1]);
   for (const p of json('data/projects.json'))
     assert.ok(
       list.some((i) => i.p === p.path),
@@ -59,7 +59,7 @@ test('every drawing for an idea is sound', () => {
   for (const i of json('data/ideas.json')) assert.doesNotMatch(doodle(i.name), /NaN|undefined/, i.name);
 });
 test('each word does one thing outside, and any other word flies by behind a plane', () => {
-  const { read, WORDS, ACTS, PICTURES } = createRequire(import.meta.url)('../assets/scenery.js');
+  const { read, WORDS, ACTS, PICTURES } = createRequire(import.meta.url)('../assets/home/scenery.js');
   const does = (word) => {
     const one = read(word);
     return one.picture || one.act;

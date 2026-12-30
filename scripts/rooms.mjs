@@ -18,8 +18,8 @@ const FONT_HEAD = (title, about, up, path, styles = [], share = 'assets/share.pn
 <meta name="twitter:card" content="summary_large_image">
 <style>@view-transition{navigation:auto}</style>
 <link rel="icon" href="${up}assets/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="${up}assets/site.css">
-<link rel="stylesheet" href="${up}assets/rooms.css">${styles.map((s) => `\n<link rel="stylesheet" href="${up}${s}">`).join('')}
+<link rel="stylesheet" href="${up}assets/shared/site.css">
+<link rel="stylesheet" href="${up}assets/pages/rooms.css">${styles.map((s) => `\n<link rel="stylesheet" href="${up}${s}">`).join('')}
 </head>`;
 
 /** kit: { escape, rooms, projects, ideas, questions, assets, insights, nights, parts, day, has } */
@@ -194,8 +194,8 @@ ${scripts}</body>
       lead: room.lead,
       body: body[room.key](room).filter(Boolean).join('\n'),
       scripts:
-        `${room.key === 'daily' ? '<script src="../projects/night-press/press.js" defer></script>\n<script src="../assets/today.js" defer></script>\n' : ''}` +
-        `<script src="../assets/covers.js" defer></script>\n`,
+        `${room.key === 'daily' ? '<script src="../projects/night-press/press.js" defer></script>\n<script src="../assets/pages/today.js" defer></script>\n' : ''}` +
+        `<script src="../assets/shared/covers.js" defer></script>\n`,
     });
   }
   files['ideas/index.html'] = page({
@@ -349,7 +349,7 @@ ${scripts}</body>
       k: i.for.join(' '),
     })),
   ];
-  files['assets/find-list.js'] =
+  files['assets/shared/find-list.js'] =
     `/* Written by scripts/build.mjs: everything Find can open. */\nglobalThis.Cr8List = ${JSON.stringify(list)};\n`;
   return files;
 }

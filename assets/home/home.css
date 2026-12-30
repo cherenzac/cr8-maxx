@@ -164,7 +164,7 @@
   .hours{margin-inline:22px}
 }
 
-/* the open book (assets/book.js). Wide: the page turns over the spine. Narrow: it flips over the top, like a notepad. */
+/* the open book (assets/home/book.js). Wide: the page turns over the spine. Narrow: it flips over the top, like a notepad. */
 .book.open{position:relative;display:grid;grid-template-columns:1fr 1fr;height:clamp(20rem,31vw,26rem);perspective:2200px;filter:drop-shadow(0 22px 22px rgba(9,40,66,.28))}
 .book.open::before{content:"";position:absolute;inset:-9px -12px -12px;border-radius:14px;background:var(--deep-water)}
 .leafs{position:relative}

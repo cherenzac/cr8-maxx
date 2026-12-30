@@ -1,4 +1,4 @@
-/* The Find box. assets/site.js loads this and find-list.js the first time someone presses Find. */
+/* The Find box. assets/shared/site.js loads this and find-list.js the first time someone presses Find. */
 (function () {
   'use strict';
   const list = globalThis.Cr8List;

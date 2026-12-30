@@ -1,7 +1,7 @@
 /* What a typed word does on the front page: one small thing happens in the view outside, then the view is quiet again.
    An apple shows up in the sky, "go for a run" sends a runner across the water, "happy" makes the sun smile.
    Any other word crosses the sky behind a small plane. The office itself never changes.
-   assets/home.js owns the sea and calls draw(). To add a word, add a line to WORDS and, if it needs one, a picture. */
+   assets/home/home.js owns the sea and calls draw(). To add a word, add a line to WORDS and, if it needs one, a picture. */
 (function (root) {
   'use strict';
   const SEA = 372; // the horizon, in the picture's own units

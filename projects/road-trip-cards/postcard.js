@@ -4,7 +4,8 @@
 (function (root) {
   'use strict';
   const node = typeof module !== 'undefined' && module.exports;
-  const letters = node ? require('../sign-shop/letters.js') : root.SignLetters;
+  const lettering = node ? require('../../assets/lettering/lettering.js') : root.Lettering;
+  const { letters, missing } = lettering;
 
   const W = 1200;
   const H = 800;
@@ -772,17 +773,17 @@
   }
 
   // ---- letters ----
-  const measure = (text, apart = 0) => [...text].reduce((sum, ch) => sum + letters[ch][0] + apart, 0);
+  /** One line of text the letters can draw, cut to a length. */
   const drawable = (text, most) =>
-    [...String(text == null ? '' : text).replace(/\s+/g, ' ')]
-      .filter((ch) => letters[ch])
-      .join('')
+    lettering
+      .drawable(String(text == null ? '' : text).replace(/\s+/g, ' '))
       .replace(/ +/g, ' ')
       .trim()
       .slice(0, most)
       .trim();
-  /** The characters in a text that the lettering does not have, each once. */
-  const missing = (text) => [...new Set([...String(text).replace(/\s+/g, ' ')].filter((ch) => !letters[ch]))];
+  /** How wide a line is, with "apart" added after each letter. */
+  const measure = (text, apart = 0) => lettering.measure(text) + [...text].length * apart;
+  /** A line centered on x. "bow" lifts the middle, "apart" spaces the letters, "tall" stretches them. */
   function write(text, x, y, size, { bow = 0, apart = 0, tall = 1 } = {}) {
     const wide = measure(text, apart);
     let at = apart / 2;

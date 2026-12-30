@@ -1,5 +1,5 @@
 // Draws the glass office on the front page. Same input, same drawing.
-// Every color is a CSS variable from the hour tables in assets/office.css,
+// Every color is a CSS variable from the hour tables in assets/home/office.css,
 // so one drawing serves morning, day, sunset and night.
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
@@ -566,7 +566,7 @@ export function office({ frames = [], label = LABEL } = {}) {
 }
 
 /** The front page's copy: the same drawing cut into layers, so the sea can move and near things can slide past far ones.
-    The still sea stays underneath. assets/home.js draws the moving one over it. */
+    The still sea stays underneath. assets/home/home.js draws the moving one over it. */
 export function officeLayers({ frames = [], label = LABEL } = {}) {
   const layer = (name, body, more = ' aria-hidden="true"') =>
     `<svg class="layer ${name}" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMax slice"${more}>` +

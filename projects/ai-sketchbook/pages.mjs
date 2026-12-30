@@ -96,7 +96,7 @@ function head({ title, about, up, path, image, scripts }) {
 <meta name="twitter:card" content="summary_large_image">
 <style>@view-transition{navigation:auto}</style>
 <link rel="icon" href="${up}../../assets/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="${up}../../assets/site.css">
+<link rel="stylesheet" href="${up}../../assets/shared/site.css">
 <link rel="stylesheet" href="${up}page.css">
 <style>${colors.trim()}</style>
 ${scripts.map((src) => `<script src="${up}${src}" defer></script>`).join('\n')}
@@ -108,7 +108,7 @@ function lessonPage(lesson, i, frame) {
   const before = lessons[i - 1];
   const after = lessons[i + 1];
   const up = '../';
-  return `${head({ title: `${lesson.title}, in one sketch`, about: lesson.short, up, path: `${lesson.slug}/`, image: picture(lesson.slug), scripts: ['../../assets/save.js', 'player.js', ...(lesson.tryit ? ['sums.js', 'try.js'] : [])] })}
+  return `${head({ title: `${lesson.title}, in one sketch`, about: lesson.short, up, path: `${lesson.slug}/`, image: picture(lesson.slug), scripts: ['../../assets/shared/save.js', 'player.js', ...(lesson.tryit ? ['sums.js', 'try.js'] : [])] })}
 <body data-lesson="${lesson.slug}">
 <a class="skip" href="#main">Skip to the lesson</a>
 <div class="roof"><header class="wrap top">

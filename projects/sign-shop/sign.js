@@ -2,7 +2,8 @@
    Letters are drawn as outlines, so the file looks the same wherever it is opened. */
 (function (root) {
   'use strict';
-  const letters = typeof module !== 'undefined' && module.exports ? require('./letters.js') : root.SignLetters;
+  const node = typeof module !== 'undefined' && module.exports;
+  const { drawable, measure, write } = node ? require('../../assets/lettering/lettering.js') : root.Lettering;
 
   const WOODS = {
     redwood: { name: 'Redwood', face: '#7a3f25', light: '#9a5634', dark: '#5c2c18', edge: '#c27d4f', post: '#5a3322' },
@@ -56,8 +57,6 @@
     return next;
   }
 
-  /** Letters the font has. Others are left out rather than drawn as boxes. */
-  const drawable = (text) => [...String(text == null ? '' : text)].filter((ch) => letters[ch]).join('');
   function clean(raw) {
     const s = raw || {};
     const lines = (Array.isArray(s.lines) ? s.lines : [])
@@ -81,16 +80,6 @@
     };
   }
 
-  const measure = (text) => [...text].reduce((sum, ch) => sum + letters[ch][0], 0);
-  function write(text, x, y, size) {
-    let at = 0;
-    let out = '';
-    for (const ch of text) {
-      if (letters[ch][1]) out += `<path transform="translate(${at})" d="${letters[ch][1]}"/>`;
-      at += letters[ch][0];
-    }
-    return `<g transform="translate(${n(x)} ${n(y)}) scale(${n(size * 10) / 10000})">${out}</g>`;
-  }
   const arrow = (x, y, size, way) => {
     const k = way === 'left' ? -1 : 1;
     return `<path d="M${n(x - k * size * 0.5)} ${n(y - size * 0.1)}H${n(x + k * size * 0.08)}V${n(y - size * 0.34)}L${n(x + k * size * 0.5)} ${n(y)}L${n(x + k * size * 0.08)} ${n(y + size * 0.34)}V${n(y + size * 0.1)}H${n(x - k * size * 0.5)}Z"/>`;

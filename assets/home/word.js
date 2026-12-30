@@ -1,5 +1,5 @@
-/* The word box on the front page. A word changes one small thing in the view outside (assets/scenery.js),
-   and the links under the office open a poster, a postcard, a title card or a trail sign with that word (assets/made.js). */
+/* The word box on the front page. A word changes one small thing in the view outside (assets/home/scenery.js),
+   and the links under the office open a poster, a postcard, a title card or a trail sign with that word (assets/home/made.js). */
 (function () {
   'use strict';
   const { ghost } = globalThis.Cr8;

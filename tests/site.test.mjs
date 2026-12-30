@@ -73,7 +73,7 @@ test('an idea is not also a project', () => {
 test('the office draws with sound numbers in every hour', async () => {
   const { office } = await import('../scripts/scene.mjs');
   assert.doesNotMatch(office(), /NaN|undefined|Infinity/);
-  const css = readFileSync(join(root, 'assets/office.css'), 'utf8');
+  const css = readFileSync(join(root, 'assets/home/office.css'), 'utf8');
   const named = new Set([...css.matchAll(/(--[a-z-]+):/g)].map((m) => m[1]));
   for (const [, name] of office().matchAll(/var\((--[a-z-]+)\)/g)) assert.ok(named.has(name), `${name} has no color`);
   for (const hour of ['morning', 'day', 'night']) assert.ok(css.includes(`[data-hour=${hour}]`));
@@ -98,7 +98,7 @@ test('every asset is a real file with a picture and a changelog date', () => {
 
 test('text can be read in light and dark', async () => {
   const { contrast, tokens } = await import('../scripts/colors.mjs');
-  const { light, dark } = tokens(readFileSync(join(root, 'assets/site.css'), 'utf8'));
+  const { light, dark } = tokens(readFileSync(join(root, 'assets/shared/site.css'), 'utf8'));
   const pairs = [
     ['--ink', '--ground'],
     ['--ink', '--surface'],

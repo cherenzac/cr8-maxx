@@ -4,19 +4,19 @@
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import { INK, NIGHT, Sketch } from '../projects/ai-sketchbook/kit.mjs';
-const load = (path) => createRequire(import.meta.url)(fileURLToPath(new URL(`../projects/${path}`, import.meta.url)));
-const press = load('night-press/press.js');
-const letters = load('sign-shop/letters.js');
-const signs = load('sign-shop/sign.js');
-const cards = load('title-cards/card.js');
-const quilts = load('quilt-blocks/quilt.js');
-const roads = load('road-trip-cards/postcard.js');
-const zines = load('pocket-zine/zine.js');
-const crowd = load('word-of-mouth/crowd.js');
-const rerun = load('run-it-again/rerun.js');
-const judge = load('second-judge/judge.js');
-const pool = load('second-judge/scene.js');
-const beach = load('planted-mistakes/scene.js');
+const load = (path) => createRequire(import.meta.url)(fileURLToPath(new URL(`../${path}`, import.meta.url)));
+const press = load('projects/night-press/press.js');
+const { letters, measure } = load('assets/lettering/lettering.js');
+const signs = load('projects/sign-shop/sign.js');
+const cards = load('projects/title-cards/card.js');
+const quilts = load('projects/quilt-blocks/quilt.js');
+const roads = load('projects/road-trip-cards/postcard.js');
+const zines = load('projects/pocket-zine/zine.js');
+const crowd = load('projects/word-of-mouth/crowd.js');
+const rerun = load('projects/run-it-again/rerun.js');
+const judge = load('projects/second-judge/judge.js');
+const pool = load('projects/second-judge/scene.js');
+const beach = load('projects/planted-mistakes/scene.js');
 
 const W = 1200;
 const H = 800;
@@ -25,7 +25,6 @@ const SPRING =
   'linear(0,.05,.167,.313,.463,.602,.721,.818,.893,.947,.984,1.008,1.021,1.027,1.028,1.026,1.023,1.019,1.014,1.011,1.007,1.005,1.003,1.001,1)';
 const SETTLE = 'cubic-bezier(.22,1,.36,1)';
 const n = (v) => String(Math.round(v * 100) / 100);
-const measure = (text) => [...text].reduce((sum, ch) => sum + letters[ch][0], 0);
 const wide = (text, size) => (measure(text) * size) / 1000;
 const box = (x, y, w, h, fill, more = '') =>
   `<rect x="${n(x)}" y="${n(y)}" width="${n(w)}" height="${n(h)}" fill="${fill}"${more}/>`;

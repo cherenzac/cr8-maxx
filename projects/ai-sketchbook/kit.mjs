@@ -3,7 +3,9 @@
 // Lines draw themselves when their step comes. Words are outlines, so a saved picture looks the same anywhere.
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
-const letters = createRequire(import.meta.url)(fileURLToPath(new URL('../sign-shop/letters.js', import.meta.url)));
+const letters = createRequire(import.meta.url)(
+  fileURLToPath(new URL('../../assets/lettering/letters.js', import.meta.url)),
+);
 
 export const W = 800;
 export const H = 520;

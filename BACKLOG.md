@@ -32,7 +32,7 @@ Both name projects by name, so a finished one turns into a link there by itself.
 - Run It Again: a way in for marks from 1 to 5, and three prompts at once.
 - Planted Mistakes: five answers in one test, so no single answer decides, and a rule for tables and lists.
 - Second Judge: marks from 1 to 5, where being one off counts less than being four off, and the true pass rate worked out from the judge's misses.
-- Wave Lab: draw one wave and hear it, add a second, and see when two notes fit. The sounds in `assets/site.js` are a start.
+- Wave Lab: draw one wave and hear it, add a second, and see when two notes fit. The sounds in `assets/shared/site.js` are a start.
 - Chance Room: coins, dice and birthdays, 10,000 at a time, with a guess before each run.
 - Green Wave: traffic lights on one street, timed so cars never stop.
 - Lost Postcard: a message finds another way when a cable is cut.

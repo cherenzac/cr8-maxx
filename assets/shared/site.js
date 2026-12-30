@@ -270,7 +270,7 @@
   }
 
   // ---- Find: everything on the site, from any page. The list and its box load the first time someone asks. ----
-  const base = document.currentScript ? document.currentScript.src.replace(/site\.js.*$/, '') : 'assets/';
+  const base = document.currentScript ? document.currentScript.src.replace(/site\.js.*$/, '') : 'assets/shared/';
   let finding = null;
   function find() {
     const load = (name) =>
@@ -281,10 +281,10 @@
       );
     finding ||= load('find-list.js').then(() => load('find.js'));
     finding.then(
-      () => globalThis.Cr8Find.open(new URL('..', base).href),
+      () => globalThis.Cr8Find.open(new URL('../..', base).href),
       () => {
         finding = null;
-        location.href = new URL('../#projects', base).href;
+        location.href = new URL('../../#projects', base).href;
       },
     );
   }

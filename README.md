@@ -61,7 +61,7 @@ On the first night of each month, do the five checks on every page instead of bu
 
 ## Rooms
 
-Everything lives on this one site. A project belongs to one room, and its page address never changes when the room does. To rename a room or change its color, edit `data/rooms.json` and the `.room-` colors in `assets/site.css`, then run the build.
+Everything lives on this one site. A project belongs to one room, and its page address never changes when the room does. To rename a room or change its color, edit `data/rooms.json` and the `.room-` colors in `assets/shared/site.css`, then run the build.
 
 A new idea for AI tools needs four things in `data/ideas.json`: what goes in and what comes out, who on the team it helps, why it is worth building, and a source that shows the problem is real. Give it a drawing in `scripts/doodles.mjs`.
 
@@ -98,7 +98,7 @@ The gray words are the box's placeholder, so nobody can mistake them for an answ
 
 ## The word on the front page
 
-A word changes one small thing in the view outside, and nothing in the office. `assets/scenery.js` has the list of words (`WORDS`), the pictures and the things that move. Any other word crosses the sky behind a small plane. `assets/word.js` reads the box, and `assets/made.js` sets up the links to Night Press, Road Trip Cards, Title Cards and Sign Shop. A link like `#word=hello` opens the page with that word.
+A word changes one small thing in the view outside, and nothing in the office. `assets/home/scenery.js` has the list of words (`WORDS`), the pictures and the things that move. Any other word crosses the sky behind a small plane. `assets/home/word.js` reads the box, and `assets/home/made.js` sets up the links to Night Press, Road Trip Cards, Title Cards and Sign Shop. A link like `#word=hello` opens the page with that word.
 
 To add a word, put it in a line of `WORDS`. A new picture is a list of colors and SVG paths, about 100 units tall. Keep it quiet: one thing at a time, then the view rests.
 
@@ -112,7 +112,7 @@ To add a word, put it in a line of `WORDS`. A new picture is a list of colors an
 - Movement shows what changed or how something works, plays once and stops for people who ask for less motion. Sound stays off until someone turns it on.
 - Take ideas from other sites, never their code, words, pictures or logos. Link the source.
 - Daily prints from past dates never change. A test checks this.
-- Colors come from the names in `assets/site.css`: light by day, strong in dark mode and at night. A test checks that text can be read in light and dark.
+- Colors come from the names in `assets/shared/site.css`: light by day, strong in dark mode and at night. A test checks that text can be read in light and dark.
 - The office shows Hawaii through land, sea and weather. No sacred objects, ceremonies or costume.
 
 Headings are in [Bricolage Grotesque](assets/fonts/OFL-bricolage-grotesque.txt) and text is in [Hanken Grotesk](assets/fonts/OFL-hanken-grotesk.txt). The signs, posters and postcards people make still use the letters of [National Park](assets/fonts/OFL-national-park.txt). All three are under the SIL Open Font License.

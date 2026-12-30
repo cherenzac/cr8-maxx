@@ -47,7 +47,7 @@ const roomOf = (p) => rooms.find((r) => r.kinds.includes(p.kind));
 
 // ---- the office: three things made here stand in it, and they stay the same whatever someone types. ----
 const PRESS = 'projects/night-press/';
-const { made } = createRequire(import.meta.url)(root + 'assets/made.js');
+const { made } = createRequire(import.meta.url)(root + 'assets/home/made.js');
 const firstWord = made('aloha');
 const roads = createRequire(import.meta.url)(root + 'projects/road-trip-cards/postcard.js');
 const view = { place: 'Kailua', above: '', below: '', look: 'view', scene: 'coast', hour: 'morning', turn: 3 };
@@ -232,7 +232,7 @@ const timeline = {
 };
 
 // ---- the style guide: colors and contrast read from site.css, so the page cannot disagree with it ----
-const css = read('assets/site.css');
+const css = read('assets/shared/site.css');
 const { light, dark } = tokens(css);
 const ROLES = [
   ['--ink', '--ground', 'Text on the page'],
@@ -290,7 +290,7 @@ function frame(path) {
     <button class="find" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.500 15.500l5.500 5.500"/></svg><span>Find</span></button>
     <button class="sound" type="button" aria-pressed="false" hidden><i aria-hidden="true"><b></b><b></b><b></b><b></b></i><span>Sound off</span></button>`,
     foot:
-      `<script src="${up}assets/site.js" defer></script>\n    ` +
+      `<script src="${up}assets/shared/site.js" defer></script>\n    ` +
       more +
       (project || folder === 'style/starter/'
         ? `<p><a href="${CODE}/tree/main/${project ? project.path : folder}">See the code for this page</a></p>`
@@ -308,7 +308,7 @@ function fill(path, own = {}) {
   }
   return text;
 }
-const officeCss = read('assets/office.css');
+const officeCss = read('assets/home/office.css');
 const wall = [{ w: 171, h: 228, x: 760, print: dayPrint('2026-12-27') }]; // fixed, so the saved pictures do not change each night
 const sketchbook = pages(frame);
 // The four lights, for the slider on the front page that mixes them. Read from office.css, so there is one list.
@@ -351,7 +351,7 @@ const nightly = roomPages(
 const files = {
   ...nightly,
   ...Object.fromEntries(frames.map((f) => [f.cover, `${f.svg()}\n`])),
-  'assets/light.js': `/* Written by scripts/build.mjs from assets/office.css. */\nglobalThis.OfficeLight = ${JSON.stringify(lights)};\n`,
+  'assets/home/light.js': `/* Written by scripts/build.mjs from assets/home/office.css. */\nglobalThis.OfficeLight = ${JSON.stringify(lights)};\n`,
   ...Object.fromEntries(Object.entries(drawn).map(([name, svg]) => [`projects/${name}/play.svg`, svg])),
   'projects/word-of-mouth/cover.svg': still(drawn['word-of-mouth']),
   'projects/run-it-again/cover.svg': still(drawn['run-it-again']),
