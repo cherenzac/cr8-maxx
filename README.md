@@ -102,6 +102,14 @@ A word changes one small thing in the view outside, and nothing in the office. `
 
 To add a word, put it in a line of `WORDS`. A new picture is a list of colors and SVG paths, about 100 units tall. Keep it quiet: one thing at a time, then the view rests.
 
+## Publishing
+
+GitHub publishes the site from `main` about a minute after a push. The run is called "pages build and deployment", under Actions.
+
+- Before you say a page is live, open it at its address on the site.
+- A new push cancels a run that is still waiting. When a run waits longer than a few minutes, hold other pushes until it is done.
+- When a run has no machine after an hour, look at [GitHub's status page](https://www.githubstatus.com/) and then re-run it once. The site keeps showing the last version that was published.
+
 ## Rules
 
 - This repository is written to be public. No personal details, keys or private notes.
