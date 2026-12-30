@@ -2,10 +2,10 @@
   {
     "id": "a-win-can-be-luck",
     "title": "A better score can be luck",
-    "short": "A 4-point win on 50 test cases loses about 1 time in 4 when you run the same test again.",
+    "short": "A 4-point win on 50 test cases loses about 1 time in 4 on a new set of cases like them.",
     "text": [
       "Run It Again opens with a common result: the old prompt got 41 of 50 cases right, and the new one got 43. That looks like progress.",
-      "The page then runs the same test 1,000 more times. The new prompt wins 676 of them, the old one wins 231, and the rest are ties. To trust a gap that small you need more than 1,300 cases.",
+      "The page then draws 1,000 new sets of 50 cases like those. The new prompt wins 676 of them, the old one wins 231, and the rest are ties. To trust a gap that small you need more than 1,300 cases.",
       "So before you switch, read the cases where only one of the two was right. There are often fewer than 20, and they tell you more than the score does."
     ],
     "seen": [

@@ -149,7 +149,7 @@
     list = R.runs(now, RUNS, seed);
     lay(); started = 0; shown = 0; before = 0; frame.told = false;
     if (calm.matches) { shown = RUNS; const [a, b] = [now.a, now.b]; boats.a = (a - boats.lo) / (boats.hi - boats.lo); boats.b = (b - boats.lo) / (boats.hi - boats.lo); draw(0); tell(); return; }
-    $('answer').textContent = 'Running the same test 1,000 more times';
+    $('answer').textContent = 'Drawing 1,000 new sets of cases like yours';
     raf = requestAnimationFrame(frame);
   }
 
@@ -165,10 +165,10 @@
     const up = now.b >= now.a;
     const [lead, other, wins] = up ? [now.second, now.first, k.first] : [now.first, now.second, k.second];
     $('answer').textContent = now.a === now.b
-      ? `It was a tie. In 1,000 more runs, ${now.second} won ${comma(k.second)} and ${now.first} won ${comma(k.first)}.`
-      : wins === 0 ? `${lead} was ahead by ${points(gap())}, and ${other} never won in 1,000 more runs.`
-        : `${lead} was ahead by ${points(gap())}. Run it again, and ${other} wins ${often(wins)}.`;
-    canvas.setAttribute('aria-label', `A pile of 1,000 dots, one for each run. ${now.first} wins ${k.first}, ${now.second} wins ${k.second}, and ${k.tie} are ties.`);
+      ? `It was a tie. Over 1,000 new sets of cases, ${now.second} won ${comma(k.second)} and ${now.first} won ${comma(k.first)}.`
+      : wins === 0 ? `${lead} was ahead by ${points(gap())}, and ${other} never won on 1,000 new sets of cases.`
+        : `${lead} was ahead by ${points(gap())}. On new cases like these, ${other} wins ${often(wins)}.`;
+    canvas.setAttribute('aria-label', `A pile of 1,000 dots, one for each new set of cases. ${now.first} wins ${k.first}, ${now.second} wins ${k.second}, and ${k.tie} are ties.`);
   }
   function facts() {
     const p = R.luck(now);
@@ -245,7 +245,7 @@
     const what = { level: 'A tie.', close: 'Too close to call.', likely: 'Probably a real difference.', solid: 'A real difference.' }[R.verdict(now)];
     const p = Math.round(R.luck(now) * 100);
     const words = [`${what} ${now.second} got ${now.b} of ${now.n} right (${share(now.b)}%), ${now.first} got ${now.a} (${share(now.a)}%).`,
-      `In 1,000 more runs of the same test, ${now.second} won ${comma(k.second)}, ${now.first} won ${comma(k.first)} and ${comma(k.tie)} were ties.`,
+      `Over 1,000 new sets of cases like these, ${now.second} won ${comma(k.second)}, ${now.first} won ${comma(k.first)} and ${comma(k.tie)} were ties.`,
       now.a === now.b ? '' : `If they were equally good, a split at least this uneven would turn up ${p < 1 ? 'less than 1 time' : `${p} ${p === 1 ? 'time' : 'times'}`} in 100. A gap of ${points(gap())} needs about ${comma(need > 1000 ? Math.round(need / 10) * 10 : need)} cases.${now.known ? '' : ' (The number of cases where only one was right is a guess.)'}`,
       location.href].filter(Boolean).join('\n');
     try { await navigator.clipboard.writeText(words); say('Note copied.'); done(); } catch { say('Copying is blocked here. The link in your address bar holds the scores.'); }

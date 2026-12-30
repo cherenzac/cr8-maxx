@@ -3,7 +3,7 @@
     "name": "Run It Again",
     "path": "projects/run-it-again/",
     "kind": "engineer",
-    "what": "Put in two test scores. It runs the same test 1,000 more times, and shows how often the winner changes and how many cases you need.",
+    "what": "Put in two test scores. It draws 1,000 new sets of cases like yours, and shows how often the winner changes and how many cases you need.",
     "alt": "Two sailboats race above the water. Under it, orange and green dots fall into a pile, most of them on the green side",
     "also": "eval prompt a/b test score sample size significance luck noise better",
     "added": "2026-12-29"

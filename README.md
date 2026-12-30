@@ -20,7 +20,7 @@ Small tools and short lessons, for making things, learning AI and testing what y
 
 ## Projects
 
-- [Run It Again](projects/run-it-again/): put in two test scores. It runs the same test 1,000 more times, and shows how often the winner changes and how many cases you need.
+- [Run It Again](projects/run-it-again/): put in two test scores. It draws 1,000 new sets of cases like yours, and shows how often the winner changes and how many cases you need.
 - [Word of Mouth](projects/word-of-mouth/): see why some things spread and others stop, in a crowd of 400 people. It has a puzzle every day.
 - [AI Sketchbook](projects/ai-sketchbook/): learn how AI works from small moving drawings: tokens, caching, context, choosing a model and what a finished task costs.
 - [Pocket Zine](projects/pocket-zine/): type eight short notes and print one sheet of paper. Fold it and you have a small booklet to hand out.

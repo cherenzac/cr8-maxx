@@ -253,7 +253,7 @@ function wordOfMouth() {
   return p.file();
 }
 
-/** The same test, 320 more times: a dot for each run lands in the pile, and the two boats keep changing places. */
+/** 320 new sets of cases: a dot for each set lands in the pile, and the two boats keep changing places. */
 function runItAgain() {
   const test = { n: 50, a: 41, b: 43 };
   const list = rerun.runs(test, 320, 3);

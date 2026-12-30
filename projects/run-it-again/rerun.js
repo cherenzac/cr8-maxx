@@ -1,4 +1,4 @@
-/* Run It Again: plays the same two-prompt test over and over. No dependencies. Same settings in, same runs out.
+/* Run It Again: draws new sets of cases like the ones in a two-prompt test. No dependencies. Same settings in, same runs out.
    Runs in the browser (globalThis.Rerun) and in Node (require). README.md explains the sums. */
 (function (root) {
   'use strict';
@@ -33,7 +33,7 @@
   /** Cases only the first got right, and cases only the second did. */
   const split = ({ a, b, m }) => ({ onlyA: (m - (b - a)) / 2, onlyB: (m + (b - a)) / 2 });
 
-  /** Runs the test again: draws n cases from cases like the ones you had, and counts who is ahead. */
+  /** Draws n cases at random, in the shares you measured, and counts who is ahead. No model runs here. */
   function runs(raw, many = 1000, seed = 1) {
     const s = clean(raw);
     const { onlyA, onlyB } = split(s);

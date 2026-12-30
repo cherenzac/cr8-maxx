@@ -4,9 +4,9 @@ New projects come from `data/ideas.json`, which the front page shows. A nightly 
 or something better that turned up while working. Finished items leave this list and go in the changelog.
 
 - AI Sketchbook: a new lesson at least once a week, in the order of `projects/ai-sketchbook/plan.json`. Its README says how.
+- Second Judge: paste two columns of marks. Agreement, agreement beyond luck, and the cases to read first. The reader in `projects/run-it-again/rerun.js` already takes pasted marks.
 - Twin Tools, first night: paste tool names and descriptions, get the pairs that share the most words, with the shared words marked. Say on the page that words are not meaning: two tools can clash without sharing any.
 - Twin Tools, second night: rewrite one description beside the other and watch the two move apart.
-- Second Judge: paste two columns of marks. Agreement, agreement beyond luck, and the cases to read first. The reader in `projects/run-it-again/rerun.js` already takes pasted marks.
 - January 1: the five checks from the style guide on every page, instead of a new project.
 - Agent Walkthrough, first night: one job, like booking a trip, shown step by step from `data/`, with a stop at each point where a person decides.
 - Agent Walkthrough, second night: choose a different answer at each stop and see what the agent does next.

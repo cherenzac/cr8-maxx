@@ -1,17 +1,5 @@
 [
   {
-    "name": "Twin Tools",
-    "room": "engineers",
-    "what": "Paste the names and descriptions of your agent's tools. It shows which two look alike, and the words that make them look alike.",
-    "who": "The person adding a tool, before it ships.",
-    "why": "An agent chooses a tool by its name and description. In one count of 378 tool providers, about one in four had two tools whose words nearly match.",
-    "source": [
-      "Count by theopslog",
-      "https://dev.to/theopslog/nearly-half-of-mcp-servers-expose-tools-an-agent-could-plausibly-confuse-30om"
-    ],
-    "state": "next"
-  },
-  {
     "name": "Second Judge",
     "room": "engineers",
     "what": "Paste your own pass or fail marks beside the ones an AI judge gave. You get how often the two agree beyond luck, and the cases to read first.",
@@ -20,6 +8,18 @@
     "source": [
       "Paper",
       "https://arxiv.org/abs/2606.19544"
+    ],
+    "state": "next"
+  },
+  {
+    "name": "Twin Tools",
+    "room": "engineers",
+    "what": "Paste the names and descriptions of your agent's tools. It shows which two look alike, and the words that make them look alike.",
+    "who": "The person adding a tool, before it ships.",
+    "why": "An agent chooses a tool by its name and description. In one count of 378 tool providers, about one in four had two tools whose words nearly match.",
+    "source": [
+      "Count by theopslog",
+      "https://dev.to/theopslog/nearly-half-of-mcp-servers-expose-tools-an-agent-could-plausibly-confuse-30om"
     ],
     "state": "idea"
   },

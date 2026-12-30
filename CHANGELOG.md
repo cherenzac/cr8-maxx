@@ -4,7 +4,8 @@ Newest first. One entry per night of work, with only what actually changed.
 
 ## 2026-12-29
 
-- Added Run It Again, the first tool for people who build with AI: put in two test scores, and it runs the same test 1,000 more times to show how often the winner changes.
+- Added Run It Again, the first tool for people who build with AI: put in two test scores, and it draws 1,000 new sets of cases like yours to show how often the winner changes.
+- Corrected how Run It Again describes itself: it draws new cases, it does not run your model again. The page now says a model may answer the same case differently next time, which it does not measure.
 - Type a word on the front page and it comes up out of the sea in giant letters. The office turns it into a poster, a postcard, a title card and a trail sign, and each one opens in its own project.
 - A link can carry your word, so a friend sees it rise.
 - The site has four rooms: Build AI, Learn, Make and Every day. Each has its own page, and every project is in one of them.

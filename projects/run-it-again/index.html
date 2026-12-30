@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; base-uri 'none'; form-action 'none'">
 <title>Run It Again: is the new prompt really better?</title>
-<meta name="description" content="Put in two test scores. It runs the same test 1,000 more times and shows how often the winner changes, and how many cases you need.">
+<meta name="description" content="Put in two test scores. It draws 1,000 new sets of cases like yours, and shows how often the winner changes and how many cases you need.">
 <meta property="og:title" content="Run It Again: is the new prompt really better?">
-<meta property="og:description" content="Two test scores in. The same test, 1,000 more times, out.">
+<meta property="og:description" content="Put in two test scores. See how often the winner changes over 1,000 new sets of cases.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://cherenzac.github.io/cr8-maxx/projects/run-it-again/">
 <meta property="og:image" content="https://cherenzac.github.io/cr8-maxx/projects/run-it-again/share.png">
@@ -33,10 +33,10 @@
   <div class="wrap bench">
     <div class="intro">
       <h1>Run It Again</h1>
-      <p>Your new prompt scored higher. Put in both scores, and see how often it still wins when the same test runs 1,000 more times.</p>
+      <p>Your new prompt scored higher. Put in both scores, and see how often it still wins on 1,000 new sets of cases like yours.</p>
     </div>
     <div class="result">
-      <div class="sheet" id="sheet"><canvas id="race" width="1200" height="800" role="img" aria-label="Two sailboats race once for each run of the test. Each run drops a dot into a pile."></canvas></div>
+      <div class="sheet" id="sheet"><canvas id="race" width="1200" height="800" role="img" aria-label="Two sailboats race once for each new set of cases. Each set drops a dot into a pile."></canvas></div>
       <p class="answer" id="answer" role="status"></p>
       <div class="actions">
         <button class="button" type="button" id="again">Run it again</button>
@@ -80,8 +80,9 @@
     <div class="head"><h2>What this can't tell you</h2></div>
     <div class="say">
       <p>It takes your cases as a fair sample of real work. If they are all easy ones, more of them won't help.</p>
+      <p>A model can answer the same case differently next time, and this page doesn't measure that. To see it, run your own test twice and count the marks that change.</p>
       <p>Each case counts as right or wrong. For marks from 1 to 5, or several answers to one question, use the method in <a href="https://anthropic.com/research/statistical-approach-to-model-evals">Anthropic's paper on test scores</a>, which this page draws on.</p>
-      <p>When only two or three cases differ, the 1,000 runs look surer than they should. Go by "Could it be luck?" then.</p>
+      <p>When only two or three cases differ, the 1,000 sets look surer than they should. Go by "Could it be luck?" then.</p>
       <p>The sums are written out in <a href="https://github.com/cherenzac/cr8-maxx/tree/main/projects/run-it-again#the-sums">the notes for this project</a>.</p>
     </div>
   </section>
