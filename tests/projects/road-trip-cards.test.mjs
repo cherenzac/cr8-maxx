@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
-import { contrast } from '../scripts/lib/colors.mjs';
-const cards = createRequire(import.meta.url)('../projects/road-trip-cards/postcard.js');
+import { contrast } from '../../scripts/lib/colors.mjs';
+const cards = createRequire(import.meta.url)('../../projects/road-trip-cards/postcard.js');
 const CARD = {
   place: 'Lake & Pine #2',
   above: 'Hello from',

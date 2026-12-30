@@ -4,7 +4,7 @@ Your new prompt scored higher. Put in both scores, and see how often it still wi
 
 - `rerun.js` does the sums. The same scores always give the same sets. It works in the browser and in Node.
 - `page.js` and `page.css` run the page: the race, the pile of dots and the words under it.
-- `cover.svg` and `play.svg` are written by the build, from `scripts/plays.mjs`.
+- `cover.svg` and `play.svg` are written by the build, from `scripts/drawings/plays.mjs`.
 
 Scores and names travel in the link. Pasted results stay in the browser and never go in the link.
 

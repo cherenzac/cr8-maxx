@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
-const shop = createRequire(import.meta.url)('../projects/sign-shop/sign.js');
+const shop = createRequire(import.meta.url)('../../projects/sign-shop/sign.js');
 
 const SIGN = {
   shape: 'planks',

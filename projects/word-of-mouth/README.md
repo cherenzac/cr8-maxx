@@ -5,7 +5,7 @@ See why some things spread and others stop. A crowd of 400 people, two sliders, 
 - `crowd.js` is the engine. The same settings always tell the same story. It runs in the browser and in Node.
 - `page.js` and `page.css` run the page: the crowd on the canvas, the steps beside it, the puzzle.
 - `ways.mjs` holds the seven ways things spread, the twelve stories with their sources, and a small drawing for each. The build puts them on the page.
-- `cover.svg` and `play.svg` are written by the build, from `scripts/plays.mjs`.
+- `cover.svg` and `play.svg` are written by the build, from `scripts/drawings/plays.mjs`.
 
 ## How the crowd works
 

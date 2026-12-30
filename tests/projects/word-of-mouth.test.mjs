@@ -1,9 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
-import { stories, waysHtml } from '../projects/word-of-mouth/ways.mjs';
+import { stories, waysHtml } from '../../projects/word-of-mouth/ways.mjs';
 const { crowd, spread, brings, puzzle, close, share, squares, TRIES } = createRequire(import.meta.url)(
-  '../projects/word-of-mouth/crowd.js',
+  '../../projects/word-of-mouth/crowd.js',
 );
 const people = crowd('town');
 const seeds = Array.from({ length: 40 }, (_, i) => `s${i}`);

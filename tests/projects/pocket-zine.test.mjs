@@ -1,10 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
-import { contrast } from '../scripts/lib/colors.mjs';
+import { contrast } from '../../scripts/lib/colors.mjs';
 const require = createRequire(import.meta.url);
-const zine = require('../projects/pocket-zine/zine.js');
-const press = require('../projects/night-press/press.js');
+const zine = require('../../projects/pocket-zine/zine.js');
+const press = require('../../projects/night-press/press.js');
 
 test('every paper, look, pattern and ink pair draws, with sound numbers', () => {
   for (const paper of Object.keys(zine.PAPERS))

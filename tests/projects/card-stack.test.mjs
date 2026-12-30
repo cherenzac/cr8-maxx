@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
-const S = createRequire(import.meta.url)('../projects/card-stack/stack.js');
+const S = createRequire(import.meta.url)('../../projects/card-stack/stack.js');
 const DAY = '2026-12-28';
 const texts = Array.from({ length: 23 }, (_, i) => `note ${i + 1}`);
 const full = () => S.add(S.empty(), texts, DAY).stack;

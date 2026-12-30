@@ -5,7 +5,7 @@ An AI marks your tests. Paste your own marks beside its marks, and see how much 
 - `judge.js` does the sums and reads pasted marks. It works in the browser and in Node.
 - `scene.js` draws the pole, the tide and the pelican. The page and the cover share it.
 - `page.js` and `page.css` run the page.
-- `cover.svg` and `play.svg` are written by the build, from `scripts/plays.mjs`.
+- `cover.svg` and `play.svg` are written by the build, from `scripts/drawings/plays.mjs`.
 
 The four counts travel in the link. Pasted cases stay in the browser and never go in the link. The answers listed in the examples are made up.
 

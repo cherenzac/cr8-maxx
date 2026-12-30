@@ -2,7 +2,7 @@
 
 Type the name of a place and get a postcard of it, 6 by 4 inches. Pick the scenery, the time of day and what is on the road.
 
-- `postcard.js` turns settings into an SVG. The place name seeds the drawing, so the same name always gives the same hills. It draws letters with the outlines in `../sign-shop/letters.js`.
+- `postcard.js` turns settings into an SVG. The place name seeds the drawing, so the same name always gives the same hills. It draws letters with the outlines in `../../assets/lettering/`.
 - `page.js` runs the page. The whole card travels in the link after the `#`, and nothing is sent anywhere.
 - `cover.svg` is the picture on the front page.
 

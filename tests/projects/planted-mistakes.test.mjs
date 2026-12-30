@@ -2,8 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
 const load = createRequire(import.meta.url);
-const P = load('../projects/planted-mistakes/plant.js');
-const S = load('../projects/planted-mistakes/scene.js');
+const P = load('../../projects/planted-mistakes/plant.js');
+const S = load('../../projects/planted-mistakes/scene.js');
 const SHOP =
   "Yes, you can return the headphones. You have 30 days from delivery, and the refund usually takes 5 business days to reach your card. If the box has been opened, we take off a $12 restocking fee. Earbuds can't be returned once the seal is broken. Start the return in Orders, print the label, then drop the box at any parcel counter.";
 const get = (answer, key) => P.plant(answer).copies.find((c) => c.key === key);

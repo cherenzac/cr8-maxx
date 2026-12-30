@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
 import { createHash } from 'node:crypto';
-const press = createRequire(import.meta.url)('../projects/night-press/press.js');
+const press = createRequire(import.meta.url)('../../projects/night-press/press.js');
 
 test('the same settings always give the same print', () => {
   const s = { word: 'harbor', pattern: 'turns', inks: 'swim', detail: 5 };

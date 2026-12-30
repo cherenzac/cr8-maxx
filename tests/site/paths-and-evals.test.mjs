@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { door } from '../scripts/drawings/doors.mjs';
-import { read } from '../scripts/lib/files.mjs';
-import { evals, find, groups, ideas, projects } from '../scripts/lib/site.mjs';
+import { door } from '../../scripts/drawings/doors.mjs';
+import { read } from '../../scripts/lib/files.mjs';
+import { evals, find, groups, ideas, projects } from '../../scripts/lib/site.mjs';
 
 const shown = (g) => g.skills.flatMap((k) => k.show);
 

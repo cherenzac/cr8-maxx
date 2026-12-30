@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
-const quilts = createRequire(import.meta.url)('../projects/quilt-blocks/quilt.js');
+const quilts = createRequire(import.meta.url)('../../projects/quilt-blocks/quilt.js');
 const { BLOCKS, LAYOUTS, PALETTES } = quilts;
 const every = (fn) => {
   for (const block of Object.values(BLOCKS))

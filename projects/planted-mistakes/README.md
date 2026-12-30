@@ -5,7 +5,7 @@ Paste one good answer. It makes copies of it with one mistake in each. Give them
 - `plant.js` breaks the answer, writes the test, reads the marks and counts. It works in the browser and in Node.
 - `scene.js` draws the beach, the crabs and the shells. The page and the cover share it. The pelican comes from Second Judge.
 - `page.js` and `page.css` run the page.
-- `cover.svg` and `play.svg` are written by the build, from `scripts/plays.mjs`.
+- `cover.svg` and `play.svg` are written by the build, from `scripts/drawings/plays.mjs`.
 
 The answer, the marks and the ticks stay in this browser's own storage until you pick an example. They never go in a link. The examples and the judge that marks them are made up.
 

@@ -3,10 +3,10 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
-import { doodle } from '../scripts/drawings/doodles.mjs';
-const root = fileURLToPath(new URL('..', import.meta.url));
+import { doodle } from '../../scripts/drawings/doodles.mjs';
+const root = fileURLToPath(new URL('../..', import.meta.url));
 const json = (path) => JSON.parse(readFileSync(root + path, 'utf8'));
-const { made, tidy, LONGEST } = createRequire(import.meta.url)('../assets/home/made.js');
+const { made, tidy, LONGEST } = createRequire(import.meta.url)('../../assets/home/made.js');
 const rooms = json('data/rooms.json');
 
 test('every project and every idea is in exactly one room', () => {
@@ -59,7 +59,7 @@ test('every drawing for an idea is sound', () => {
   for (const i of json('data/ideas.json')) assert.doesNotMatch(doodle(i.name), /NaN|undefined/, i.name);
 });
 test('each word does one thing outside, and any other word flies by behind a plane', () => {
-  const { read, WORDS, ACTS, PICTURES } = createRequire(import.meta.url)('../assets/home/scenery.js');
+  const { read, WORDS, ACTS, PICTURES } = createRequire(import.meta.url)('../../assets/home/scenery.js');
   const does = (word) => {
     const one = read(word);
     return one.picture || one.act;

@@ -167,7 +167,6 @@
 /* the open book (assets/home/book.js). Wide: the page turns over the spine. Narrow: it flips over the top, like a notepad. */
 .book.open{position:relative;display:grid;grid-template-columns:1fr 1fr;height:clamp(20rem,31vw,26rem);perspective:2200px;filter:drop-shadow(0 22px 22px rgba(9,40,66,.28))}
 .book.open::before{content:"";position:absolute;inset:-9px -12px -12px;border-radius:14px;background:var(--deep-water)}
-.leafs{position:relative}
 .sheetlet{position:relative;overflow:hidden;background:#fffdf6;color:#1d1f26;padding:clamp(1.1rem,2.2vw,2rem);display:grid;align-content:center;gap:.7rem;--focus:#0b6fb5}
 .sheetlet.pic{border-radius:8px 0 0 8px;padding:clamp(.8rem,1.6vw,1.4rem)}
 .sheetlet.say{border-radius:0 8px 8px 0}

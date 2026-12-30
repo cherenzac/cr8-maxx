@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
-const R = createRequire(import.meta.url)('../projects/run-it-again/rerun.js');
+const R = createRequire(import.meta.url)('../../projects/run-it-again/rerun.js');
 
 test('the same scores give the same runs, and the shares match the scores', () => {
   const s = { n: 50, a: 41, b: 43 };

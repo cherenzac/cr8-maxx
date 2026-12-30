@@ -4,7 +4,7 @@ import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-const root = fileURLToPath(new URL('..', import.meta.url));
+const root = fileURLToPath(new URL('../..', import.meta.url));
 
 test('every page matches the data files', () => {
   execFileSync(process.execPath, [join(root, 'scripts/build.mjs'), '--check']);
@@ -71,7 +71,7 @@ test('an idea is not also a project', () => {
 });
 
 test('the office draws with sound numbers in every hour', async () => {
-  const { office } = await import('../scripts/drawings/scene.mjs');
+  const { office } = await import('../../scripts/drawings/scene.mjs');
   assert.doesNotMatch(office(), /NaN|undefined|Infinity/);
   const css = readFileSync(join(root, 'assets/home/office.css'), 'utf8');
   const named = new Set([...css.matchAll(/(--[a-z-]+):/g)].map((m) => m[1]));
@@ -97,7 +97,7 @@ test('every asset is a real file with a picture and a changelog date', () => {
 });
 
 test('text can be read in light and dark', async () => {
-  const { contrast, tokens } = await import('../scripts/lib/colors.mjs');
+  const { contrast, tokens } = await import('../../scripts/lib/colors.mjs');
   const { light, dark } = tokens(readFileSync(join(root, 'assets/shared/site.css'), 'utf8'));
   const pairs = [
     ['--ink', '--ground'],

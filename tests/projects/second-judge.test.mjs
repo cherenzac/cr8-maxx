@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
-const J = createRequire(import.meta.url)('../projects/second-judge/judge.js');
+const J = createRequire(import.meta.url)('../../projects/second-judge/judge.js');
 const near = (a, b, by = 0.0006) => assert.ok(Math.abs(a - b) <= by, `${a} is not ${b}`);
 
 test('agreement, luck and kappa match worked examples from elsewhere', () => {

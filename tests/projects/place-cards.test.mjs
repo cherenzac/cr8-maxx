@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
-const cards = createRequire(import.meta.url)('../projects/place-cards/cards.js');
+const cards = createRequire(import.meta.url)('../../projects/place-cards/cards.js');
 
 const CARD = { place: 'Café & desk', quiet: 5, steps: ['Fill a glass, slowly', '50% done? Stop #1', 'Lights off'] };
 
