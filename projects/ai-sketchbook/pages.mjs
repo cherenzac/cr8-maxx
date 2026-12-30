@@ -2,6 +2,7 @@
 // scripts/build.mjs calls this. Do not edit the lesson pages themselves.
 import { readFileSync, existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
+import { dayAndYear, escape } from '../../scripts/lib/html.mjs';
 import { Sketch, INK, NIGHT, W, H, list, wide } from './kit.mjs';
 import course from './course.mjs';
 import hero from './hero.mjs';
@@ -9,15 +10,6 @@ import hero from './hero.mjs';
 const here = fileURLToPath(new URL('.', import.meta.url));
 const FOLDER = 'projects/ai-sketchbook/';
 const SITE = `https://cherenzac.github.io/cr8-maxx/${FOLDER}`;
-const escape = (text) =>
-  String(text).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-const day = (iso) =>
-  new Date(`${iso}T12:00:00Z`).toLocaleDateString('en-US', {
-    month: 'long',
-    day: 'numeric',
-    year: 'numeric',
-    timeZone: 'UTC',
-  });
 const id = (word) => word.toLowerCase().replace(/[^a-z0-9]+/g, '-');
 
 export const plan = JSON.parse(readFileSync(`${here}plan.json`, 'utf8'));
@@ -147,7 +139,7 @@ function lessonPage(lesson, i, frame) {
   </section>
   <section><h2>Where this comes from</h2>
     <ul class="sources">${lesson.sources.map(([name, url]) => `<li>` + `<a href="${escape(url)}" rel="noopener">` + escape(name) + `</a></li>`).join('')}</ul>
-    <p class="soft">Added ${day(lesson.added)}. Prices and products change, so check a number at its source before you rely on it.</p>
+    <p class="soft">Added ${dayAndYear(lesson.added)}. Prices and products change, so check a number at its source before you rely on it.</p>
   </section>
 </div>
 <nav class="wrap onward" aria-label="Lessons">

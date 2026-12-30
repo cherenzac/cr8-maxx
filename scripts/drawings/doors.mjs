@@ -1,10 +1,8 @@
 // The three doors on the Pick your path page and the front page. Behind each one: a boat being built, a boat waiting to leave, and the boats already at sea.
 // 600 by 720. The parts that move have a class, and assets/pages/path.css moves them.
-import { createRequire } from 'node:module';
-import { fileURLToPath } from 'node:url';
-const { bird } = createRequire(import.meta.url)(
-  fileURLToPath(new URL('../projects/second-judge/scene.js', import.meta.url)),
-);
+import { load } from '../lib/files.mjs';
+
+const { bird } = load('projects/second-judge/scene.js');
 const r = (x, y, w, h, f, more = '') => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" ${more}/>`;
 const c = (x, y, q, f, more = '') => `<circle cx="${x}" cy="${y}" r="${q}" fill="${f}" ${more}/>`;
 const p = (d, f, more = '') => `<path d="${d}" fill="${f}" ${more}/>`;

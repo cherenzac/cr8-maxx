@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
-import { contrast } from '../scripts/colors.mjs';
+import { contrast } from '../scripts/lib/colors.mjs';
 const require = createRequire(import.meta.url);
 const zine = require('../projects/pocket-zine/zine.js');
 const press = require('../projects/night-press/press.js');

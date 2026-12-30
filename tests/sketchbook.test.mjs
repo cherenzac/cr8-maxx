@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 import course from '../projects/ai-sketchbook/course.mjs';
 import { lessons, plan } from '../projects/ai-sketchbook/pages.mjs';
 import { INK, NIGHT } from '../projects/ai-sketchbook/kit.mjs';
-import { contrast } from '../scripts/colors.mjs';
+import { contrast } from '../scripts/lib/colors.mjs';
 const here = fileURLToPath(new URL('../projects/ai-sketchbook/', import.meta.url));
 const sums = createRequire(import.meta.url)('../projects/ai-sketchbook/sums.js');
 const near = (a, b, by = 1e-6) => assert.ok(Math.abs(a - b) <= by, `${a} is not ${b}`);

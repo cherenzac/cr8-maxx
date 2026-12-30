@@ -1,12 +1,9 @@
 // Draws the glass office on the front page. Same input, same drawing.
 // Every color is a CSS variable from the hour tables in assets/home/office.css,
 // so one drawing serves morning, day, sunset and night.
-import { createRequire } from 'node:module';
-import { fileURLToPath } from 'node:url';
+import { load } from '../lib/files.mjs';
 
-const press = createRequire(import.meta.url)(
-  fileURLToPath(new URL('../projects/night-press/press.js', import.meta.url)),
-);
+const press = load('projects/night-press/press.js');
 export const W = 1600;
 export const H = 720;
 const ROOF = 64; // underside of the roof ends here

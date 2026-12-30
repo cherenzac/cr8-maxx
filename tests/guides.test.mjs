@@ -1,17 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
-import { fileURLToPath } from 'node:url';
-import { finder } from '../scripts/guides.mjs';
-import { door } from '../scripts/doors.mjs';
-import { lessons } from '../projects/ai-sketchbook/pages.mjs';
-const root = fileURLToPath(new URL('..', import.meta.url));
-const read = (path) => readFileSync(root + path, 'utf8');
-const json = (path) => JSON.parse(read(path));
-const [projects, ideas, groups, evals] = ['projects', 'ideas', 'groups', 'evals'].map((name) =>
-  json(`data/${name}.json`),
-);
-const find = finder({ projects, ideas, parts: [{ lessons }], hasPlay: () => false, groups });
+import { door } from '../scripts/drawings/doors.mjs';
+import { read } from '../scripts/lib/files.mjs';
+import { evals, find, groups, ideas, projects } from '../scripts/lib/site.mjs';
 
 const shown = (g) => g.skills.flatMap((k) => k.show);
 

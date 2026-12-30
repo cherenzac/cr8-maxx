@@ -1,10 +1,9 @@
 // Draws play.svg for each project: a few seconds that show what a person puts in and what comes out.
 // It is one SVG file with its own motion, so a page can play it with an <img> and no script. It plays once and stops on the result.
 // The front page swaps a cover for its play when the card is on the screen. A project without one keeps its cover.
-import { createRequire } from 'node:module';
-import { fileURLToPath } from 'node:url';
-import { INK, NIGHT, Sketch } from '../projects/ai-sketchbook/kit.mjs';
-const load = (path) => createRequire(import.meta.url)(fileURLToPath(new URL(`../${path}`, import.meta.url)));
+import { INK, NIGHT, Sketch } from '../../projects/ai-sketchbook/kit.mjs';
+import { load } from '../lib/files.mjs';
+
 const press = load('projects/night-press/press.js');
 const { letters, measure } = load('assets/lettering/lettering.js');
 const signs = load('projects/sign-shop/sign.js');
