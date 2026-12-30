@@ -1,6 +1,6 @@
 .roof .title{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:.7rem clamp(1.5rem,4vw,3.5rem);align-items:end;padding-block:clamp(.2rem,1vw,.8rem) clamp(.9rem,1.8vw,1.4rem)}
 .title h1{font-size:clamp(2.2rem,4.5vw,4.1rem);line-height:.98;letter-spacing:-.03em;font-weight:800}
-/* the word: what you type here stands in the sea */
+/* the word: what you type here changes one small thing in the view outside */
 .say-it{display:grid;gap:.4rem}
 .say-it label{font-size:1.15rem}
 .say-it .line{display:flex;gap:.6rem}
@@ -38,16 +38,11 @@
 @keyframes sway{from{transform:rotate(-.9deg)}to{transform:rotate(1.1deg)}}
 @keyframes drift{from{transform:translateX(-46px)}to{transform:translateX(64px)}}
 
-/* the four things the office made: each lands with a hop when the word changes */
-.thing{transform-box:fill-box;transform-origin:50% 100%}
-.office .frame .thing{transition:transform .45s var(--spring)}
-.office .frame:hover .thing{transform:scale(1.05)}
-@media (prefers-reduced-motion:no-preference){.thing.new{animation:land .75s var(--spring)}}
-@keyframes land{0%{transform:translateY(-34px) rotate(-5deg) scale(.9)}100%{transform:none}}
-.office.on-letter{cursor:pointer}
+.office .frame .thing{transform-box:fill-box;transform-origin:50% 100%;transition:transform .45s var(--spring)}
+.office .frame:hover .thing{transform:scale(1.03)}
 .link{border:0;background:none;color:inherit;font:inherit;font-weight:700;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em;min-height:44px;padding:0;cursor:pointer}
 .took{display:grid;gap:.2rem;align-content:center}
-.took p{font-weight:700;font-size:1.15rem}
+.took p:first-child{font-weight:700;font-size:1.15rem;min-height:1.55em}
 .four{display:flex;flex-wrap:wrap;gap:0 1.3rem}
 .four a{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
 .when{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0 1rem}

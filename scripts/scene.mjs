@@ -187,10 +187,10 @@ function room(frames, live = false) {
   for (const x of [-154, 10, 174]) out += star(x, 0, 84);
   out += '</g>';
 
-  // On the front page a word turns into four things: a sign outside, two pictures on the cabinet and one on the screen.
+  // The front page keeps four things made here: a sign outside, two pictures on the cabinet and one on the screen.
   const make = live ? Object.fromEntries(frames.map((f) => [f.make, f])) : {};
   const thing = (f, x, y, w, h, fit = 'xMidYMid slice') => `<g class="thing" id="made-${f.make}"><image href="${esc(f.cover)}" x="${n(x)}" y="${n(y)}" width="${n(w)}" height="${n(h)}" preserveAspectRatio="${fit}"/></g>`;
-  if (make.sign) out += `<a href="${esc(make.sign.href)}" class="frame"><title>${esc(make.sign.name)}</title>${box(1190, 470, 13, 118, '#5a3322')}${box(1190, 470, 4, 118, '#7a4d33')}${thing(make.sign, 1071, 396, 252, 108, 'xMidYMid meet')}</a>`;
+  if (make.sign) out += `<a href="${esc(make.sign.href)}" class="frame"><title>${esc(make.sign.name)}</title>${box(1207, 486, 8, 100, '#5a3322')}${thing(make.sign, 1147, 452, 134, 58, 'xMidYMid meet')}</a>`;
 
   // steel and glass
   const steel = v('steel');
@@ -295,9 +295,10 @@ export function officeLayers({ frames = [], label = LABEL } = {}) {
   const layer = (name, body, more = ' aria-hidden="true"') => `<svg class="layer ${name}" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMax slice"${more}>${body}</svg>`;
   const [back, sun] = sky();
   const moon = `<g class="moon" style="opacity:0"><circle r="44" fill="${v('sun')}"/><circle cx="-13" cy="-10" r="9" fill="${v('sky-low')}" opacity=".16"/><circle cx="14" cy="6" r="12" fill="${v('sky-low')}" opacity=".14"/><circle cx="-6" cy="20" r="6" fill="${v('sky-low')}" opacity=".16"/></g>`;
+  const smile = `<g class="smile" style="opacity:0">${line('M-25 -7q7 -9 14 0M11 -7q7 -9 14 0M-22 12q22 24 44 0', '#a8622c', 4.5)}<circle cx="-34" cy="9" r="7" fill="#f0955f" opacity=".5"/><circle cx="34" cy="9" r="7" fill="#f0955f" opacity=".5"/></g>`;
   const steam = `<g class="steam">${line('M1240 508q-7 -9 0 -18t0 -18M1255 508q-7 -9 0 -18t0 -18', v('cloud'), 3)}</g>`;
   return [
-    layer('sky', back + sun + moon + CLOUDS.map((c, i) => `<g class="cloud c${i}">${cloud(...c)}</g>`).join('')),
+    layer('sky', back + sun + moon + smile + CLOUDS.map((c, i) => `<g class="cloud c${i}">${cloud(...c)}</g>`).join('')),
     layer('hills', far() + sea()),
     '<canvas class="layer water" id="water" aria-hidden="true"></canvas>',
     layer('shore', near() + terrace() + `<g class="sway a">${palm(410, FLOOR + 6, 330, -96, 0.94)}</g><g class="sway b">${palm(1110, FLOOR + 6, 236, 62, 0.72)}</g>` + planting()),

@@ -4,6 +4,7 @@ Newest first. One entry per night of work, with only what actually changed.
 
 ## 2026-12-30
 
+- The word you type on the front page is calmer now. It changes one small thing outside: an apple shows up in the clouds, a runner crosses the water, the sun smiles, and any other word goes by behind a small plane. The office and its screen stay still.
 - Added Planted Mistakes, for anyone who lets an AI mark answers: paste one good answer, get copies with one mistake in each, and see which mistakes your AI judge never notices.
 - A page for evals puts five jobs in order, from finding what goes wrong to keeping watch, with the tools you can use now and the ones not built yet.
 - Pick your path: three doors for people who already work with AI. Say if you build it, ship it or answer for it, then pick the skill you need, and you get the projects that fit.

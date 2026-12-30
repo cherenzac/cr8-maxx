@@ -98,7 +98,9 @@ The gray words are the box's placeholder, so nobody can mistake them for an answ
 
 ## The word on the front page
 
-`assets/word.js` moves the letters and `assets/made.js` turns a word into four sets of settings, one each for Night Press, Road Trip Cards, Title Cards and Sign Shop. A link like `#word=hello` opens the page with that word.
+A word changes one small thing in the view outside, and nothing in the office. `assets/scenery.js` has the list of words (`WORDS`), the pictures and the things that move. Any other word crosses the sky behind a small plane. `assets/word.js` reads the box, and `assets/made.js` sets up the links to Night Press, Road Trip Cards, Title Cards and Sign Shop. A link like `#word=hello` opens the page with that word.
+
+To add a word, put it in a line of `WORDS`. A new picture is a list of colors and SVG paths, about 100 units tall. Keep it quiet: one thing at a time, then the view rests.
 
 ## Rules
 

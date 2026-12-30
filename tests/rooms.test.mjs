@@ -45,3 +45,13 @@ test('any word makes four drawings with sound numbers and links that open', () =
 test('every drawing for an idea is sound', () => {
   for (const i of json('data/ideas.json')) assert.doesNotMatch(doodle(i.name), /NaN|undefined/, i.name);
 });
+test('each word does one thing outside, and any other word flies by behind a plane', () => {
+  const { read, WORDS, ACTS, PICTURES } = createRequire(import.meta.url)('../assets/scenery.js');
+  const does = (word) => { const one = read(word); return one.picture || one.act; };
+  for (const [word, what] of Object.entries({ apple: 'apple', 'Two apples': 'apple', 'go run': 'runner', running: 'runner', happiness: 'smile', aloha: 'plane', 'ship it': 'boat', cherries: 'cherry', 'good dog': 'walker', leaves: 'leaf', 日本: 'plane', constructor: 'plane' })) assert.equal(does(word), what, word);
+  for (const line of WORDS) {
+    assert.ok(ACTS[line.act], line.act);
+    if (line.act === 'picture') assert.ok(PICTURES[line.picture], line.picture);
+    for (const word of line.list) assert.ok(read(word).say, word);
+  }
+});

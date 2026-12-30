@@ -37,12 +37,17 @@ const groups = json('data/groups.json');
 const evals = json('data/evals.json');
 const roomOf = (p) => rooms.find((r) => r.kinds.includes(p.kind));
 
-// ---- the office: a word becomes four things. The page draws new ones, and these are the first. ----
+// ---- the office: three things made here stand in it, and they stay the same whatever someone types. ----
 const PRESS = 'projects/night-press/';
 const { made } = createRequire(import.meta.url)(root + 'assets/made.js');
 const firstWord = made('aloha');
-const PLACES = { poster: { w: 132, h: 176, x: 734 }, postcard: { w: 222, h: 148, x: 962 }, title: {}, sign: {} };
-const frames = Object.entries(PLACES).map(([make, place]) => ({ ...place, make, name: `Open this ${firstWord[make].name}`, href: firstWord[make].href, cover: `assets/pictures/made-${make}.svg` }));
+const roads = createRequire(import.meta.url)(root + 'projects/road-trip-cards/postcard.js');
+const view = { place: 'Kailua', above: '', below: '', look: 'view', scene: 'coast', hour: 'morning', turn: 3 };
+const frames = [
+  { make: 'poster', w: 111, h: 148, x: 744, ...firstWord.poster },
+  { make: 'postcard', w: 222, h: 148, x: 962, name: 'postcard', svg: () => roads.render(view), href: `projects/road-trip-cards/${roads.toHash(view)}` },
+  { make: 'sign', ...made('beach').sign },
+].map((f) => ({ ...f, name: `Open this ${f.name}`, cover: `assets/pictures/made-${f.make}.svg` }));
 
 // ---- the projects: each cover can play a few seconds of what the project does ----
 const hasPlay = (path) => plays[path.split('/')[1]] || existsSync(`${root}${path}play.svg`);
@@ -172,7 +177,7 @@ const drawn = Object.fromEntries(Object.entries(plays).map(([name, draw]) => [na
 const nightly = roomPages({ escape, rooms, projects, ideas, questions, assets, insights, nights, day, hasPlay, groups, evals, parts: course.map((part) => ({ ...part, lessons: part.lessons.map((slug) => lessons.find((l) => l.slug === slug)) })) }, frame);
 const files = {
   ...nightly,
-  ...Object.fromEntries(Object.entries(firstWord).map(([make, item]) => [`assets/pictures/made-${make}.svg`, `${item.svg()}\n`])),
+  ...Object.fromEntries(frames.map((f) => [f.cover, `${f.svg()}\n`])),
   'assets/light.js': `/* Written by scripts/build.mjs from assets/office.css. */\nglobalThis.OfficeLight = ${JSON.stringify(lights)};\n`,
   ...Object.fromEntries(Object.entries(drawn).map(([name, svg]) => [`projects/${name}/play.svg`, svg])),
   'projects/word-of-mouth/cover.svg': still(drawn['word-of-mouth']),
