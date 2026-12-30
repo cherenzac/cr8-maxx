@@ -1,7 +1,7 @@
 (function () {
   'use strict';
   const shop = globalThis.SignShop;
-  const $ = (id) => document.getElementById(id);
+  const { $, make, say, choices, chip, fileName, start } = globalThis.Tool;
   const form = $('controls');
   const START = {
     lines: [
@@ -11,36 +11,20 @@
     ],
   };
 
-  const swatch = { wood: (item) => item.face, paint: (item) => item.color };
-  for (const [name, table] of Object.entries({
-    shape: shop.SHAPES,
-    wood: shop.WOODS,
-    paint: shop.PAINTS,
-    place: shop.PLACES,
-  })) {
-    for (const [key, item] of Object.entries(table)) {
-      const label = document.createElement('label');
-      const text = document.createElement('span');
-      if (swatch[name]) {
-        const chip = document.createElement('i');
-        chip.style.background = swatch[name](item);
-        text.append(chip);
-      }
-      text.append(item.name);
-      label.append(Object.assign(document.createElement('input'), { type: 'radio', name, value: key }), text);
-      $(name).append(label);
-    }
-  }
+  choices('shape', shop.SHAPES);
+  choices('wood', shop.WOODS, { draw: (wood) => chip(wood.face) });
+  choices('paint', shop.PAINTS, { draw: (paint) => chip(paint.color) });
+  choices('place', shop.PLACES);
 
   function addLine(line, i) {
-    const li = document.createElement('li');
-    const text = Object.assign(document.createElement('input'), { type: 'text', maxLength: 32, value: line.text });
+    const li = make('li');
+    const text = make('input', { type: 'text', maxLength: 32, value: line.text });
     if (i === 0) text.dataset.gray = 'Demo day|Lunch|Quiet room';
-    const far = Object.assign(document.createElement('input'), { type: 'text', maxLength: 8, value: line.far });
-    const arrow = document.createElement('select');
+    const far = make('input', { type: 'text', maxLength: 8, value: line.far });
+    const arrow = make('select');
     for (const [key, name] of Object.entries(shop.ARROWS)) arrow.add(new Option(name, key));
     arrow.value = line.arrow;
-    const remove = Object.assign(document.createElement('button'), { type: 'button', textContent: '×' });
+    const remove = make('button', { type: 'button', textContent: '×' });
     remove.addEventListener('click', () => {
       const next = li.nextElementSibling || li.previousElementSibling;
       li.remove();
@@ -48,11 +32,7 @@
       show();
       (next ? next.querySelector('input') : $('add')).focus();
     });
-    const named = (word, box) => {
-      const label = document.createElement('label');
-      label.append(Object.assign(document.createElement('span'), { textContent: word }), box);
-      return label;
-    };
+    const named = (word, box) => make('label', {}, make('span', { textContent: word }), box);
     li.append(named('Words', text), named('Distance', far), named('Arrow', arrow), remove);
     $('lines').append(li);
     return text;
@@ -74,9 +54,6 @@
   }
 
   let now;
-  const say = (text) => {
-    $('said').textContent = text;
-  };
   const read = () => ({
     ...Object.fromEntries(new FormData(form)),
     lines: [...$('lines').children].map((li) => {
@@ -96,12 +73,6 @@
     );
     say('');
   }
-  const keep = () => history.replaceState(null, '', shop.toHash(now));
-  form.addEventListener('input', () => {
-    show();
-    keep();
-  });
-  form.addEventListener('submit', (event) => event.preventDefault());
   $('add').addEventListener('click', () => {
     const box = addLine({ text: '', far: '', arrow: 'none' });
     name();
@@ -109,21 +80,11 @@
     box.focus();
   });
 
-  const file = (ext) =>
-    `${
-      now.lines[0].text
-        .toLowerCase()
-        .replace(/[^a-z0-9]+/g, '-')
-        .replace(/^-|-$/g, '') || 'trail'
-    }-sign.${ext}`;
+  const file = (ext) => `${fileName(now.lines[0].text, 'trail')}-sign.${ext}`;
   $('svg').addEventListener('click', () => Save.downloadSvg(shop.render(now), file('svg'), say));
   $('png').addEventListener('click', () => {
     const box = $('sign').firstElementChild.viewBox.baseVal;
     Save.downloadPng(shop.render(now), box.width * 2, Math.round(box.height * 2), file('png'), say);
-  });
-  $('link').addEventListener('click', () => {
-    keep();
-    Save.copyLink(say);
   });
 
   function open() {
@@ -134,6 +95,9 @@
     name();
     show();
   }
-  addEventListener('hashchange', open);
-  open();
+  const keep = start({ open, change: show, link: () => shop.toHash(now) });
+  $('link').addEventListener('click', () => {
+    keep();
+    Save.copyLink(say);
+  });
 })();

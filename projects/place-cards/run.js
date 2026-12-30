@@ -1,7 +1,7 @@
 (function () {
   'use strict';
   const cards = globalThis.PlaceCards;
-  const $ = (id) => document.getElementById(id);
+  const { $, make, say, choice } = globalThis.Tool;
   const form = $('controls');
   const EXAMPLES = {
     Desk: {
@@ -54,31 +54,10 @@
     Blank: { quiet: 0, steps: [] },
   };
 
-  function choices(box, name, entries) {
-    for (const [value, text] of entries) {
-      const label = document.createElement('label');
-      label.append(
-        Object.assign(document.createElement('input'), { type: 'radio', name, value }),
-        Object.assign(document.createElement('span'), { textContent: text }),
-      );
-      box.append(label);
-    }
-  }
-  choices(
-    $('examples'),
-    'example',
-    Object.keys(EXAMPLES).map((key) => [key, key]),
-  );
-  choices(
-    $('quiet'),
-    'quiet',
-    cards.QUIET.map((m) => [m, m ? String(m) : 'None']),
-  );
+  for (const name of Object.keys(EXAMPLES)) choice('examples', 'example', name, name);
+  for (const minutes of cards.QUIET) choice('quiet', 'quiet', String(minutes), minutes ? String(minutes) : 'None');
 
   let card;
-  const say = (text) => {
-    $('said').textContent = text;
-  };
   const read = () =>
     cards.clean({
       place: form.elements.place.value,
@@ -92,15 +71,13 @@
   }
   function show() {
     card = read();
-    const list = document.createElement('ol');
-    card.steps
-      .slice(0, 2)
-      .forEach((step) => list.append(Object.assign(document.createElement('li'), { textContent: step })));
+    const list = make('ol');
+    card.steps.slice(0, 2).forEach((step) => list.append(make('li', { textContent: step })));
     const minutes = card.quiet ? `${card.quiet} quiet ${card.quiet === 1 ? 'minute' : 'minutes'}, then ` : '';
     const count = `${card.steps.length} ${card.steps.length === 1 ? 'step' : 'steps'}`;
     $('preview').replaceChildren(
-      Object.assign(document.createElement('b'), { textContent: card.place || 'Your place' }),
-      Object.assign(document.createElement('span'), {
+      make('b', { textContent: card.place || 'Your place' }),
+      make('span', {
         textContent: card.steps.length ? minutes + count : 'Add a step to begin',
       }),
       list,
@@ -108,17 +85,14 @@
     $('go').disabled = $('link').disabled = !card.steps.length;
     say('');
   }
-  const keep = () => history.replaceState(null, '', cards.toHash(card));
 
-  form.addEventListener('input', (event) => {
+  function change(event) {
     if (event.target.name === 'example') {
       const name = event.target.value;
       fill(cards.clean({ place: name === 'Blank' ? '' : name, ...EXAMPLES[name] }));
     }
     show();
-    keep();
-  });
-  form.addEventListener('submit', (event) => event.preventDefault());
+  }
   $('go').addEventListener('click', () => {
     location.hash = cards.toHash(card, true);
   });
@@ -138,7 +112,7 @@
   let at = 0; // the step being shown
   let undone = [];
   function move(text, act, plain) {
-    const button = Object.assign(document.createElement('button'), {
+    const button = make('button', {
       type: 'button',
       textContent: text,
       className: plain ? 'button plain' : 'button',
@@ -265,6 +239,5 @@
     else document.title = 'Place Cards: one step at a time';
     scrollTo(0, 0);
   }
-  addEventListener('hashchange', open);
-  open();
+  globalThis.Tool.start({ open, change, link: () => cards.toHash(card) });
 })();

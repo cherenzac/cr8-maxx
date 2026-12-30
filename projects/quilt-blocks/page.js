@@ -1,34 +1,20 @@
 (function () {
   'use strict';
   const quilts = globalThis.QuiltBlocks;
-  const $ = (id) => document.getElementById(id);
+  const { $, make, say, choice, chip, start } = globalThis.Tool;
   const form = $('controls');
-  const make = (tag, props = {}, ...inside) => {
-    const el = Object.assign(document.createElement(tag), props);
-    el.append(...inside);
-    return el;
-  };
   const SVG = 'http://www.w3.org/2000/svg';
   const CUTS = { 1: ['upper left half', 'lower right half'], 2: ['upper right half', 'lower left half'] };
 
-  function choice(box, name, value, text, chip) {
-    const span = make('span');
-    if (chip) span.append(chip);
-    span.append(text);
-    const label = make('label', {}, make('input', { type: 'radio', name, value }), span);
-    $(box).append(label);
-    return label;
-  }
   const chips = quilts.LETTERS.map((letter, i) => {
-    const chip = make('i');
-    choice('tool', 'tool', String(i), letter, chip);
-    return chip;
+    const patch = make('i');
+    choice('tool', 'tool', String(i), letter, patch);
+    return patch;
   });
   choice('tool', 'tool', 'cut', 'Cut', make('i', { className: 'cut' }));
   for (const [key, set] of Object.entries(quilts.PALETTES)) {
-    const chip = make('i');
-    chip.style.background = `linear-gradient(90deg, ${set.colors.map((c, i) => `${c} ${i * 25}% ${i * 25 + 25}%`).join(', ')})`;
-    choice('palette', 'palette', key, set.name, chip);
+    const stripes = set.colors.map((color, i) => `${color} ${i * 25}% ${i * 25 + 25}%`).join(', ');
+    choice('palette', 'palette', key, set.name, chip(`linear-gradient(90deg, ${stripes})`));
   }
   const wells = quilts.LETTERS.map((letter) => {
     const well = make('input', { type: 'color', name: `color${letter}` });
@@ -49,11 +35,7 @@
 
   let now;
   let at = [0, 1]; // the piece the keyboard is on: its patch and its half
-  const say = (text) => {
-    $('said').textContent = text;
-  };
   const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
-  const keep = () => history.replaceState(null, '', quilts.toHash(now));
   function change(more) {
     now = quilts.clean({ ...now, ...more });
     show();
@@ -225,7 +207,6 @@
   form.addEventListener('change', (event) => {
     if (['across', 'down'].includes(event.target.name)) event.target.value = now[event.target.name];
   });
-  form.addEventListener('submit', (event) => event.preventDefault());
   $('surprise').addEventListener('click', () => change(quilts.surprise(Math.random)));
 
   $('png').addEventListener('click', () => {
@@ -234,10 +215,6 @@
     Save.downloadPng(svg, Number(w), Number(h), 'my-quilt.png', say);
   });
   $('print').addEventListener('click', () => globalThis.print());
-  $('link').addEventListener('click', () => {
-    keep();
-    Save.copyLink(say);
-  });
 
   function open() {
     now = location.hash.length > 1 ? quilts.fromHash(location.hash) : quilts.clean({});
@@ -245,6 +222,9 @@
     form.elements.prints.value = now.prints ? 'yes' : 'no';
     show();
   }
-  addEventListener('hashchange', open);
-  open();
+  const keep = start({ open, link: () => quilts.toHash(now) });
+  $('link').addEventListener('click', () => {
+    keep();
+    Save.copyLink(say);
+  });
 })();

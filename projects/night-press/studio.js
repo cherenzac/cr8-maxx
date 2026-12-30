@@ -2,7 +2,7 @@
   'use strict';
   const press = globalThis.NightPress;
   const cards = globalThis.TitleCards;
-  const $ = (id) => document.getElementById(id);
+  const { $, say, choices, inkChip, fileName, start } = globalThis.Tool;
   const form = $('controls');
   const print = $('print');
   const WORDS = [
@@ -28,23 +28,8 @@
     'orchard',
   ];
 
-  function choices(box, name, table, swatch) {
-    for (const [key, item] of Object.entries(table)) {
-      const label = document.createElement('label');
-      const input = Object.assign(document.createElement('input'), { type: 'radio', name, value: key });
-      const text = document.createElement('span');
-      if (swatch) {
-        const chip = document.createElement('i');
-        chip.style.background = `linear-gradient(90deg, ${item.a} 50%, ${item.b} 50%)`;
-        text.append(chip);
-      }
-      text.append(item.name);
-      label.append(input, text);
-      box.append(label);
-    }
-  }
-  choices($('patterns'), 'pattern', press.PATTERNS, false);
-  choices($('inks'), 'inks', press.INKS, true);
+  choices('pattern', press.PATTERNS, { box: 'patterns' });
+  choices('inks', press.INKS, { draw: inkChip });
   for (const [key, f] of Object.entries(press.FORMATS)) $('format').add(new Option(`${f.name}, ${f.w} × ${f.h}`, key));
 
   let now;
@@ -63,17 +48,11 @@
     for (const [key, value] of Object.entries(press.clean(settings))) form.elements[key].value = value;
   }
   const read = () => Object.fromEntries(new FormData(form));
-  const keep = () => history.replaceState(null, '', press.toHash(now));
-  const say = (text) => {
-    $('said').textContent = text;
-  };
 
-  form.addEventListener('input', () => {
+  function change() {
     show(read());
-    keep();
     say('');
-  });
-  form.addEventListener('submit', (event) => event.preventDefault());
+  }
   $('shuffle').addEventListener('click', () => {
     const pick = (list) => list[Math.floor(Math.random() * list.length)];
     const other = WORDS.filter((word) => word !== now.word);
@@ -90,22 +69,11 @@
     say('');
   });
 
-  const fileName = (ext) =>
-    `night-press-${
-      now.word
-        .toLowerCase()
-        .replace(/[^a-z0-9]+/g, '-')
-        .replace(/^-|-$/g, '') || 'print'
-    }.${ext}`;
-  const { downloadSvg, downloadPng, copyLink } = globalThis.Save;
-  $('svg').addEventListener('click', () => downloadSvg(press.render(now), fileName('svg'), say));
+  const file = (ext) => `night-press-${fileName(now.word, 'print')}.${ext}`;
+  $('svg').addEventListener('click', () => Save.downloadSvg(press.render(now), file('svg'), say));
   $('png').addEventListener('click', () => {
     const f = press.FORMATS[now.format];
-    downloadPng(press.render(now), f.w * 2, f.h * 2, fileName('png'), say);
-  });
-  $('link').addEventListener('click', () => {
-    keep();
-    copyLink(say);
+    Save.downloadPng(press.render(now), f.w * 2, f.h * 2, file('png'), say);
   });
 
   function open() {
@@ -113,6 +81,9 @@
     fill(start);
     show(start);
   }
-  addEventListener('hashchange', open);
-  open();
+  const keep = start({ open, change, link: () => press.toHash(now) });
+  $('link').addEventListener('click', () => {
+    keep();
+    Save.copyLink(say);
+  });
 })();
