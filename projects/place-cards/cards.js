@@ -6,21 +6,40 @@
   const LONGEST = 90;
   const QUIET = [0, 1, 3, 5, 10];
 
-  const tidy = (text, most) => String(text == null ? '' : text).replace(/\s+/g, ' ').trim().slice(0, most);
+  const tidy = (text, most) =>
+    String(text == null ? '' : text)
+      .replace(/\s+/g, ' ')
+      .trim()
+      .slice(0, most);
   function clean(raw) {
     const s = raw || {};
     const quiet = Number(s.quiet);
     const steps = (Array.isArray(s.steps) ? s.steps : String(s.steps == null ? '' : s.steps).split('\n'))
-      .map((step) => tidy(String(step).replace(/^\s*(?:[-*•]|\d+[.)])\s+/, ''), LONGEST)).filter(Boolean).slice(0, MOST);
+      .map((step) => tidy(String(step).replace(/^\s*(?:[-*•]|\d+[.)])\s+/, ''), LONGEST))
+      .filter(Boolean)
+      .slice(0, MOST);
     return { place: tidy(s.place, 30), quiet: QUIET.includes(quiet) ? quiet : 0, steps };
   }
   const toHash = (raw, start) => {
     const s = clean(raw);
-    return '#' + [start ? 'start=1' : '', `place=${encodeURIComponent(s.place)}`, `quiet=${s.quiet}`, ...s.steps.map((step) => `step=${encodeURIComponent(step)}`)].filter(Boolean).join('&');
+    return (
+      '#' +
+      [
+        start ? 'start=1' : '',
+        `place=${encodeURIComponent(s.place)}`,
+        `quiet=${s.quiet}`,
+        ...s.steps.map((step) => `step=${encodeURIComponent(step)}`),
+      ]
+        .filter(Boolean)
+        .join('&')
+    );
   };
   const fromHash = (text) => {
     const q = new URLSearchParams(String(text).replace(/^#/, ''));
-    return { start: q.get('start') === '1', card: clean({ place: q.get('place'), quiet: q.get('quiet'), steps: q.getAll('step') }) };
+    return {
+      start: q.get('start') === '1',
+      card: clean({ place: q.get('place'), quiet: q.get('quiet'), steps: q.getAll('step') }),
+    };
   };
   /** How far along a card is, from 0 to 1. The quiet minutes count as the first part. */
   function progress(card, { quietDone = 0, stepsDone = 0 }) {

@@ -27,7 +27,14 @@ test('every pattern draws both plates in every size, with sound numbers', () => 
 
 test('bad input falls back to something printable', () => {
   assert.deepEqual(press.clean(null), press.clean({}));
-  const s = press.clean({ word: '   ', pattern: 'constructor', inks: '__proto__', format: 'x', detail: 'many', misprint: 99 });
+  const s = press.clean({
+    word: '   ',
+    pattern: 'constructor',
+    inks: '__proto__',
+    format: 'x',
+    detail: 'many',
+    misprint: 99,
+  });
   assert.deepEqual(s, { word: 'hello', pattern: 'tides', inks: 'coral', format: 'poster', detail: 4, misprint: 9 });
 });
 
@@ -36,13 +43,23 @@ test('the word cannot put markup into the SVG', () => {
 });
 
 test('a link carries every setting', () => {
-  const s = press.clean({ word: 'día & noche #1', pattern: 'dots', inks: 'plum', format: 'phone', detail: 7, misprint: 0 });
+  const s = press.clean({
+    word: 'día & noche #1',
+    pattern: 'dots',
+    inks: 'plum',
+    format: 'phone',
+    detail: 7,
+    misprint: 0,
+  });
   assert.deepEqual(press.fromHash(press.toHash(s)), s);
 });
 
 // Past prints are a promise. If this fails, a change altered what an earlier date shows:
 // give new patterns and inks a later "since" date instead of editing the old ones.
 test('the first daily print never changes', () => {
-  const digest = createHash('sha256').update(press.render(press.forDate('2026-12-26'))).digest('hex').slice(0, 16);
+  const digest = createHash('sha256')
+    .update(press.render(press.forDate('2026-12-26')))
+    .digest('hex')
+    .slice(0, 16);
   assert.equal(digest, '81a0e241fb7d895e');
 });

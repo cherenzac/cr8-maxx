@@ -11,7 +11,12 @@ test('a link carries the whole card, and says whether to start it', () => {
 });
 
 test('steps come from lines, without bullets, numbers or blanks', () => {
-  assert.deepEqual(cards.clean({ steps: '- One\n\n2. Two\n  3) Three  \n25 minutes of work' }).steps, ['One', 'Two', 'Three', '25 minutes of work']);
+  assert.deepEqual(cards.clean({ steps: '- One\n\n2. Two\n  3) Three  \n25 minutes of work' }).steps, [
+    'One',
+    'Two',
+    'Three',
+    '25 minutes of work',
+  ]);
 });
 
 test('odd input becomes a safe card', () => {

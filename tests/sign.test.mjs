@@ -3,13 +3,25 @@ import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
 const shop = createRequire(import.meta.url)('../projects/sign-shop/sign.js');
 
-const SIGN = { shape: 'planks', wood: 'pine', paint: 'dark', place: 'desert', lines: [{ text: 'Pie & Coffee', far: '3', arrow: 'left' }, { text: 'A | B \\ C', far: '½ mi', arrow: 'right' }] };
+const SIGN = {
+  shape: 'planks',
+  wood: 'pine',
+  paint: 'dark',
+  place: 'desert',
+  lines: [
+    { text: 'Pie & Coffee', far: '3', arrow: 'left' },
+    { text: 'A | B \\ C', far: '½ mi', arrow: 'right' },
+  ],
+};
 
 test('every choice draws, with sound numbers', () => {
-  for (const shape of Object.keys(shop.SHAPES)) for (const wood of Object.keys(shop.WOODS)) for (const paint of Object.keys(shop.PAINTS)) for (const place of Object.keys(shop.PLACES)) {
-    const svg = shop.render({ ...SIGN, shape, wood, paint, place });
-    assert.doesNotMatch(svg, /NaN|undefined|Infinity/, [shape, wood, paint, place].join(' '));
-  }
+  for (const shape of Object.keys(shop.SHAPES))
+    for (const wood of Object.keys(shop.WOODS))
+      for (const paint of Object.keys(shop.PAINTS))
+        for (const place of Object.keys(shop.PLACES)) {
+          const svg = shop.render({ ...SIGN, shape, wood, paint, place });
+          assert.doesNotMatch(svg, /NaN|undefined|Infinity/, [shape, wood, paint, place].join(' '));
+        }
 });
 
 test('the same sign always draws the same', () => assert.equal(shop.render(SIGN), shop.render(SIGN)));

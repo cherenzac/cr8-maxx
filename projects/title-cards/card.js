@@ -18,14 +18,28 @@
 
   const n = (v) => String(Math.round(v * 10) / 10);
   const own = (table, key, fallback) => (Object.prototype.hasOwnProperty.call(table, key) ? key : fallback);
-  const one = (text) => String(text == null ? '' : text).replace(/\s+/g, ' ').replace(/—/g, '–');
-  const drawable = (text) => [...one(text)].filter((ch) => letters[ch]).join('').replace(/ +/g, ' ').trim();
+  const one = (text) =>
+    String(text == null ? '' : text)
+      .replace(/\s+/g, ' ')
+      .replace(/—/g, '–');
+  const drawable = (text) =>
+    [...one(text)]
+      .filter((ch) => letters[ch])
+      .join('')
+      .replace(/ +/g, ' ')
+      .trim();
   /** The characters in a text that the font does not have, each once. */
   const missing = (text) => [...new Set([...one(text)].filter((ch) => !letters[ch]))];
 
   function clean(raw) {
     const s = raw || {};
-    const print = press.clean({ word: s.word == null ? 'low tide' : s.word, pattern: s.pattern, inks: s.inks, detail: s.detail, misprint: s.misprint == null ? 2 : s.misprint });
+    const print = press.clean({
+      word: s.word == null ? 'low tide' : s.word,
+      pattern: s.pattern,
+      inks: s.inks,
+      detail: s.detail,
+      misprint: s.misprint == null ? 2 : s.misprint,
+    });
     return {
       title: drawable(s.title).slice(0, 120).trim() || 'Your headline',
       small: drawable(s.small).slice(0, 60).trim(),
@@ -47,7 +61,10 @@
     let line = '';
     for (const word of words) {
       const next = line ? `${line} ${word}` : word;
-      if (line && measure(next) > limit) { lines.push(line); line = word; } else line = next;
+      if (line && measure(next) > limit) {
+        lines.push(line);
+        line = word;
+      } else line = next;
     }
     return [...lines, line];
   }
@@ -59,9 +76,11 @@
     for (let count = 1; count <= Math.min(7, words.length); count++) {
       let lo = longest;
       let hi = Math.max(longest, measure(text));
-      while (hi - lo > 1) { // the narrowest width that still breaks into this many lines
+      while (hi - lo > 1) {
+        // the narrowest width that still breaks into this many lines
         const middle = (lo + hi) / 2;
-        if (wrap(words, middle).length <= count) hi = middle; else lo = middle;
+        if (wrap(words, middle).length <= count) hi = middle;
+        else lo = middle;
       }
       const lines = wrap(words, hi);
       const size = Math.min(most, (w * 1000) / Math.max(...lines.map(measure)), h / ((lines.length - 1) * LINE + 0.95));
@@ -87,8 +106,14 @@
     const size = press.FORMATS[format];
     const { detail = 4, misprint = 2 } = s;
     const margin = Math.round(Math.min(size.w, size.h) * 0.05) + misprint * 2 + 4; // past the slipped edge of the second ink
-    const inside = press.render({ word: s.word, pattern: s.pattern, inks: s.inks, format, detail, misprint }).replace(/^<svg[^>]*>|<\/svg>$/g, '');
-    return `<svg x="${n(x)}" y="${n(y)}" width="${n(w)}" height="${n(h)}" viewBox="${margin} ${margin} ${size.w - margin * 2} ${size.h - margin * 2}" preserveAspectRatio="xMidYMid slice">${inside}</svg>`;
+    const inside = press
+      .render({ word: s.word, pattern: s.pattern, inks: s.inks, format, detail, misprint })
+      .replace(/^<svg[^>]*>|<\/svg>$/g, '');
+    return (
+      `<svg x="${n(x)}" y="${n(y)}" width="${n(w)}" height="${n(h)}" viewBox="${margin} ${margin} ${size.w - margin * 2} ${size.h - margin * 2}" preserveAspectRatio="xMidYMid slice">` +
+      inside +
+      `</svg>`
+    );
   }
 
   /** Where the print and the panel go for each layout. */
@@ -111,7 +136,11 @@
     const { w: W, h: H } = SIZES[s.size];
     const ink = press.INKS[s.inks];
     const [back, front] = s.tone === 'dark' ? [ink.a, ink.paper] : [ink.paper, ink.a];
-    const { print, panel: [x, y, w, h], edge } = places(s.layout, W, H);
+    const {
+      print,
+      panel: [x, y, w, h],
+      edge,
+    } = places(s.layout, W, H);
     const unit = Math.min(W, H);
     const pad = unit * 0.075;
     const strip = unit * 0.018;
@@ -128,12 +157,33 @@
       const wide = (measure(line) * size) / 1000;
       words += write(line, middle ? x + (w - wide) / 2 : x + pad, at + size * (0.73 + i * LINE), size);
     });
-    if (small) words += write(s.small, middle ? x + (w - (measure(s.small) * small) / 1000) / 2 : x + pad, at + block - small * 0.2, small);
+    if (small)
+      words += write(
+        s.small,
+        middle ? x + (w - (measure(s.small) * small) / 1000) / 2 : x + pad,
+        at + block - small * 0.2,
+        small,
+      );
 
-    const rect = (rx, ry, rw, rh, fill) => `<rect x="${n(rx)}" y="${n(ry)}" width="${n(rw)}" height="${n(rh)}" fill="${fill}"/>`;
-    const border = { top: () => rect(x, y, w, strip, ink.b), right: () => rect(x + w - strip, y, strip, h, ink.b), all: () => '' }[edge]();
+    const rect = (rx, ry, rw, rh, fill) =>
+      `<rect x="${n(rx)}" y="${n(ry)}" width="${n(rw)}" height="${n(rh)}" fill="${fill}"/>`;
+    const border = {
+      top: () => rect(x, y, w, strip, ink.b),
+      right: () => rect(x + w - strip, y, strip, h, ink.b),
+      all: () => '',
+    }[edge]();
     const frame = edge === 'all' ? rect(x - strip, y - strip, w + strip * 2, h + strip * 2, ink.b) : '';
-    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">${rect(0, 0, W, H, ink.paper)}${picture(s, ...print)}${frame}${rect(x, y, w, h, back)}${border}<g fill="${front}">${words}</g></svg>`;
+    return (
+      `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">` +
+      rect(0, 0, W, H, ink.paper) +
+      picture(s, ...print) +
+      frame +
+      rect(x, y, w, h, back) +
+      border +
+      `<g fill="${front}">` +
+      words +
+      `</g></svg>`
+    );
   }
 
   const KEYS = ['title', 'small', 'size', 'layout', 'tone', 'word', 'pattern', 'inks', 'detail', 'misprint'];
@@ -147,10 +197,28 @@
   function fromPrint(raw) {
     const print = press.clean(raw);
     const title = drawable(print.word);
-    return clean({ ...print, title: title && title[0].toUpperCase() + title.slice(1), size: { phone: 'tall', square: 'square' }[print.format] });
+    return clean({
+      ...print,
+      title: title && title[0].toUpperCase() + title.slice(1),
+      size: { phone: 'tall', square: 'square' }[print.format],
+    });
   }
 
-  const api = { SIZES, LAYOUTS, TONES, clean, missing, measure, fit, write, picture, render, fromPrint, toHash, fromHash };
+  const api = {
+    SIZES,
+    LAYOUTS,
+    TONES,
+    clean,
+    missing,
+    measure,
+    fit,
+    write,
+    picture,
+    render,
+    fromPrint,
+    toHash,
+    fromHash,
+  };
   if (node) module.exports = api;
   else root.TitleCards = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

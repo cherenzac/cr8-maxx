@@ -52,7 +52,8 @@
   // Each returns the marks for the two plates. detail runs from 1 to 9.
   const PATTERNS = {
     tides: {
-      name: 'Tides', since: '2026-12-26',
+      name: 'Tides',
+      since: '2026-12-26',
       draw(rng, w, h, detail) {
         const rows = 5 + detail * 2;
         const horizon = h * rng.between(0.3, 0.45);
@@ -82,7 +83,8 @@
       },
     },
     orbits: {
-      name: 'Orbits', since: '2026-12-26',
+      name: 'Orbits',
+      since: '2026-12-26',
       draw(rng, w, h, detail) {
         const cx = w * rng.between(0.3, 0.7);
         const cy = h * rng.between(0.3, 0.7);
@@ -96,14 +98,19 @@
           const moons = 1 + Math.floor(rng() * 3);
           for (let m = 0; m < moons; m++) {
             const angle = rng.between(0, Math.PI * 2);
-            plates[rng() < 0.75 ? 'b' : 'a'] += circle(cx + Math.cos(angle) * r, cy + Math.sin(angle) * r, step * rng.between(0.22, 0.75));
+            plates[rng() < 0.75 ? 'b' : 'a'] += circle(
+              cx + Math.cos(angle) * r,
+              cy + Math.sin(angle) * r,
+              step * rng.between(0.22, 0.75),
+            );
           }
         }
         return plates;
       },
     },
     turns: {
-      name: 'Quarter turns', since: '2026-12-26',
+      name: 'Quarter turns',
+      since: '2026-12-26',
       draw(rng, w, h, detail) {
         const size = Math.min(w, h) / (2 + detail);
         const cols = Math.ceil(w / size);
@@ -113,7 +120,10 @@
         const plates = { a: '', b: '' };
         const quarter = (x, y, r, corner) => {
           const [cx, cy, dx, dy, sweep] = [
-            [x, y, 1, 1, 1], [x + size, y, -1, 1, 0], [x + size, y + size, -1, -1, 1], [x, y + size, 1, -1, 0],
+            [x, y, 1, 1, 1],
+            [x + size, y, -1, 1, 0],
+            [x + size, y + size, -1, -1, 1],
+            [x, y + size, 1, -1, 0],
           ][corner];
           return `<path d="M${n(cx)} ${n(cy)}L${n(cx + dx * r)} ${n(cy)}A${n(r)} ${n(r)} 0 0 ${sweep} ${n(cx)} ${n(cy + dy * r)}Z" stroke="currentColor" stroke-width="1"/>`; // the stroke closes hairline gaps between tiles
         };
@@ -133,7 +143,8 @@
       },
     },
     hills: {
-      name: 'Hills', since: '2026-12-26',
+      name: 'Hills',
+      since: '2026-12-26',
       draw(rng, w, h, detail) {
         const layers = 3 + detail;
         const top = h * rng.between(0.28, 0.42);
@@ -148,21 +159,31 @@
           const points = [];
           for (let k = 0; k <= 80; k++) {
             const u = k / 80;
-            const lift = Math.sin(u * 6.28 * f[0] + p[0]) * 0.6 + Math.sin(u * 6.28 * f[1] + p[1]) * 0.3 + Math.sin(u * 6.28 * f[2] + p[2]) * 0.06;
+            const lift =
+              Math.sin(u * 6.28 * f[0] + p[0]) * 0.6 +
+              Math.sin(u * 6.28 * f[1] + p[1]) * 0.3 +
+              Math.sin(u * 6.28 * f[2] + p[2]) * 0.06;
             points.push(`${n(-20 + (w + 40) * u)} ${n(base - lift * rise)}`);
           }
           const tint = n(0.25 + 0.6 * t);
-          plates[i % 2 ? 'b' : 'a'] += `<path fill-opacity="${tint}" d="M${points.join('L')}L${n(w + 20)} ${n(h + 40)}L-20 ${n(h + 40)}Z"/>`;
+          plates[i % 2 ? 'b' : 'a'] +=
+            `<path fill-opacity="${tint}" d="M${points.join('L')}L${n(w + 20)} ${n(h + 40)}L-20 ${n(h + 40)}Z"/>`;
         }
         return plates;
       },
     },
     plaid: {
-      name: 'Plaid', since: '2026-12-26',
+      name: 'Plaid',
+      since: '2026-12-26',
       draw(rng, w, h, detail) {
         const plates = { a: '', b: '' };
         const unit = Math.min(w, h) / (3 + detail * 1.6);
-        const sett = () => Array.from({ length: 4 }, () => [rng.between(0.12, 0.95) * unit, rng.between(0.12, 0.7) * unit, rng() < 0.5 ? 'a' : 'b']);
+        const sett = () =>
+          Array.from({ length: 4 }, () => [
+            rng.between(0.12, 0.95) * unit,
+            rng.between(0.12, 0.7) * unit,
+            rng() < 0.5 ? 'a' : 'b',
+          ]);
         const lay = (bands, length, make) => {
           let at = -rng.between(0, unit);
           for (let i = 0; at < length; i++) {
@@ -177,7 +198,8 @@
       },
     },
     dots: {
-      name: 'Halftone', since: '2026-12-26',
+      name: 'Halftone',
+      since: '2026-12-26',
       draw(rng, w, h, detail) {
         const plates = { a: '', b: '' };
         const pitch = Math.min(w, h) / (9 + detail * 3);
@@ -200,7 +222,14 @@
         };
         const spread = Math.min(w, h) * rng.between(0.62, 0.85);
         plate('b', rng.between(0.1, 0.4), w * rng.between(0.25, 0.75), h * rng.between(0.25, 0.6), spread, false);
-        plate('a', rng.between(0.7, 1.1), w * rng.between(0.25, 0.75), h * rng.between(0.35, 0.75), reach * rng.between(0.5, 0.65), rng() < 0.5);
+        plate(
+          'a',
+          rng.between(0.7, 1.1),
+          w * rng.between(0.25, 0.75),
+          h * rng.between(0.35, 0.75),
+          reach * rng.between(0.5, 0.65),
+          rng() < 0.5,
+        );
         return plates;
       },
     },
@@ -216,7 +245,10 @@
   function clean(raw) {
     const s = raw || {};
     return {
-      word: String(s.word == null ? '' : s.word).trim().slice(0, 60) || 'hello',
+      word:
+        String(s.word == null ? '' : s.word)
+          .trim()
+          .slice(0, 60) || 'hello',
       pattern: own(PATTERNS, s.pattern, 'tides'),
       inks: own(INKS, s.inks, 'coral'),
       format: own(FORMATS, s.format, 'poster'),
@@ -240,11 +272,18 @@
     const dy = Math.sin(slip) * s.misprint * 2;
     const id = `p${hash(JSON.stringify(s)).toString(36)}`;
     const plate = (ink, marks, x, y) =>
-      `<g transform="translate(${n(x)} ${n(y)})" style="mix-blend-mode:multiply" fill="${ink}" color="${ink}"><g clip-path="url(#${id})">${marks}</g></g>`;
-    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}">` +
+      `<g transform="translate(${n(x)} ${n(y)})" style="mix-blend-mode:multiply" fill="${ink}" color="${ink}">` +
+      `<g clip-path="url(#${id})">` +
+      marks +
+      `</g></g>`;
+    return (
+      `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}">` +
       `<defs><clipPath id="${id}"><rect width="${iw}" height="${ih}"/></clipPath></defs>` +
       `<g style="isolation:isolate"><rect width="${w}" height="${h}" fill="${inks.paper}"/>` +
-      plate(inks.a, plates.a, m, m) + plate(inks.b, plates.b, m + dx, m + dy) + '</g></svg>';
+      plate(inks.a, plates.a, m, m) +
+      plate(inks.b, plates.b, m + dx, m + dy) +
+      '</g></svg>'
+    );
   }
 
   /** The print for a date (YYYY-MM-DD). Patterns and inks added later never change an earlier date. */

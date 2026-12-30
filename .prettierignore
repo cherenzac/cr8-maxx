@@ -1,0 +1,11 @@
+# Written by scripts/build.mjs or made from the font, so nobody edits them by hand
+assets/find-list.js
+assets/light.js
+projects/sign-shop/letters.js
+*.html
+*.svg
+
+# Set by hand
+*.md
+*.css
+*.json
