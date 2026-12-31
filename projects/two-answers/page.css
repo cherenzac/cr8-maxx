@@ -1,0 +1,14 @@
+.sheet{background:#86cfea}
+.bench textarea{min-height:10.5rem}
+#findings{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.4rem;padding:0;list-style:none}
+.finding{display:grid;gap:.8rem;align-content:start;padding:1.2rem 1.3rem 1rem;border-radius:16px;background:var(--surface);box-shadow:inset 0 0 0 1.5px var(--rule)}
+.finding ul{display:grid;gap:.9rem}
+.finding li{display:grid;gap:.15rem}
+.finding li p{font-size:1.12rem;overflow-wrap:anywhere}
+.finding mark{background:var(--mark);color:var(--on-mark);border-radius:4px;padding:.05em .28em;font-weight:750}
+.finding.maybe{background:none}
+.finding button{justify-self:start;min-height:44px;padding:0;border:0;background:none;color:var(--act);font:inherit;font-weight:700;text-decoration:underline;text-underline-offset:.2em;cursor:pointer}
+#more{margin-top:1.4rem}
+#files{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.pick{display:grid;gap:.4rem;justify-items:start}
+@media (max-width:900px){#findings{grid-template-columns:minmax(0,1fr)}}

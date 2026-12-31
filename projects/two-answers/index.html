@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; base-uri 'none'; form-action 'none'">
+<title>Two Answers: find where your own pages disagree</title>
+<meta name="description" content="Paste your help pages. It finds the places where they say different things, like refunds in 3 days on one page and in 10 on another. No AI model needed.">
+<meta property="og:title" content="Do your own pages disagree?">
+<meta property="og:description" content="Refunds in 3 days on one page, and in 10 on another. Your AI will sound sure either way.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://cherenzac.github.io/cr8-maxx/projects/two-answers/">
+<meta property="og:image" content="https://cherenzac.github.io/cr8-maxx/projects/two-answers/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<style>@view-transition{navigation:auto}</style>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/shared/site.css">
+<link rel="stylesheet" href="../../assets/shared/answer.css">
+<link rel="stylesheet" href="page.css">
+</head>
+<body>
+<a class="skip" href="#controls">Skip to the pages</a>
+<div class="roof"><header class="wrap top">
+  <!-- build:top -->
+    <a class="name" href="../../">cr8-maxx</a>
+    <nav aria-label="Main"><a href="../../engineers/" aria-current="true">AI tools</a><a href="../../learn/">Learn</a><a href="../../make/">Make</a><a href="../../daily/">Every day</a><a href="../../behind/">Behind it</a></nav>
+    <button class="find" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.500 15.500l5.500 5.500"/></svg><span>Find</span></button>
+    <button class="sound" type="button" aria-pressed="false" hidden><i aria-hidden="true"><b></b><b></b><b></b><b></b></i><span>Sound off</span></button>
+    <!-- /build:top -->
+</header></div>
+<main id="main">
+  <div class="wrap bench">
+    <div class="intro">
+      <h1>Two Answers</h1>
+      <!-- build:for -->
+    <p class="who-for"><span>For</span> <a class="t-builders" href="../../path/#i-build-it"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h11q6 1 8 7q-4-3-8-2v2H2ZM6 11h5v11H6Z"/></svg>Builders</a> <a class="t-leaders" href="../../path/#i-answer-for-it"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 2h6v4H9ZM8 7h8l2 15H6ZM17 3l5-1v5l-5-1ZM7 3L2 2v5l5-1Z"/></svg>Leaders</a></p>
+    <!-- /build:for -->
+      <p>If one page says refunds take 3 days and another says 10, your AI will find one of them and sound just as sure. Find those places before it does.</p>
+    </div>
+    <div class="result">
+      <div class="sheet" id="sheet"></div>
+      <p class="answer" id="answer" role="status"></p>
+      <div class="actions">
+        <button class="button" type="button" id="open-files">Choose files</button>
+        <button class="button plain" type="button" id="note">Copy the list</button>
+      </div>
+      <p id="said" class="soft" role="status"></p>
+    </div>
+    <form id="controls" autocomplete="off" data-example="These two pages are an example from a made-up shop.">
+      <div class="field"><label for="one">Page one</label>
+        <textarea id="one" name="one" spellcheck="false" data-gray="Paste a help page, a policy or a product sheet."></textarea></div>
+      <div class="field"><label for="two">Page two</label>
+        <textarea id="two" name="two" spellcheck="false" data-gray="Paste another page that talks about the same things."></textarea></div>
+      <div class="pick"><label for="files">Or many files at once</label>
+        <input id="files" name="files" type="file" multiple accept=".md,.mdx,.markdown,.txt,.rst,.html,.htm">
+        <small>Press "Choose files" or drop them anywhere on this page. It reads .md, .txt and .html, up to 500.</small>
+        <p id="chosen" class="soft" role="status"></p></div>
+      <noscript><p>This tool needs JavaScript to compare the pages.</p></noscript>
+    </form>
+  </div>
+
+  <section class="wrap block" id="found">
+    <div class="head"><h2>What it found</h2><p id="about"></p></div>
+    <ul id="findings"></ul>
+    <button class="button plain" type="button" id="more" hidden>Show more</button>
+  </section>
+
+  <section class="wrap block know">
+    <div class="head"><h2>The idea</h2></div>
+    <div class="say">
+      <p>An AI that answers from your documents looks up a few pages and trusts what they say. When two pages disagree, the search picks for you. Ask in other words, and you may get the other answer.</p>
+      <p>No better model fixes this, because the mistake is in the pages. Fix the page, or say which one wins, and the answers get better the same day.</p>
+      <p>This tool looks for sentences that say almost the same thing with one part that can't fit: another number, another day, open and closed, can and cannot. It knows that two weeks is 14 days, and that 3 to 5 days leaves room for 4.</p>
+      <p>There is no model behind it, so it is quick and free and gives the same answer every time. That makes it a good check to run whenever a page changes.</p>
+    </div>
+    <div class="head"><h2>What this can't tell you</h2></div>
+    <div class="say">
+      <p>It compares words, not meaning. "Refunds take 10 days" and "Expect your money back by Friday" slip through.</p>
+      <p>It doesn't know which page is right.</p>
+      <p>It reads English only.</p>
+      <p>Some findings are two different things that look alike. In the 83 pages of npm's own manual it found one disagreement, and that was only a list of three versions.</p>
+      <p>How it decides is in <a href="https://github.com/cherenzac/cr8-maxx/tree/main/projects/two-answers#how-it-decides">the notes for this project</a>.</p>
+    </div>
+  </section>
+
+  <section class="wrap block know takeaway">
+    <!-- build:take -->
+    <div class="head"><h2>Take it with you</h2><p>One file, nothing to install. It needs Node 18 or newer.</p></div>
+    <div class="say"><pre id="command"><code>curl -O https://raw.githubusercontent.com/cherenzac/cr8-maxx/main/projects/two-answers/two.js
+node two.js docs/</code></pre>
+      <button class="button plain" type="button" data-copy="command">Copy the command</button>
+      <p>Use <code>--help</code> to see every setting, and <code>--json</code> to feed the answer to something else. Or load it in your own code with <code>require('./two.js')</code>.</p></div>
+    <!-- /build:take -->
+  </section>
+</main>
+<div class="sea"><footer class="wrap foot">
+  <p>Everything runs in your browser. Your pages stay on your computer and never go in a link.</p>
+  <!-- build:foot -->
+    <script src="../../assets/shared/site.js" defer></script>
+    <p class="more">More to try: <a href="../../projects/how-many-agents/">How Many Agents?</a>, <a href="../../projects/push-too-hard/">Push Too Hard</a>, <a href="../../projects/before-anyone-notices/">Before Anyone Notices</a>. <a href="../../engineers/">Back to AI tools</a></p>
+    <p><a href="https://github.com/cherenzac/cr8-maxx/tree/main/projects/two-answers/">See the code for this page</a></p>
+    <!-- /build:foot -->
+</footer></div>
+<script src="../../assets/shared/tool.js" defer></script>
+<script src="two.js" defer></script>
+<script src="scene.js" defer></script>
+<script src="page.js" defer></script>
+</body>
+</html>
