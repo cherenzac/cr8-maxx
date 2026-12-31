@@ -1,12 +1,11 @@
 # Backlog
 
-New projects come from `data/ideas.json`, which the front page shows. A nightly change takes one from the top half,
-or something better that turned up while working. Finished items leave this list and go in the changelog.
+**The tools for AI work have one list:** `next` in `data/concepts.json`, in the order they get built. [concepts/README.md](concepts/README.md) shows it with who each one helps and what is ready. A nightly change takes the first one. This file holds the rest: notes for those tools, and everything that is not one of them.
 
-Every idea and every project says who it is `for` in its data file. An idea for people who work with AI also has a place in `data/groups.json` (a skill on that path) and, if it is about evals, in `data/evals.json` (which job it does).
-Both name projects by name, so a finished one turns into a link there by itself.
+Before building any of them, search for free tools that already do it. If a good one exists, drop the idea or find the part that nobody has done, and write the reason here.
 
-- AI Sketchbook: a new lesson at least once a week, in the order of `projects/ai-sketchbook/plan.json`. Its README says how.
+## Notes for the tools on that list
+
 - You Be the Judge: ten questions with two answers each, against the clock. Every pair hides one trick: padding, a sure voice, a made-up source, a name people trust, being first, a tidy list. The answers are our own. At the end, show which tricks worked on you beside the measured rates for AI judges, with the year and the models, and one line for each to add to a judge's instructions.
 - Same Judge, Twice: paste repeated marks, one row for each case. Show the cases that change, how many votes settle them, and that asking again does not fix a judge that is always wrong the same way. Read marks the way Planted Mistakes does.
 - Who Checks?: search longer for tools like it first, and drop it if one exists. Then a day of 10,000 answers with places to put five people. They get tired as the queue grows, so more checking is not always better.
@@ -18,7 +17,6 @@ Both name projects by name, so a finished one turns into a link there by itself.
 - Loophole: a pasted rule beside a set of bad answers that fit it, from a list of our own. Say plainly that it checks words, not meaning.
 - Still Teaching: paste passes and fails from several runs, and sort the tests into still useful, always passes and flips.
 - Not In There: a document and the data taken from it, with every value that isn't in the document lit up.
-- January 1: the five checks from the style guide on every page, instead of a new project.
 - Twin Tools, first night: paste tool names and descriptions, get the pairs that share the most words, with the shared words marked. Say on the page that words are not meaning: two tools can clash without sharing any.
 - Twin Tools, second night: rewrite one description beside the other and watch the two move apart.
 - New Keys: settings from before and after, each new power as a key with one plain line. Start with one settings format, and say which.
@@ -27,8 +25,13 @@ Both name projects by name, so a finished one turns into a link there by itself.
 - Agent Walkthrough, second night: choose a different answer at each stop and see what the agent does next.
 - What Survives: paste a long chat, mark the rules, shrink the space, and see which rules are left when the oldest messages go or are summed up.
 - Leaky Pipe: steps, how often each works, retries and checks. A thousand jobs flow through. The sums are easy, so the picture has to show which step to fix.
-- Shared Start: two requests in a row, the first letter where they differ, and what it costs.
+- Still Warm?: the gaps between requests, for one saved start. Measure from the start of each request, and let people type the two prices and the two times, since each company has its own. The older idea in this place, marking where two requests differ, is dropped: about ten free tools do it already.
 - Side by Side: steps with times, dragged next to each other, and the wait before the first word.
+
+## Other work
+
+- AI Sketchbook: a new lesson at least once a week, in the order of `projects/ai-sketchbook/plan.json`. Its README says how.
+- January 1: the five checks from the style guide on every page, instead of a new project.
 - Run It Again: a way in for marks from 1 to 5, and three prompts at once.
 - Planted Mistakes: five answers in one test, so no single answer decides, and a rule for tables and lists.
 - Second Judge: marks from 1 to 5, where being one off counts less than being four off, and the true pass rate worked out from the judge's misses.

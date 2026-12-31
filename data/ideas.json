@@ -79,17 +79,17 @@
     "state": "idea"
   },
   {
-    "name": "Moving Goalposts",
+    "name": "Still Warm?",
     "room": "engineers",
-    "what": "Mark 20 of your own answers as good or bad. A few early ones come back without a word. Did you give them the same mark?",
-    "who": "The expert who decides what good means.",
-    "why": "People change what they call good while they grade, because reading answers is how they find out. One study named this criteria drift.",
+    "what": "Paste the times of your requests. See how many arrive while the saved start is still there, and if keeping it longer pays.",
+    "who": "The person who opens the bill.",
+    "why": "Reading a saved start costs a tenth of the price or less. By default it is saved for only 5 minutes after the last use, so a quiet app pays full price again and again.",
     "source": [
-      "Who Validates the Validators?",
-      "https://arxiv.org/abs/2404.12272"
+      "Claude docs",
+      "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
     ],
     "for": [
-      "shippers"
+      "builders"
     ],
     "state": "idea"
   },
@@ -110,53 +110,6 @@
     "state": "idea"
   },
   {
-    "name": "Ship or Wait",
-    "room": "engineers",
-    "what": "Read a test result, decide to ship or wait, and see what happens next. Ten rounds, with the same kinds of result your team argues about.",
-    "who": "The person everyone looks at after \"so, is it ready?\"",
-    "why": "On a well-known test of 164 questions, two versions have to be about 11 points apart before the gap means much.",
-    "source": [
-      "Paper on small tests",
-      "https://arxiv.org/html/2512.21326v2"
-    ],
-    "for": [
-      "shippers",
-      "leaders"
-    ],
-    "state": "idea"
-  },
-  {
-    "name": "Loophole",
-    "room": "engineers",
-    "what": "Paste the rule your judge uses. It lines up answers that are bad and still fit the rule, word for word. Fix the rule until nothing gets through.",
-    "who": "Whoever writes the instructions for the judge.",
-    "why": "The words \"Thought process:\" with no answer after them got a pass from GPT-4o 29 percent of the time in one test.",
-    "source": [
-      "One Token to Fool LLM-as-a-Judge",
-      "https://arxiv.org/html/2507.08794v1"
-    ],
-    "for": [
-      "builders"
-    ],
-    "state": "idea"
-  },
-  {
-    "name": "Still Teaching",
-    "room": "engineers",
-    "what": "Paste which tests passed in each run. See which ones still tell you something, which always pass, and which flip for no reason.",
-    "who": "The person who waits an hour for the tests.",
-    "why": "A test that always passes will warn you when something breaks, but it can't show you that anything got better.",
-    "source": [
-      "Anthropic",
-      "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents"
-    ],
-    "for": [
-      "builders",
-      "shippers"
-    ],
-    "state": "idea"
-  },
-  {
     "name": "Not In There",
     "room": "engineers",
     "what": "Paste a document and the data a model pulled from it. Every value that isn't in the document lights up.",
@@ -165,21 +118,6 @@
     "source": [
       "Paper",
       "https://arxiv.org/abs/2604.25359"
-    ],
-    "for": [
-      "builders"
-    ],
-    "state": "idea"
-  },
-  {
-    "name": "Twin Tools",
-    "room": "engineers",
-    "what": "Paste the names and descriptions of your agent's tools. It shows which two look alike, and the words that make them look alike.",
-    "who": "The person adding a tool, before it ships.",
-    "why": "An agent chooses a tool by its name and description. In one count of 378 tool providers, about one in four had two tools whose words nearly match.",
-    "source": [
-      "Count by theopslog",
-      "https://dev.to/theopslog/nearly-half-of-mcp-servers-expose-tools-an-agent-could-plausibly-confuse-30om"
     ],
     "for": [
       "builders"
@@ -203,36 +141,6 @@
     "state": "idea"
   },
   {
-    "name": "Did It Run Twice?",
-    "room": "engineers",
-    "what": "An agent pays a bill, the line drops, and it tries again. Pick the safeguards that stop the second charge, and watch which one holds.",
-    "who": "People whose agents touch money or mail.",
-    "why": "One open report describes jobs on an agent service that ran past three minutes, were started again while the first was still going, and both finished.",
-    "source": [
-      "LangGraph issue 7417",
-      "https://github.com/langchain-ai/langgraph/issues/7417"
-    ],
-    "for": [
-      "builders"
-    ],
-    "state": "idea"
-  },
-  {
-    "name": "What Survives",
-    "room": "engineers",
-    "what": "Paste a long chat and mark the rules in it. Shrink the space, and see which rules are still there when the old messages are cut or summed up.",
-    "who": "People whose agents run for hours.",
-    "why": "When a long session is squeezed, the first instructions tend to go. In one study, rules given once at the start were kept 82 to 87 percent of the time without squeezing, and 22 to 32 percent with it.",
-    "source": [
-      "NeurIPS 2026",
-      "https://neurips.cc/virtual/2026/176245"
-    ],
-    "for": [
-      "builders"
-    ],
-    "state": "idea"
-  },
-  {
     "name": "Leaky Pipe",
     "room": "engineers",
     "what": "Lay out the steps of a job and how often each one works. A thousand jobs flow through, and you see where they drip out and which check saves the most.",
@@ -248,14 +156,106 @@
     "state": "idea"
   },
   {
-    "name": "Shared Start",
+    "name": "Moving Goalposts",
     "room": "engineers",
-    "what": "Paste two requests your app sent one after the other. It marks the first letter where they differ, and what that letter costs you in a month.",
-    "who": "The person who opens the bill.",
-    "why": "Stored prompts only save money when the start is exactly the same. One clock time near the top is enough to lose it.",
+    "what": "Mark 20 of your own answers as good or bad. A few early ones come back without a word. Did you give them the same mark?",
+    "who": "The expert who decides what good means.",
+    "why": "People change what they call good while they grade, because reading answers is how they find out. One study named this criteria drift.",
     "source": [
-      "Claude docs",
-      "https://platform.claude.com/docs/en/build-with-claude/cache-diagnostics"
+      "Who Validates the Validators?",
+      "https://arxiv.org/abs/2404.12272"
+    ],
+    "for": [
+      "shippers"
+    ],
+    "state": "idea"
+  },
+  {
+    "name": "Still Teaching",
+    "room": "engineers",
+    "what": "Paste which tests passed in each run. See which ones still tell you something, which always pass, and which flip for no reason.",
+    "who": "The person who waits an hour for the tests.",
+    "why": "A test that always passes will warn you when something breaks, but it can't show you that anything got better.",
+    "source": [
+      "Anthropic",
+      "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents"
+    ],
+    "for": [
+      "builders",
+      "shippers"
+    ],
+    "state": "idea"
+  },
+  {
+    "name": "Ship or Wait",
+    "room": "engineers",
+    "what": "Read a test result, decide to ship or wait, and see what happens next. Ten rounds, with the same kinds of result your team argues about.",
+    "who": "The person everyone looks at after \"so, is it ready?\"",
+    "why": "On a well-known test of 164 questions, two versions have to be about 11 points apart before the gap means much.",
+    "source": [
+      "Paper on small tests",
+      "https://arxiv.org/html/2512.21326v2"
+    ],
+    "for": [
+      "shippers",
+      "leaders"
+    ],
+    "state": "idea"
+  },
+  {
+    "name": "Twin Tools",
+    "room": "engineers",
+    "what": "Paste the names and descriptions of your agent's tools. It shows which two look alike, and the words that make them look alike.",
+    "who": "The person adding a tool, before it ships.",
+    "why": "An agent chooses a tool by its name and description. In one count of 378 tool providers, about one in four had two tools whose words nearly match.",
+    "source": [
+      "Count by theopslog",
+      "https://dev.to/theopslog/nearly-half-of-mcp-servers-expose-tools-an-agent-could-plausibly-confuse-30om"
+    ],
+    "for": [
+      "builders"
+    ],
+    "state": "idea"
+  },
+  {
+    "name": "Did It Run Twice?",
+    "room": "engineers",
+    "what": "An agent pays a bill, the line drops, and it tries again. Pick the safeguards that stop the second charge, and watch which one holds.",
+    "who": "People whose agents touch money or mail.",
+    "why": "One open report describes jobs on an agent service that ran past three minutes, were started again while the first was still going, and both finished.",
+    "source": [
+      "LangGraph issue 7417",
+      "https://github.com/langchain-ai/langgraph/issues/7417"
+    ],
+    "for": [
+      "builders"
+    ],
+    "state": "idea"
+  },
+  {
+    "name": "Loophole",
+    "room": "engineers",
+    "what": "Paste the rule your judge uses. It lines up answers that are bad and still fit the rule, word for word. Fix the rule until nothing gets through.",
+    "who": "Whoever writes the instructions for the judge.",
+    "why": "The words \"Thought process:\" with no answer after them got a pass from GPT-4o 29 percent of the time in one test.",
+    "source": [
+      "One Token to Fool LLM-as-a-Judge",
+      "https://arxiv.org/html/2507.08794v1"
+    ],
+    "for": [
+      "builders"
+    ],
+    "state": "idea"
+  },
+  {
+    "name": "What Survives",
+    "room": "engineers",
+    "what": "Paste a long chat and mark the rules in it. Shrink the space, and see which rules are still there when the old messages are cut or summed up.",
+    "who": "People whose agents run for hours.",
+    "why": "When a long session is squeezed, the first instructions tend to go. In one study, rules given once at the start were kept 82 to 87 percent of the time without squeezing, and 22 to 32 percent with it.",
+    "source": [
+      "NeurIPS 2026",
+      "https://neurips.cc/virtual/2026/176245"
     ],
     "for": [
       "builders"

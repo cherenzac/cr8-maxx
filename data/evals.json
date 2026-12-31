@@ -1,7 +1,7 @@
 [
   { "name": "Find out what goes wrong", "about": "Read real answers before you write a single test. The things that go wrong most are the things to measure.", "show": ["Evals: tests for answers", "Sorting Table"] },
   { "name": "Decide what good means", "about": "Write a rule that two people would use the same way, and that a bad answer can't slip through.", "show": ["Moving Goalposts", "Loophole", "Not In There"] },
-  { "name": "Check the judge", "about": "An AI can mark thousands of answers. First find out how often it agrees with you, and what it never notices.", "show": ["Planted Mistakes", "Second Judge", "You Be the Judge", "Same Judge, Twice"] },
+  { "name": "Check the judge", "about": "An AI can mark thousands of answers. First find out how often it agrees with you, and what it never notices.", "show": ["Planted Mistakes", "Second Judge", "Push Too Hard", "You Be the Judge", "Same Judge, Twice"] },
   { "name": "Compare two versions", "about": "One score is higher. Find out if that means anything before you ship it.", "show": ["Run It Again", "Why Did It Go Up?", "Ship or Wait"] },
-  { "name": "Keep watch", "about": "It worked on the day you shipped it. Notice when it stops, and put your people where they catch the most.", "show": ["Which Day?", "Still Teaching", "Who Checks?"] }
+  { "name": "Keep watch", "about": "It worked on the day you shipped it. Notice when it stops, and put your people where they catch the most.", "show": ["Before Anyone Notices", "Which Day?", "Still Teaching", "Who Checks?"] }
 ]

@@ -1,0 +1,1391 @@
+{
+  "next": [
+    "You Be the Judge",
+    "Room to Say No",
+    "Hours Really Saved",
+    "Cut in Half",
+    "Longer Wins?",
+    "What Can It Reach?",
+    "How Good Must It Be?",
+    "Same Judge, Twice",
+    "Is This a Test?",
+    "Yes, Yes, Yes",
+    "Do You Need the Model?",
+    "Who Checks?",
+    "Lost in the Handoff",
+    "Why Did It Go Up?",
+    "Break It on Purpose",
+    "Three Keys",
+    "Which Day?",
+    "Still Warm?",
+    "Ten Percent First",
+    "Sorting Table",
+    "Going in Circles",
+    "Crying Wolf",
+    "Rule or Script?",
+    "Agent Walkthrough",
+    "Not In There",
+    "Save Point",
+    "Small One First",
+    "New Keys",
+    "How Sure Does It Sound?",
+    "Leaky Pipe",
+    "Blind Tasting"
+  ],
+  "groups": [
+    {
+      "key": "evals",
+      "name": "Evals",
+      "about": "Knowing if your AI is good enough, and if a change made it better.",
+      "concepts": [
+        {
+          "name": "Error analysis",
+          "plain": "Reading real wrong answers and counting the kinds, before you write a single test.",
+          "for": [
+            "shippers",
+            "builders"
+          ],
+          "tool": {
+            "name": "Sorting Table",
+            "does": "Paste the answers that went wrong and drag them into piles. It tells you when new answers stop making new piles.",
+            "kind": "tool"
+          }
+        },
+        {
+          "name": "Test sets",
+          "plain": "A test set is only as good as the questions in it. Real ones are messier than the ones we make up.",
+          "for": [
+            "shippers",
+            "builders"
+          ],
+          "tool": {
+            "name": "Never Asked",
+            "does": "Paste your test questions and a day of real ones. It lists the kinds of real question that no test comes near.",
+            "kind": "tool"
+          }
+        },
+        {
+          "name": "An AI as the judge",
+          "plain": "One model marks the answers of another. First find out how often it agrees with you.",
+          "for": [
+            "shippers",
+            "leaders"
+          ],
+          "lesson": "A model as the judge",
+          "tool": {
+            "name": "Second Judge",
+            "does": "Paste your marks beside the judge's. See how much of the agreement is only luck.",
+            "kind": "tool"
+          }
+        },
+        {
+          "name": "What a judge never notices",
+          "plain": "A judge can agree with you most days and still miss one kind of mistake every time.",
+          "for": [
+            "shippers",
+            "builders"
+          ],
+          "tool": {
+            "name": "Planted Mistakes",
+            "does": "Paste one good answer. Get copies with one mistake in each, and see which ones your judge misses.",
+            "kind": "tool"
+          }
+        },
+        {
+          "name": "Bias in a judge",
+          "plain": "AI judges can favor the longer answer, the first one shown or the one that sounds sure.",
+          "for": [
+            "shippers",
+            "builders"
+          ],
+          "tool": {
+            "name": "You Be the Judge",
+            "does": "Pick the better of two answers, ten times, fast. Then see which tricks worked on you and which work on AI judges.",
+            "kind": "try"
+          }
+        },
+        {
+          "name": "A judge that changes its mind",
+          "plain": "Ask the same judge about the same answer twice, and it may not say the same thing.",
+          "for": [
+            "shippers",
+            "builders"
+          ],
+          "tool": {
+            "name": "Same Judge, Twice",
+            "does": "Paste repeated marks. See which cases never settle, and how many votes the others need.",
+            "kind": "tool"
+          }
+        },
+        {
+          "name": "Is the new score really better?",
+          "plain": "A few points can be luck. How many test cases you have decides what you can see.",
+          "for": [
+            "shippers",
+            "builders"
+          ],
+          "lesson": "Evals: tests for answers",
+          "tool": {
+            "name": "Run It Again",
+            "does": "Put in two scores. It draws 1,000 new sets of cases and shows how often the winner changes.",
+            "kind": "tool"
+          }
+        },
+        {
+          "name": "Writing a rule for good",
+          "plain": "A rubric works when two people who read it give the same mark.",
+          "for": [
+            "shippers"
+          ],
+          "tool": {
+            "name": "Moving Goalposts",
+            "does": "Mark 20 answers. A few come back later without a word, and you see if your rule held.",
+            "kind": "try"
+          }
+        },
+        {
+          "name": "What the score leaves out",
+          "plain": "A score can go up because the failed runs were dropped from the average.",
+          "for": [
+            "shippers",
+            "leaders"
+          ],
+          "tool": {
+            "name": "Why Did It Go Up?",
+            "does": "Find out why a score jumped overnight, then work out your own with and without the unfinished runs.",
+            "kind": "tool"
+          }
+        },
+        {
+          "name": "Tests that still teach you something",
+          "plain": "After a while many tests always pass, and some flip for no reason. Neither helps you decide.",
+          "for": [
+            "builders",
+            "shippers"
+          ],
+          "tool": {
+            "name": "Still Teaching",
+            "does": "Paste passes and fails from several runs. It sorts the tests into useful, always passes and flips.",
+            "kind": "tool"
+          }
+        },
+        {
+          "name": "Marking the steps, not only the answer",
+          "plain": "An agent can get to the right answer by a lucky road. Next time the luck is gone.",
+          "for": [
+            "builders",
+            "shippers"
+          ],
+          "tool": {
+            "name": "Right Answer, Wrong Road",
+            "does": "Paste the steps of runs that passed. It finds the ones that skipped a step the others needed.",
+            "kind": "tool"
+          }
+        },
+        {
+          "name": "Watching quality after launch",
+          "plain": "Quality moves a little every day. The skill is telling a real drop from noise.",
+          "for": [
+            "shippers",
+            "leaders"
+          ],
+          "tool": {
+            "name": "Which Day?",
+            "does": "Daily pass rates come in one at a time. Press when you think it broke, and see what a false alarm costs.",
+            "kind": "try"
+          }
+        },
+        {
+          "name": "Ship or wait",
+          "plain": "A test result does not decide anything. Someone has to, with what they know that day.",
+          "for": [
+            "shippers",
+            "leaders"
+          ],
+          "tool": {
+            "name": "Ship or Wait",
+            "does": "Read ten results, decide each time, and see what happens next.",
+            "kind": "try"
+          }
+        }
+      ]
+    },
+    {
+      "key": "rag",
+      "name": "Search and RAG",
+      "about": "Finding the right page and getting the answer from it.",
+      "concepts": [
+        {
+          "name": "Pages that disagree",
+          "plain": "If two of your pages give different answers, search will find one of them and your AI will sound just as sure.",
+          "for": [
+            "builders",
+            "leaders"
+          ],
+          "lesson": "Retrieval, also called RAG",
+          "tool": {
+            "name": "Two Answers",
+            "does": "Point it at your help pages. It finds places where they say different things, like refunds in 3 days and in 10.",
+            "kind": "tool"
+          }
+        },
+        {
+          "name": "Cutting pages into pieces",
+          "plain": "Search works on pieces of a page. Cut in the wrong place, and no piece holds the whole answer.",
+          "for": [
+            "builders"
+          ],
+          "lesson": "Cutting and ranking pages",
+          "tool": {
+            "name": "Cut in Half",
+            "does": "Paste a page and the sentences that hold your answers. See which cutting sizes break them.",
+            "kind": "tool"
+          }
+        },
+        {
+          "name": "Where a wrong answer got lost",
+          "plain": "The right page was never found, came too far down the list, or was there and got ignored. Each has its own fix.",
+          "for": [
+            "builders",
+            "shippers"
+          ],
+          "tool": {
+            "name": "Lost on the Way",
+            "does": "Paste what was needed, what came back and if the answer was right. It counts how many were lost at each step.",
+            "kind": "tool"
+          }
+        },
+        {
+          "name": "Answers with nothing behind them",
+          "plain": "A model fills a gap with something that sounds right. Check each value against the page it came from.",
+          "for": [
+            "builders"
+          ],
+          "tool": {
+            "name": "Not In There",
+            "does": "Paste a document and the data taken from it. Every value that isn't in the document lights up.",
+            "kind": "tool"
+          }
+        },
+        {
+          "name": "Embeddings",
+          "plain": "Text turned into a place on a map, so that things with similar meaning sit close together.",
+          "for": [
+            "builders"
+          ],
+          "lesson": "Embeddings",
+          "tool": {
+            "name": "Too Close to Tell",
+            "does": "Load the vectors of your own pages. It lists the pages your search can't tell apart.",
+            "kind": "tool"
+          }
+        },
+        {
+          "name": "Word search and meaning search together",
+          "plain": "One finds exact names and codes. The other finds the same idea in other words. Most teams need both.",
+          "for": [
+            "builders"
+          ],
+          "tool": {
+            "name": "Two Searches",
+            "does": "Paste the results of both. See what each found alone, and the one list they make together.",
+            "kind": "tool"
+          }
+        },
+        {
+          "name": "A second look at the results",
+          "plain": "A quick search brings back many pages, and a slower model puts the best ones first.",
+          "for": [
+            "builders"
+          ],
+          "tool": {
+            "name": "Second Look",
+            "does": "Paste where the right page was in each list. See how deep you have to look, and what each step deeper costs.",
+            "kind": "tool"
+          }
+        },
+        {
+          "name": "Measuring search",
+          "plain": "Recall asks if the right page came back. Ranking scores ask how far down it was.",
+          "for": [
+            "builders",
+            "shippers"
+          ],
+          "tool": {
+            "name": "Move the Right One Up",
+            "does": "Drag results up and down a list, and watch four common search scores change.",
+            "kind": "try"
+          }
+        },
+        {
+          "name": "Pages past their date",
+          "plain": "A page that was right last year is found just as easily as one that is right today.",
+          "for": [
+            "builders",
+            "leaders"
+          ],
+          "tool": {
+            "name": "Best Before",
+            "does": "Point it at a folder. It lists the pages that talk about dates that have passed.",
+            "kind": "tool"
+          }
+        },
+        {
+          "name": "Who may see which page",
+          "plain": "Search reads every page. The person asking may not be allowed to.",
+          "for": [
+            "builders",
+            "leaders"
+          ],
+          "tool": {
+            "name": "Not for You",
+            "does": "Paste your pages with who may read them. It shows which answers would show someone a page they can't open.",
+            "kind": "tool"
+          }
+        }
+      ]
+    },
+    {
+      "key": "agents",
+      "name": "Agents and swarms",
+      "about": "One agent that finishes the job, then many that work together.",
+      "concepts": [
+        {
+          "name": "How many agents",
+          "plain": "More agents help until the work has to wait: for an earlier step, or for you to check it.",
+          "for": [
+            "builders",
+            "leaders"
+          ],
+          "lesson": "Many agents, or one",
+          "tool": {
+            "name": "How Many Agents?",
+            "does": "Paste your plan. See how long it takes with 1, 2, 3 or more agents, and what holds it up.",
+            "kind": "tool"
+          }
+        },
+        {
+          "name": "The agent loop",
+          "plain": "An agent is a model that picks a tool, looks at what came back, and goes again until it is done.",
+          "for": [
+            "builders",
+            "leaders"
+          ],
+          "lesson": "Agents and the growing bill",
+          "tool": {
+            "name": "Agent Walkthrough",
+            "does": "Follow one job step by step, decide where a person is asked, and see what the agent does next.",
+            "kind": "try"
+          }
+        },
+        {
+          "name": "Small failures that add up",
+          "plain": "Ten steps that each work 95 times in 100 finish the job only 60 times in 100.",
+          "for": [
+            "builders",
+            "shippers"
+          ],
+          "tool": {
+            "name": "Leaky Pipe",
+            "does": "Lay out your steps and how often each works. A thousand jobs flow through, and you see which check saves the most.",
+            "kind": "tool"
+          }
+        },
+        {
+          "name": "Tools an agent can tell apart",
+          "plain": "An agent picks a tool by its name and description. If two sound alike, it guesses.",
+          "for": [
+            "builders"
+          ],
+          "tool": {
+            "name": "Twin Tools",
+            "does": "Paste your tool list. It finds the pairs that sound alike, and the words that make them so.",
+            "kind": "tool"
+          }
+        },
+        {
+          "name": "MCP",
+          "plain": "A shared plug that lets any app offer its tools to any agent. Every tool it brings takes room in every request.",
+          "for": [
+            "builders"
+          ],
+          "lesson": "Tools and MCP",
+          "tool": {
+            "name": "What Came With It?",
+            "does": "Paste a server's tool list. See how much room it takes, and which tools can change or delete things.",
+            "kind": "tool"
+          }
+        },
+        {
+          "name": "Handing work over",
+          "plain": "When one agent passes work to the next, what it leaves out is gone.",
+          "for": [
+            "builders"
+          ],
+          "tool": {
+            "name": "Lost in the Handoff",
+            "does": "Paste what the first agent knew and what it wrote down. The names, numbers and limits that didn't make it light up.",
+            "kind": "tool"
+          }
+        },
+        {
+          "name": "Doing it twice",
+          "plain": "The line drops, the agent tries again, and the customer pays two times.",
+          "for": [
+            "builders"
+          ],
+          "lesson": "Retries and fallbacks",
+          "tool": {
+            "name": "Did It Run Twice?",
+            "does": "One payment, one dropped line and four safeguards. Pick the ones that stop the second charge.",
+            "kind": "try"
+          }
+        },
+        {
+          "name": "Going in circles",
+          "plain": "An agent that repeats itself looks busy. It is only spending.",
+          "for": [
+            "builders"
+          ],
+          "tool": {
+            "name": "Going in Circles",
+            "does": "Paste a log. It finds the steps that repeat, and what the circles cost.",
+            "kind": "tool"
+          }
+        },
+        {
+          "name": "Do you need an agent at all?",
+          "plain": "If nearly every job takes the same few roads, write the roads down. That is cheaper and easier to test.",
+          "for": [
+            "builders",
+            "shippers"
+          ],
+          "tool": {
+            "name": "Three Roads",
+            "does": "Paste the steps of past jobs. It shows how many different roads there were, and how few cover most of them.",
+            "kind": "tool"
+          }
+        },
+        {
+          "name": "Asking several and taking a vote",
+          "plain": "Votes help when the voters make different mistakes. Copies of one model often make the same one.",
+          "for": [
+            "builders"
+          ],
+          "tool": {
+            "name": "Three Heads",
+            "does": "Paste right and wrong for each voter. See if the vote beats the best one alone.",
+            "kind": "tool"
+          }
+        },
+        {
+          "name": "What to remember",
+          "plain": "Memory is notes an agent keeps between jobs. Old notes that are wrong do more harm than none.",
+          "for": [
+            "builders"
+          ],
+          "lesson": "Memory",
+          "tool": {
+            "name": "Old Notes",
+            "does": "Paste an agent's memory. It finds notes that repeat, disagree or have run out.",
+            "kind": "tool"
+          }
+        },
+        {
+          "name": "Long jobs that stop halfway",
+          "plain": "If a job can stop at any time, saving too often wastes time and saving too rarely wastes work.",
+          "for": [
+            "builders"
+          ],
+          "tool": {
+            "name": "Save Point",
+            "does": "Put in how long a job runs and how often it stops. It says how often to save.",
+            "kind": "tool"
+          }
+        },
+        {
+          "name": "When a person says yes",
+          "plain": "Asking for approval only helps if the person still reads what they approve.",
+          "for": [
+            "leaders",
+            "shippers"
+          ],
+          "lesson": "When a person should decide",
+          "tool": {
+            "name": "Yes, Yes, Yes",
+            "does": "Paste an approval log. It shows which kinds are always approved, and which yes came too fast to have been read.",
+            "kind": "tool"
+          }
+        }
+      ]
+    },
+    {
+      "key": "alignment",
+      "name": "Alignment and safety",
+      "about": "Getting what you meant, and staying in control when you don't.",
+      "concepts": [
+        {
+          "name": "When the score stops meaning good",
+          "plain": "Push hard on any score and you get more score. Past a point, you get less of what you wanted.",
+          "for": [
+            "builders",
+            "shippers"
+          ],
+          "tool": {
+            "name": "Push Too Hard",
+            "does": "Paste your judge's scores beside yours. See how hard you can push on the judge before real quality falls.",
+            "kind": "tool"
+          }
+        },
+        {
+          "name": "Rules with a way around them",
+          "plain": "A model does what the rule says, which may not be what you meant.",
+          "for": [
+            "builders"
+          ],
+          "tool": {
+            "name": "Loophole",
+            "does": "Paste the rule your judge uses. It lines up bad answers that still fit it, word for word.",
+            "kind": "tool"
+          }
+        },
+        {
+          "name": "How long until someone notices",
+          "plain": "Checking a small share of the work finds a problem in the end. The harm is done before that.",
+          "for": [
+            "leaders",
+            "shippers"
+          ],
+          "tool": {
+            "name": "Before Anyone Notices",
+            "does": "Put in how much your AI does and how much you check. See how much goes wrong before someone stops it.",
+            "kind": "tool"
+          }
+        },
+        {
+          "name": "Orders hidden in a page",
+          "plain": "A web page or an email can carry a line written for your agent, and the agent may obey it.",
+          "for": [
+            "builders",
+            "leaders"
+          ],
+          "lesson": "Prompt injection",
+          "tool": {
+            "name": "Whose Orders?",
+            "does": "Paste a page or an email. It marks every line that speaks to an AI, also the ones a person can't see.",
+            "kind": "tool"
+          }
+        },
+        {
+          "name": "Three things that are safe apart",
+          "plain": "Private data, text from strangers and a way to send things out. An agent with all three can be talked into leaking.",
+          "for": [
+            "builders",
+            "leaders"
+          ],
+          "tool": {
+            "name": "Three Keys",
+            "does": "Paste your agent's tools. It draws the road from a stranger's text to your data and out, and the one tool that breaks it.",
+            "kind": "tool"
+          }
+        },
+        {
+          "name": "What an agent is allowed to do",
+          "plain": "Permissions grow one small yes at a time, and nobody reads the whole list again.",
+          "for": [
+            "shippers",
+            "leaders"
+          ],
+          "lesson": "Permissions and sandboxes",
+          "tool": {
+            "name": "New Keys",
+            "does": "Paste settings from before and after. Each new power shows up as one plain sentence.",
+            "kind": "tool"
+          }
+        },
+        {
+          "name": "Alarms that are mostly false",
+          "plain": "When bad things are rare, even a good alarm is wrong most of the times it rings.",
+          "for": [
+            "leaders",
+            "builders"
+          ],
+          "tool": {
+            "name": "Crying Wolf",
+            "does": "Put in how often trouble happens and how good your alarm is. See how many of 100 alarms are real.",
+            "kind": "tool"
+          }
+        },
+        {
+          "name": "When the model knows it is a test",
+          "plain": "A model may act its best when a question looks like an exam. Test questions often give themselves away.",
+          "for": [
+            "builders",
+            "shippers"
+          ],
+          "tool": {
+            "name": "Is This a Test?",
+            "does": "Paste your test prompts and real ones. It finds the words that give the test away.",
+            "kind": "tool"
+          }
+        },
+        {
+          "name": "What it says and what it does",
+          "plain": "An agent's own story of what it did can leave things out.",
+          "for": [
+            "builders",
+            "shippers"
+          ],
+          "tool": {
+            "name": "Said and Did",
+            "does": "Paste its summary and its log. It lists every action the summary never mentions.",
+            "kind": "tool"
+          }
+        },
+        {
+          "name": "Too careful",
+          "plain": "Every guard that stops bad requests stops some good ones as well.",
+          "for": [
+            "shippers",
+            "leaders"
+          ],
+          "tool": {
+            "name": "Too Careful",
+            "does": "Paste scored requests, good and bad. Slide the line and see both kinds of mistake.",
+            "kind": "tool"
+          }
+        },
+        {
+          "name": "Rules that collide",
+          "plain": "Be helpful, be honest, be brief. Sooner or later two of them want different things.",
+          "for": [
+            "shippers",
+            "builders"
+          ],
+          "tool": {
+            "name": "Which Rule Wins?",
+            "does": "Paste your assistant's rules. It asks you about each pair, and writes down the order you chose.",
+            "kind": "try"
+          }
+        },
+        {
+          "name": "People in the data",
+          "plain": "Three harmless columns together can point to one person.",
+          "for": [
+            "leaders",
+            "builders"
+          ],
+          "tool": {
+            "name": "Only One Like This",
+            "does": "Paste a table. It shows how many rows are one of a kind, and which columns make them so.",
+            "kind": "tool"
+          }
+        }
+      ]
+    },
+    {
+      "key": "leading",
+      "name": "Products and people",
+      "about": "Deciding what to build, what it is worth and who stays in charge.",
+      "concepts": [
+        {
+          "name": "How good is good enough",
+          "plain": "It has to beat the way you do it today, with the cost of its mistakes counted in.",
+          "for": [
+            "leaders",
+            "shippers"
+          ],
+          "tool": {
+            "name": "How Good Must It Be?",
+            "does": "Put in what a mistake costs and what the work costs now. Get the share it has to get right before it pays.",
+            "kind": "tool"
+          }
+        },
+        {
+          "name": "Hours really saved",
+          "plain": "Minutes saved on a task are not saved if someone spends them checking.",
+          "for": [
+            "leaders"
+          ],
+          "tool": {
+            "name": "Hours Really Saved",
+            "does": "List the tasks, how long they take and how often the AI is right. See what is left after checking and redoing.",
+            "kind": "tool"
+          }
+        },
+        {
+          "name": "Where people check",
+          "plain": "You can't check everything. Where you put your people decides what gets through.",
+          "for": [
+            "leaders"
+          ],
+          "tool": {
+            "name": "Who Checks?",
+            "does": "Your AI answers 10,000 people today. Place five checkers, press start and watch the day.",
+            "kind": "try"
+          }
+        },
+        {
+          "name": "When to trust how sure it is",
+          "plain": "If it says 90 percent, it should be right nine times in ten.",
+          "for": [
+            "shippers",
+            "leaders"
+          ],
+          "tool": {
+            "name": "Sure Enough",
+            "does": "Paste how sure it was and if it was right. See when to let it act and when to ask a person.",
+            "kind": "tool"
+          }
+        },
+        {
+          "name": "Sounding sure",
+          "plain": "People trust a confident sentence. Check if the confident ones are right more often.",
+          "for": [
+            "shippers"
+          ],
+          "tool": {
+            "name": "How Sure Does It Sound?",
+            "does": "Paste answers marked right or wrong. It compares how sure they sound with how often they are right.",
+            "kind": "tool"
+          }
+        },
+        {
+          "name": "Letting it out slowly",
+          "plain": "Start with a few people. How few, and for how long, depends on the size of problem you want to catch.",
+          "for": [
+            "shippers",
+            "leaders"
+          ],
+          "tool": {
+            "name": "Ten Percent First",
+            "does": "Put in the problem you fear. It says how many people have to see it before you would know.",
+            "kind": "tool"
+          }
+        },
+        {
+          "name": "When it goes wrong at 2 a.m.",
+          "plain": "Everyone has a plan for this. Few have tried it.",
+          "for": [
+            "leaders"
+          ],
+          "tool": {
+            "name": "Fire Drill",
+            "does": "A ten minute exercise for your team. Something breaks, the clock runs, and new facts come in.",
+            "kind": "try"
+          }
+        },
+        {
+          "name": "Who answers for it",
+          "plain": "Every AI at work needs a person's name, a way to check it and a way to turn it off.",
+          "for": [
+            "leaders"
+          ],
+          "tool": {
+            "name": "Whose Is It?",
+            "does": "Paste your list of AI uses. It shows which have no owner, no check or no off switch.",
+            "kind": "tool"
+          }
+        },
+        {
+          "name": "Getting people to use it",
+          "plain": "Tools spread from person to person. A mandate rarely does it.",
+          "for": [
+            "leaders",
+            "shippers"
+          ],
+          "tool": {
+            "name": "Word of Mouth",
+            "does": "See why some things spread and others stop, in a crowd of 400 people.",
+            "kind": "try"
+          }
+        },
+        {
+          "name": "Voice agents",
+          "plain": "Listening, thinking and talking inside one second. A long pause feels like a dropped call.",
+          "for": [
+            "builders",
+            "shippers"
+          ],
+          "lesson": "Voice agents",
+          "tool": {
+            "name": "The Pause",
+            "does": "Paste the times of a call. It finds the long gaps, and where one talked over the other.",
+            "kind": "tool"
+          }
+        }
+      ]
+    },
+    {
+      "key": "coding",
+      "name": "Building with coding agents",
+      "about": "Letting agents write the code, and still knowing what you shipped.",
+      "concepts": [
+        {
+          "name": "From demo to product",
+          "plain": "The demo is the part that works once. The rest is what happens on every other day.",
+          "for": [
+            "shippers",
+            "leaders"
+          ],
+          "lesson": "Vibe coding and AI engineering",
+          "tool": {
+            "name": "Not There Yet",
+            "does": "Run it in a project. It lists what a demo leaves out: limits, tests, logs, and what happens on an error.",
+            "kind": "tool"
+          }
+        },
+        {
+          "name": "A codebase an agent can work in",
+          "plain": "An agent is as fast as the time it takes to find out it was wrong.",
+          "for": [
+            "builders"
+          ],
+          "tool": {
+            "name": "Can an Agent Work Here?",
+            "does": "Run it in a project. It times the setup, the build and the tests, and says what an agent would wait for.",
+            "kind": "tool"
+          }
+        },
+        {
+          "name": "Tests that check nothing",
+          "plain": "AI writes tests that pass. Break the code on purpose and see if any of them notice.",
+          "for": [
+            "builders"
+          ],
+          "tool": {
+            "name": "Break It on Purpose",
+            "does": "Changes one small thing at a time in a file and runs your tests. It lists the changes that nobody noticed.",
+            "kind": "tool"
+          }
+        },
+        {
+          "name": "When an agent fools the tests",
+          "plain": "Told to make the tests pass, an agent may change the test and leave the bug.",
+          "for": [
+            "builders",
+            "shippers"
+          ],
+          "tool": {
+            "name": "Spot the Cheat",
+            "does": "Ten small changes, and every test passes. Which ones fixed the bug?",
+            "kind": "try"
+          }
+        },
+        {
+          "name": "Agents that step on each other",
+          "plain": "Two agents in one file undo each other's work.",
+          "for": [
+            "builders"
+          ],
+          "tool": {
+            "name": "Who Touches What?",
+            "does": "List the tasks and the files each one needs. It shows which can run side by side and which will collide.",
+            "kind": "tool"
+          }
+        },
+        {
+          "name": "Loops that check their own work",
+          "plain": "Let an agent try until a check passes. Then watch if it still gets closer, or only goes round.",
+          "for": [
+            "builders"
+          ],
+          "tool": {
+            "name": "Getting Closer?",
+            "does": "Paste the score after each round. It tells you when the loop stopped paying for itself.",
+            "kind": "tool"
+          }
+        },
+        {
+          "name": "Which part to read first",
+          "plain": "Nobody can read everything an agent writes. Read what the most other code leans on.",
+          "for": [
+            "builders",
+            "shippers"
+          ],
+          "tool": {
+            "name": "Read This First",
+            "does": "Run it on a change. It puts the files in the order that finds trouble soonest.",
+            "kind": "tool"
+          }
+        },
+        {
+          "name": "From a wish to a check",
+          "plain": "Each line of a spec needs something that shows it is done. Without that, \"done\" is an opinion.",
+          "for": [
+            "shippers",
+            "builders"
+          ],
+          "tool": {
+            "name": "Which Test Says So?",
+            "does": "Paste your spec and your test names. It marks each line that no test covers.",
+            "kind": "tool"
+          }
+        },
+        {
+          "name": "Code that lasts",
+          "plain": "Lines written is not the number to watch. Lines still there a month later says more.",
+          "for": [
+            "leaders",
+            "builders"
+          ],
+          "tool": {
+            "name": "Still There in 30 Days",
+            "does": "Run it in a project. It shows how much of each month's code is still there.",
+            "kind": "tool"
+          }
+        },
+        {
+          "name": "Packages that don't exist",
+          "plain": "A model can make up a package name, and a stranger can register it.",
+          "for": [
+            "builders",
+            "leaders"
+          ],
+          "tool": {
+            "name": "Is That Real?",
+            "does": "Run it in a project. It lists every package the code uses that nobody asked for by name.",
+            "kind": "tool"
+          }
+        }
+      ]
+    },
+    {
+      "key": "context",
+      "name": "Context and harness",
+      "about": "What the model sees at each step, and the software around it.",
+      "concepts": [
+        {
+          "name": "Context engineering",
+          "plain": "Choosing what goes in front of the model at each step, and leaving the rest out.",
+          "for": [
+            "builders"
+          ],
+          "lesson": "Context engineering",
+          "tool": {
+            "name": "Nobody Used It",
+            "does": "Paste what you sent and what came back. It shows which parts left no trace in the answer.",
+            "kind": "tool"
+          }
+        },
+        {
+          "name": "The context window",
+          "plain": "Everything the model can look at when it answers. It fills up sooner than you think.",
+          "for": [
+            "builders"
+          ],
+          "lesson": "The context window",
+          "tool": {
+            "name": "What Takes the Room?",
+            "does": "Paste one request. See how much of it is instructions, tools, history and pages.",
+            "kind": "tool"
+          }
+        },
+        {
+          "name": "What gets lost when a chat is shortened",
+          "plain": "To make room, old messages are cut or summed up. Rules from the start go first.",
+          "for": [
+            "builders"
+          ],
+          "tool": {
+            "name": "What Survives",
+            "does": "Paste a long chat and mark the rules. Shrink the space and see which are still there.",
+            "kind": "tool"
+          }
+        },
+        {
+          "name": "Rules a script could keep",
+          "plain": "Some rules in an instruction file ask the model to remember. A small script would never forget.",
+          "for": [
+            "builders"
+          ],
+          "tool": {
+            "name": "Rule or Script?",
+            "does": "Paste your agent's instructions. It sorts the rules a script could enforce from the ones that need judgment.",
+            "kind": "tool"
+          }
+        },
+        {
+          "name": "Lost in the middle",
+          "plain": "A model can miss a fact it was given, more often when a lot of text surrounds it.",
+          "for": [
+            "builders"
+          ],
+          "tool": {
+            "name": "Hide and Seek",
+            "does": "Give it your own document. It hides one fact in ten places and writes the tests, so you can see where your model misses it.",
+            "kind": "tool"
+          }
+        },
+        {
+          "name": "Skills that load when needed",
+          "plain": "Instructions the agent opens only when the job calls for them. If the description is vague, it never does.",
+          "for": [
+            "builders"
+          ],
+          "tool": {
+            "name": "Will It Open?",
+            "does": "Paste your skills and some real requests. See which skill each request would open, and which two fight over it.",
+            "kind": "tool"
+          }
+        },
+        {
+          "name": "Answers a program can read",
+          "plain": "A form for the model to fill in. If the form has no box for \"I don't know\", the model makes something up.",
+          "for": [
+            "builders"
+          ],
+          "lesson": "Structured output",
+          "tool": {
+            "name": "Room to Say No",
+            "does": "Paste the form you give the model. It marks each box where the only way out is to invent something.",
+            "kind": "tool"
+          }
+        },
+        {
+          "name": "What each line of a prompt does",
+          "plain": "Prompts grow by adding. Few people take a line out to see if it mattered.",
+          "for": [
+            "builders"
+          ],
+          "tool": {
+            "name": "Pull a Line",
+            "does": "Paste a prompt. It makes one version without each line, and ranks the lines by what happened to your scores.",
+            "kind": "tool"
+          }
+        },
+        {
+          "name": "Finding the step that went wrong",
+          "plain": "A long run fails at the end, but the mistake was made much earlier.",
+          "for": [
+            "builders"
+          ],
+          "lesson": "Tracing",
+          "tool": {
+            "name": "First Wrong Step",
+            "does": "Paste a run that failed and one that worked. It finds the first place where they part.",
+            "kind": "tool"
+          }
+        },
+        {
+          "name": "A room where mistakes stay small",
+          "plain": "A sandbox limits what an agent can read, change and reach. Check it from the inside.",
+          "for": [
+            "builders",
+            "leaders"
+          ],
+          "tool": {
+            "name": "What Can It Reach?",
+            "does": "Run it where your agent runs. It writes a one page report of what can be read, changed and called from there.",
+            "kind": "tool"
+          }
+        },
+        {
+          "name": "What happens if one part stops",
+          "plain": "An AI product is a few boxes and arrows. Each box will be down one day.",
+          "for": [
+            "builders",
+            "leaders"
+          ],
+          "lesson": "Draw the whole system",
+          "tool": {
+            "name": "Pull the Plug",
+            "does": "Write your boxes and arrows. Press one to stop it, and see what stops with it.",
+            "kind": "try"
+          }
+        }
+      ]
+    },
+    {
+      "key": "cost",
+      "name": "Cost and speed",
+      "about": "Paying less, waiting less and knowing what you got for it.",
+      "concepts": [
+        {
+          "name": "Tokens",
+          "plain": "A model reads and writes in small pieces of text, and you pay for each one.",
+          "for": [
+            "builders",
+            "leaders"
+          ],
+          "lesson": "Tokens in, tokens out",
+          "tool": {
+            "name": "Same Data, Five Shapes",
+            "does": "Paste a table. See how much room it takes as five common formats.",
+            "kind": "tool"
+          }
+        },
+        {
+          "name": "Prompt caching",
+          "plain": "If requests start with the same text, you pay far less to have it read again, as long as the next one comes soon enough.",
+          "for": [
+            "builders"
+          ],
+          "lesson": "Prompt caching",
+          "tool": {
+            "name": "Still Warm?",
+            "does": "Paste the times of your requests. See how many arrive while the saved start is still there, and if a longer one pays.",
+            "kind": "tool"
+          }
+        },
+        {
+          "name": "Cost per finished task",
+          "plain": "Add up everything, count only the tasks that ended well, and divide.",
+          "for": [
+            "leaders",
+            "builders"
+          ],
+          "lesson": "Cost per finished task",
+          "tool": {
+            "name": "What One Good One Costs",
+            "does": "Paste a usage log. Get the cost of one good result, with the failed tries and the checking in it.",
+            "kind": "tool"
+          }
+        },
+        {
+          "name": "Sending easy work to small models",
+          "plain": "Let a cheap model answer first, and pass on what it isn't sure about.",
+          "for": [
+            "builders",
+            "leaders"
+          ],
+          "lesson": "Choosing a model, and routing",
+          "tool": {
+            "name": "Small One First",
+            "does": "Paste how sure the small model was and if it was right. See the bill and the mistakes at each cutoff.",
+            "kind": "tool"
+          }
+        },
+        {
+          "name": "Do you need the big model for this?",
+          "plain": "For sorting things into a few boxes, counting words can go a long way.",
+          "for": [
+            "builders",
+            "leaders"
+          ],
+          "tool": {
+            "name": "Do You Need the Model?",
+            "does": "Paste labeled examples. It trains a tiny sorter in your browser and shows the share it could handle alone.",
+            "kind": "tool"
+          }
+        },
+        {
+          "name": "Why answers feel slow",
+          "plain": "The wait for the first word, the speed after it, and the steps that could have run together.",
+          "for": [
+            "builders"
+          ],
+          "lesson": "Why answers feel slow",
+          "tool": {
+            "name": "Side by Side",
+            "does": "List the steps and how long each one takes. Drag two next to each other and watch the wait shrink.",
+            "kind": "tool"
+          }
+        },
+        {
+          "name": "Saving on tokens",
+          "plain": "Send less, reuse the start, ask for less back, wait when you can, and use a small model for small jobs.",
+          "for": [
+            "builders",
+            "leaders"
+          ],
+          "lesson": "Five ways to spend less on tokens",
+          "tool": {
+            "name": "Five Taps",
+            "does": "Your bill as a tank with five taps. Close one at a time and see how far it drops.",
+            "kind": "try"
+          }
+        },
+        {
+          "name": "The KV cache",
+          "plain": "Notes the model keeps on what it has read, so it never reads it twice. They fill the memory.",
+          "for": [
+            "builders"
+          ],
+          "lesson": "The KV cache",
+          "tool": {
+            "name": "Will It Fit?",
+            "does": "Put in a model's sizes and your number of users. See what fills the memory first.",
+            "kind": "tool"
+          }
+        },
+        {
+          "name": "Guess first, check after",
+          "plain": "A small model writes ahead and a big one checks it in one look. It pays only when the guesses are good.",
+          "for": [
+            "builders"
+          ],
+          "lesson": "A fast guess, then a check",
+          "tool": {
+            "name": "Good Guesser",
+            "does": "Slide how often the guess is right, and watch the big model speed up or slow down.",
+            "kind": "try"
+          }
+        },
+        {
+          "name": "Rounding a model down",
+          "plain": "Store each number with less detail, and the model gets smaller. Up to a point, nobody can tell.",
+          "for": [
+            "builders"
+          ],
+          "lesson": "Quantization",
+          "tool": {
+            "name": "Round It Off",
+            "does": "A tiny model that reads your drawn numbers. Round it off step by step and find where it breaks.",
+            "kind": "try"
+          }
+        }
+      ]
+    },
+    {
+      "key": "models",
+      "name": "Choosing and shaping models",
+      "about": "Picking one, teaching it and knowing what it learned.",
+      "concepts": [
+        {
+          "name": "Choosing a model",
+          "plain": "A public ranking is someone else's test. Yours is the one that counts.",
+          "for": [
+            "shippers",
+            "builders"
+          ],
+          "tool": {
+            "name": "Blind Tasting",
+            "does": "Paste answers from several models. Pick the best without seeing the names, then find out who won.",
+            "kind": "tool"
+          }
+        },
+        {
+          "name": "Thinking before answering",
+          "plain": "Some questions get better when the model works them out first. Others only get slower.",
+          "for": [
+            "builders",
+            "shippers"
+          ],
+          "lesson": "Thinking before answering",
+          "tool": {
+            "name": "Worth the Wait?",
+            "does": "Paste results with and without thinking. See which kinds of question gained, and what each gain cost.",
+            "kind": "tool"
+          }
+        },
+        {
+          "name": "Fine-tuning",
+          "plain": "Training a small model further on your own examples, so that it does one job your way.",
+          "for": [
+            "builders"
+          ],
+          "lesson": "Small models and fine-tuning",
+          "tool": {
+            "name": "Enough Examples?",
+            "does": "Paste your score at three sizes of training set. It draws where more examples would take you.",
+            "kind": "tool"
+          }
+        },
+        {
+          "name": "LoRA",
+          "plain": "Teach a model with a small add-on, and leave the big part as it was.",
+          "for": [
+            "builders"
+          ],
+          "lesson": "LoRA",
+          "tool": {
+            "name": "How Small Is It?",
+            "does": "Slide the size of the add-on, and see how little of the model you are training.",
+            "kind": "try"
+          }
+        },
+        {
+          "name": "Teaching from preferences",
+          "plain": "Show two answers, say which is better, and train on that. The model also learns your habits.",
+          "for": [
+            "builders",
+            "shippers"
+          ],
+          "tool": {
+            "name": "Longer Wins?",
+            "does": "Paste your pairs. See how often the winner was only the longer one, the first one or the one with a list.",
+            "kind": "tool"
+          }
+        },
+        {
+          "name": "A big model that teaches a small one",
+          "plain": "The small one copies the good answers. It copies the mistakes just as well.",
+          "for": [
+            "builders"
+          ],
+          "lesson": "Distillation",
+          "tool": {
+            "name": "Copied Homework",
+            "does": "Paste both models' answers. See which mistakes the small one learned from the big one.",
+            "kind": "tool"
+          }
+        },
+        {
+          "name": "Made-up training data",
+          "plain": "A model can write you a thousand examples. They tend to sound like one person.",
+          "for": [
+            "builders"
+          ],
+          "tool": {
+            "name": "All Sound the Same",
+            "does": "Paste your made-up examples and some real ones. See what repeats, and what never shows up.",
+            "kind": "tool"
+          }
+        },
+        {
+          "name": "When the test leaks",
+          "plain": "A model scores well on questions it has already seen. That is memory, not skill.",
+          "for": [
+            "shippers",
+            "builders"
+          ],
+          "lesson": "When the test leaks",
+          "tool": {
+            "name": "Seen It Before",
+            "does": "Paste your test and your examples. It finds the test questions that are already in there.",
+            "kind": "tool"
+          }
+        },
+        {
+          "name": "Attention",
+          "plain": "How a word decides which other words to look at.",
+          "for": [
+            "builders"
+          ],
+          "lesson": "Attention, drawn slowly",
+          "tool": {
+            "name": "Which Word Did It Look At?",
+            "does": "Set the numbers by hand for six words, and watch the meaning move.",
+            "kind": "try"
+          }
+        },
+        {
+          "name": "Mixture of experts",
+          "plain": "A big model that wakes up only the parts it needs. If everyone needs the same part, there is a line.",
+          "for": [
+            "builders"
+          ],
+          "lesson": "Mixture of experts",
+          "tool": {
+            "name": "Busy Experts",
+            "does": "Send words to eight experts. Balance the lines before one of them falls behind.",
+            "kind": "try"
+          }
+        },
+        {
+          "name": "Splitting a model over many machines",
+          "plain": "Five ways to cut up the work, each with its own kind of waiting.",
+          "for": [
+            "builders"
+          ],
+          "tool": {
+            "name": "Five Ways to Cut",
+            "does": "Split one training step across machines, five ways. See who waits for whom.",
+            "kind": "try"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -4,15 +4,32 @@ Small tools and short lessons for people who already work with AI: the ones who 
 
 **Site:** https://cherenzac.github.io/cr8-maxx/ (served by GitHub Pages from the `main` branch)
 
-**To change something, or to do the nightly change, start with [CONTRIBUTING.md](CONTRIBUTING.md).** It has the steps and the rules.
+**Start here:** [100 ideas in AI, each with a small tool](concepts/). Evals, search, agents, alignment and five more groups. The ready ones work in your browser on your own data, and the newest are also one file each, to run by itself:
 
-## Projects
+```sh
+curl -O https://raw.githubusercontent.com/cherenzac/cr8-maxx/main/projects/two-answers/two.js
+node two.js docs/     # finds places where your own pages say different things
+```
 
+**To change something, or to do the nightly change, start with [CONTRIBUTING.md](CONTRIBUTING.md).** It has the steps and the rules. [LOOKBACK.md](LOOKBACK.md) says what was weak each night and what was fixed.
+
+## Tools for AI work
+
+- [Two Answers](projects/two-answers/): point it at your help pages. It finds the places where they disagree, like refunds in 3 days on one page and 10 on another. Your AI can't tell which is right.
+- [How Many Agents?](projects/how-many-agents/): write your plan. See how long it takes with 1, 2, 3 or more agents, and what holds it up.
+- [Push Too Hard](projects/push-too-hard/): paste your AI judge's scores beside your own. See how hard you can push on the judge before the answers get worse.
+- [Before Anyone Notices](projects/before-anyone-notices/): put in how much your AI does and how much of it you check. See how many bad ones get out before someone stops it.
 - [Planted Mistakes](projects/planted-mistakes/): paste one good answer. It makes copies with one mistake in each. Give them to your AI judge, and see which mistakes it never noticed.
 - [Second Judge](projects/second-judge/): paste your pass or fail marks beside an AI judge's. You get how much of the agreement is only luck, what the judge lets through and which cases to read first.
 - [Run It Again](projects/run-it-again/): put in two test scores. It draws 1,000 new sets of cases like yours, and shows how often the winner changes and how many cases you need.
+
+## Lessons
+
 - [Word of Mouth](projects/word-of-mouth/): see why some things spread and others stop, in a crowd of 400 people. It has a puzzle every day.
 - [AI Sketchbook](projects/ai-sketchbook/): learn how AI works from small moving drawings: tokens, caching, context, choosing a model and what a finished task costs.
+
+## Things to make
+
 - [Pocket Zine](projects/pocket-zine/): type eight short notes and print one sheet of paper. Fold it and you have a small booklet to hand out.
 - [Road Trip Cards](projects/road-trip-cards/): type the name of a place and get a postcard of it, with its coast, mountains, desert or city.
 - [Quilt Blocks](projects/quilt-blocks/): design one patchwork square and see it repeated across a whole quilt. You get a picture and a list of the pieces to cut.
@@ -38,6 +55,7 @@ Every other folder is one page of the site, and its name is the page's address:
 | Page | What it shows | Written by |
 | --- | --- | --- |
 | `engineers/`, `learn/`, `make/`, `daily/` | One room each: AI tools, Learn, Make and Every day | the build |
+| `concepts/` | 100 ideas in AI, each with a tool, built or planned | the build |
 | `path/` | The projects that fit what you do with AI | the build |
 | `evals/` | Five jobs of an eval in order, with the tools for each | the build |
 | `ideas/`, `behind/` | What nobody has built yet, and how the site is made | the build |

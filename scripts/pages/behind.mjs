@@ -58,10 +58,19 @@ const everyIdea = page({
   color: 'behind',
   title: 'Every idea: cr8-maxx',
   name: 'Every idea',
-  lead: 'What nobody has built yet, room by room, in the order it will be built. A new idea joins the list most weeks.',
+  lead: 'What nobody has built yet, room by room, in the order it will be built. For AI tools there is a longer list, 100 ideas in AI.',
   body: rooms
     .filter((room) => ideasIn(room).length)
-    .map((room) => block(`<a href="../${room.path}">${escape(room.name)}</a>`, '', benchList(ideasIn(room)), room.key))
+    .map((room) =>
+      block(
+        `<a href="../${room.path}">${escape(room.name)}</a>`,
+        room.key === 'engineers'
+          ? 'These have a source behind them. <a href="../concepts/">See all 100 ideas in AI</a>'
+          : '',
+        benchList(ideasIn(room)),
+        room.key,
+      ),
+    )
     .join('\n'),
 });
 

@@ -1,5 +1,21 @@
 [
   {
+    "ask": "Our help bot gives two different answers.",
+    "to": "projects/two-answers/"
+  },
+  {
+    "ask": "Would more agents make this faster?",
+    "to": "projects/how-many-agents/"
+  },
+  {
+    "ask": "The judge's scores go up, and the answers don't get better.",
+    "to": "projects/push-too-hard/"
+  },
+  {
+    "ask": "If our AI breaks tonight, how bad is it by morning?",
+    "to": "projects/before-anyone-notices/"
+  },
+  {
     "ask": "My new prompt scored higher. Is it really better?",
     "to": "projects/run-it-again/"
   },

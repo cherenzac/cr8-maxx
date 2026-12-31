@@ -82,3 +82,31 @@ export function find(name) {
     };
   throw new Error(`"${name}" is not a project, a lesson or an idea`);
 }
+
+// ---- the hundred ideas in data/concepts.json, with what is built so far ----
+const conceptData = json('data/concepts.json');
+const slug = (text) =>
+  text
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '');
+const built = (name) => {
+  const project = projects.some((p) => p.name === name) || lessons.some((l) => l.title === name);
+  return project ? find(name) : null;
+};
+/** Each group with its concepts. live is what find() gives once the tool is built, and nothing before that. */
+export const conceptGroups = conceptData.groups.map((group) => ({
+  ...group,
+  concepts: group.concepts.map((c) => ({
+    ...c,
+    id: slug(c.name),
+    group: group.name,
+    live: built(c.tool.name),
+    lesson: c.lesson && { name: c.lesson, ...built(c.lesson) },
+  })),
+}));
+export const concepts = conceptGroups.flatMap((group) => group.concepts);
+/** The tools to build, in order. A tool leaves this list by itself when it is done. */
+export const nextTools = conceptData.next
+  .map((name) => concepts.find((c) => c.tool.name === name))
+  .filter((c) => !c.live);

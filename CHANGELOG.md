@@ -4,6 +4,13 @@ Newest first. One entry per night of work, with only what actually changed.
 
 ## 2026-12-30
 
+- A page for 100 ideas in AI that people want to understand, in nine groups: evals, search, agents, alignment and five more. Each has one small tool that teaches it, built or planned, and the list says what comes next.
+- Added Two Answers: point it at your help pages, and it finds the places where they disagree.
+- Added How Many Agents?: write your plan, and see how long it takes with 1, 2, 3 or more agents, and what holds it up.
+- Added Push Too Hard: paste your AI judge's scores beside your own, and see how hard you can push on the judge before the answers get worse.
+- Added Before Anyone Notices: put in how much your AI does and how much of it people check, and see how many bad ones get out before someone stops it.
+- The four new tools are one file each. They run in your browser, in a terminal and in your own code.
+- Every night now starts by looking back at the last one, and LOOKBACK.md says what was weak and what was fixed.
 - New lettering on every page: Bricolage Grotesque for headings and Hanken Grotesk for text, chosen after setting the real pages in seven pairs of fonts. It is more grown-up and still a little playful.
 - The word you type on the front page is calmer now. It changes one small thing outside: an apple shows up in the clouds, a runner crosses the water, the sun smiles, and any other word goes by behind a small plane. The office and its screen stay still.
 - Added Planted Mistakes, for anyone who lets an AI mark answers: paste one good answer, get copies with one mistake in each, and see which mistakes your AI judge never notices.

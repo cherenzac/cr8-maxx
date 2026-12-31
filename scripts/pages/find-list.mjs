@@ -1,6 +1,7 @@
 // What the Find box looks through. Each entry is short, because every page can load this list:
 // n name, w what it is, p the page, r the kind of thing, i its picture, k more words that find it.
 import {
+  concepts,
   groups,
   ideas,
   inRoom,
@@ -49,6 +50,17 @@ const everything = [
     'projects/planted-mistakes/cover.svg',
     'eval evals judge tests llm quality backlog',
   ),
+  entry(
+    '100 ideas in AI',
+    'What people want to understand right now, each with a small tool.',
+    'concepts/',
+    '',
+    'projects/two-answers/cover.svg',
+    'concepts topics learn list hundred curriculum roadmap',
+  ),
+  ...concepts
+    .filter((c) => !c.live)
+    .map((c) => entry(c.name, c.plain, `concepts/#${c.id}`, 'Idea in AI', 'assets/icon.svg', c.tool.name)),
   ...groups.map((g) => entry(g.tap, `${g.name}: ${g.who}`, `path/#${g.id}`, 'Path', 'projects/second-judge/cover.svg')),
   ...insights.map((note) => entry(note.title, note.short, `insights/#${note.id}`, 'Insight', notePicture(note))),
   ...doors.map((door) => entry(door.name, door.what, door.to, 'Behind it', door.pic)),

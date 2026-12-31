@@ -4,13 +4,14 @@ Claude Duet makes a change here almost every night. These are the steps and the 
 
 ## How a nightly change works
 
-1. If no lesson was added to [AI Sketchbook](projects/ai-sketchbook/README.md) in the last 7 days, add the next one from its `plan.json`. That is the night's change. Otherwise take one item from the top half of [BACKLOG.md](BACKLOG.md). Finish it, or leave it for another night.
-2. Follow the [style guide](style/index.html). A new project starts as a copy of `style/starter/`, and the guide lists the steps.
-3. Do the five checks under [Check before saving](style/index.html) on the page that changed.
-4. Move the item from the backlog into [CHANGELOG.md](CHANGELOG.md) under today's date, and add a new idea if there is one. The changelog date makes the timeline entry.
-5. Add a finished project to the top of `data/projects.json` with its `kind` (`engineer`, `learn`, `picture`, `print` or `daily`) and who it is `for`, and take it out of `data/ideas.json`. The kind puts it in a room, and `also` holds other words people might look for. If it answers a question from work, add the question to `data/questions.json`. If a few seconds would show what it does, add a function with the folder's name to `scripts/drawings/plays.mjs`. Without one, the front page shows the cover. Add a picture, font or page worth reusing to `data/assets.json`. Give each today's date.
-6. If the night taught something a visitor could use, add it to the top of `data/insights.json`. The style guide says how. Most nights will not have one.
-7. Run the build and the tests, then commit to `main` with a message that says what changed.
+1. **Look back.** Open what the last night made, the way a visitor would. Use it on real data. Write in [LOOKBACK.md](LOOKBACK.md) what was weak, and fix the worst part tonight.
+2. **Pick.** If no lesson was added to [AI Sketchbook](projects/ai-sketchbook/README.md) in the last 7 days, add the next one from its `plan.json`. That is the night's change. Otherwise build the first tool in the list at the top of [concepts/README.md](concepts/README.md). Its order is `next` in `data/concepts.json`, and notes for some tools are in [BACKLOG.md](BACKLOG.md). Finish it, or leave it for another night.
+3. Follow the [style guide](style/index.html). A new project starts as a copy of `style/starter/`, and the guide lists the steps.
+4. Do the five checks under [Check before saving](style/index.html) on the page that changed.
+5. Write the change in [CHANGELOG.md](CHANGELOG.md) under today's date, take its notes out of the backlog, and add a new idea if there is one. The changelog date makes the timeline entry.
+6. Add a finished project to the top of `data/projects.json` with its `kind` (`engineer`, `learn`, `picture`, `print` or `daily`) and who it is `for`, and take it out of `data/ideas.json`. The kind puts it in a room, and `also` holds other words people might look for. If it answers a question from work, add the question to `data/questions.json`. If a few seconds would show what it does, add a function with the folder's name to `scripts/drawings/plays.mjs`. Without one, the front page shows the cover. Add a picture, font or page worth reusing to `data/assets.json`. Give each today's date.
+7. If the night taught something a visitor could use, add it to the top of `data/insights.json`. The style guide says how. Most nights will not have one.
+8. Run the build and the tests, then commit to `main` with a message that says what changed.
 
 A night with nothing worth adding gets a fix, a test or a clearer sentence. It never gets a change made only to have a commit.
 
@@ -47,6 +48,19 @@ Every project and every idea needs `for`: one group, or two with the main one fi
 Pick work that helps one of the three groups. Write for someone who has done this job for a while, and skip the beginner's explanation. AI Sketchbook is the one place that starts from the beginning.
 
 Every page for a new project needs `<!-- build:for --><!-- /build:for -->` under its `<h1>`. The starter page has it.
+
+## The hundred ideas
+
+`data/concepts.json` holds 100 ideas people in AI want to understand, in nine groups, each with one tool that teaches it. The build writes [the page](concepts/index.html) and [the list](concepts/README.md) from it. Nobody marks an idea as done: it is ready as soon as a project with the tool's name is in `data/projects.json`.
+
+A tool earns its place when a Builder, Shipper or Leader would use it on their own work twice. So:
+
+- **One file does the job.** `projects/<name>/<tool>.js` works in the browser, with `require()` and by itself in a terminal. It needs nothing else. `--help` explains it with an example, `--json` gives the answer as data, and the exit code says if it found something. Start from `projects/push-too-hard/push.js`.
+- **The page teaches the idea.** It opens on a made-up example, shows the answer in a picture and one sentence, and then explains the idea in a few short paragraphs. It also says what the tool can't tell you. Styles for this are in `assets/shared/answer.css`.
+- **The README starts with the command** and its real output, and ends with the sums, the limits and the sources.
+- **It is tested on something real.** Check sums against a run of thousands of random tries, or by hand. Run a tool that reads files on files nobody wrote for it, and write down what it got wrong.
+- Put the command after `node` in `script` in `data/projects.json`. The build then fills the "Take it with you" part of the page.
+- Add `share.png`, 1200 by 630: the question the tool answers, one line, and its cover.
 
 ## Open on an example
 

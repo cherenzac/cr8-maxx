@@ -20,6 +20,7 @@ const pages = [
   'ideas/index.html',
   'path/index.html',
   'evals/index.html',
+  'concepts/index.html',
   'insights/index.html',
   'patterns/index.html',
   'timeline/index.html',
@@ -146,6 +147,11 @@ test('nothing people read has a long dash', () => {
     'data/questions.json',
     'data/groups.json',
     'data/evals.json',
+    'data/concepts.json',
+    'LOOKBACK.md',
+    'BACKLOG.md',
+    'CONTRIBUTING.md',
+    'README.md',
     'CHANGELOG.md',
   ]) {
     assert.doesNotMatch(readFileSync(join(root, file), 'utf8'), /[\u2013\u2014]/, `${file} has a long dash`);

@@ -1,5 +1,61 @@
 [
   {
+    "name": "Two Answers",
+    "path": "projects/two-answers/",
+    "kind": "engineer",
+    "for": [
+      "builders",
+      "leaders"
+    ],
+    "what": "Point it at your help pages. It finds the places where they disagree, like refunds in 3 days on one page and in 10 on another.",
+    "alt": "A pelican on a beach looks up at a signpost. One board says 3 days, and the one under it points the other way and says 10 days",
+    "also": "rag retrieval contradiction conflict knowledge base docs stale documents consistency lint",
+    "script": "two.js docs/",
+    "added": "2026-12-30"
+  },
+  {
+    "name": "How Many Agents?",
+    "path": "projects/how-many-agents/",
+    "kind": "engineer",
+    "for": [
+      "builders",
+      "leaders"
+    ],
+    "what": "Paste a plan. See how long it takes with 1, 2, 3 or more AI agents, and what holds it up. Often it is the person who checks the work.",
+    "alt": "Swimming lanes seen from above, with colored blocks of work in each and the checks in the last lane",
+    "also": "swarm multi-agent orchestration parallel subagents crew fan out critical path schedule review bottleneck team",
+    "script": "crew.js plan.txt --check 10 --handoff 5",
+    "added": "2026-12-30"
+  },
+  {
+    "name": "Push Too Hard",
+    "path": "projects/push-too-hard/",
+    "kind": "engineer",
+    "for": [
+      "builders",
+      "shippers"
+    ],
+    "what": "Paste your AI judge's scores beside your own. See how hard you can push on the judge before the answers get worse while the score goes up.",
+    "alt": "A green hill that rises and falls, with a flag at the top, and a kite that keeps climbing past it",
+    "also": "alignment goodhart reward hacking best of n overoptimization llm judge proxy reward model rlhf optimize",
+    "script": "push.js scores.csv",
+    "added": "2026-12-30"
+  },
+  {
+    "name": "Before Anyone Notices",
+    "path": "projects/before-anyone-notices/",
+    "kind": "engineer",
+    "for": [
+      "leaders",
+      "shippers"
+    ],
+    "what": "Put in how much your AI does and how much of it people check. See how many bad ones get out before someone stops it, and what would help most.",
+    "alt": "The sea from night on the left to day on the right. Orange bottles pile up in the water until a lighthouse lights one of them",
+    "also": "oversight monitoring sampling audit human in the loop incident risk blast radius detection time kill switch governance",
+    "script": "notice.js --actions 2000 --wrong 5 --check 2 --cost 40",
+    "added": "2026-12-30"
+  },
+  {
     "name": "Planted Mistakes",
     "path": "projects/planted-mistakes/",
     "kind": "engineer",

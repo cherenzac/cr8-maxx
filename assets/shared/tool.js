@@ -77,5 +77,22 @@
     return keep;
   }
 
-  globalThis.Tool = { $, make, say, choice, choices, chip, inkChip, sayMissing, fileName, start };
+  /** Copies a text, says so, and puts a tick on the button. otherwise is what to say when the browser forbids it. */
+  async function copy(text, done, otherwise) {
+    try {
+      await navigator.clipboard.writeText(text);
+      say(done);
+      if (globalThis.Cr8) Cr8.done();
+    } catch {
+      say(otherwise);
+    }
+  }
+  // <button data-copy="id"> copies the text of that element, such as a command to run.
+  document.querySelectorAll('[data-copy]').forEach((button) =>
+    button.addEventListener('click', () =>
+      copy($(button.dataset.copy).textContent, 'Copied.', 'Copying is blocked here. Select the text instead.'),
+    ),
+  );
+
+  globalThis.Tool = { $, make, say, choice, choices, chip, inkChip, sayMissing, fileName, copy, start };
 })();

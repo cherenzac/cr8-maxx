@@ -6,6 +6,7 @@ import { groups, ideas, inRoom, insights, notePicture, projects, rooms, SKETCHBO
 import { projectCard } from '../parts/cards.mjs';
 import { doorway } from '../parts/doorway.mjs';
 import { fill } from '../parts/frame.mjs';
+import { jumps } from '../parts/jumps.mjs';
 import { tags } from '../parts/tags.mjs';
 
 const { made } = load('assets/home/made.js');
@@ -100,6 +101,7 @@ export default () => ({
     office: officeLayers({ frames }),
     made: madeLinks,
     path: doorway('path/'),
+    concepts: jumps('concepts/'),
     rooms: roomDoors,
     kinds: choices,
     projects: projectList,

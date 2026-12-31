@@ -8,7 +8,7 @@ const MENU = [...rooms.map((room) => [room.name, room.path]), ['Behind it', 'beh
 
 // Pages that are not in the menu themselves, and the menu link that is lit while one of them is open.
 const UNDER = {
-  'engineers/': ['path/', 'evals/'],
+  'engineers/': ['path/', 'evals/', 'concepts/'],
   'behind/': ['timeline/', 'insights/', 'patterns/', 'style/', 'style/starter/', 'ideas/'],
 };
 

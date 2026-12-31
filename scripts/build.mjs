@@ -10,6 +10,7 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { has, read, root } from './lib/files.mjs';
 import behind from './pages/behind.mjs';
+import concepts from './pages/concepts.mjs';
 import findList from './pages/find-list.mjs';
 import home from './pages/home.mjs';
 import insights from './pages/insights.mjs';
@@ -25,6 +26,7 @@ const files = {
   ...office(),
   ...rooms(),
   ...pathAndEvals(),
+  ...concepts(),
   ...projects(),
   ...timeline(),
   ...insights(),

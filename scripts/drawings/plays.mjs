@@ -16,6 +16,14 @@ const rerun = load('projects/run-it-again/rerun.js');
 const judge = load('projects/second-judge/judge.js');
 const pool = load('projects/second-judge/scene.js');
 const beach = load('projects/planted-mistakes/scene.js');
+const crew = load('projects/how-many-agents/crew.js');
+const lanes = load('projects/how-many-agents/scene.js');
+const push = load('projects/push-too-hard/push.js');
+const judges = load('projects/push-too-hard/examples.js');
+const hill = load('projects/push-too-hard/scene.js');
+const post = load('projects/two-answers/scene.js');
+const notice = load('projects/before-anyone-notices/notice.js');
+const shore = load('projects/before-anyone-notices/scene.js');
 
 const W = 1200;
 const H = 800;
@@ -732,7 +740,141 @@ function plantedMistakes() {
   return p.file();
 }
 
+/** Two boards swing onto the post and point different ways. */
+function twoAnswers() {
+  const p = new Play('#86cfea');
+  const write = (text, x, y, size, fill) => p.write(text, x, y, size, fill, true);
+  const swing = (i, words, when) =>
+    p.go(
+      post.board(i, 2, words, 92, write),
+      {
+        0: `transform:rotate(${i ? 40 : -40}deg);opacity:0`,
+        45: `transform:rotate(${i ? -8 : 8}deg);opacity:1`,
+        75: `transform:rotate(${i ? 3 : -3}deg)`,
+        100: 'transform:none',
+      },
+      when,
+      0.9,
+      { origin: i ? '95% 50%' : '5% 50%' },
+    );
+  p.add(post.sky + post.post);
+  p.add(swing(1, '10 days', 1.5) + swing(0, '3 days', 0.5));
+  p.add(
+    `<g transform="translate(250 716) scale(1.5)">` +
+      p.go(
+        post.bird,
+        { 0: 'transform:none', 30: 'transform:rotate(-7deg)', 60: 'transform:rotate(-7deg)', 100: 'transform:none' },
+        2.5,
+        1.4,
+        { origin: '50% 100%' },
+      ) +
+      `</g>`,
+  );
+  return p.file();
+}
+
+/** A plan of eight tasks swims by in three lanes, and one person checks each task. */
+function howManyAgents() {
+  const check = 6;
+  const { tasks } = crew.read(`Read: 15
+Plan: 12, after Read
+Build: 30, after Plan
+Draw: 22, after Plan
+Write: 26, after Read
+Test: 18, after Build
+Help: 16, after Draw
+Try it: 14, after Test, Help and Write`);
+  const answer = crew.plan(tasks, { check, handoff: 3 });
+  const run = answer.runs[answer.enough - 1];
+  const p = new Play('#1f7fae');
+  const write = (text, x, y, size, fill) => p.write(text, x, y, size, fill);
+  const fits = (name, room, size) => (wide(name, size) < room ? name : '');
+  const when = (minutes) => 0.5 + (minutes / run.minutes) * 4;
+  const swim = (part, minutes) => p.come(part, 'transform:translateX(-46px);opacity:0', when(minutes), { time: 0.5 });
+  p.add(lanes.pool(run, check, write) + lanes.clock(run, check, write, crew.time));
+  tasks.forEach((_, i) => {
+    p.add(swim(lanes.float(tasks, run, check, i, write, fits), run.blocks[i].start));
+    p.add(swim(lanes.tick(run, check, i), run.blocks[i].from));
+  });
+  return p.file();
+}
+
+/** The kite is the judge's score and goes up and up. The hill is your score, and it goes down after the flag. */
+function pushTooHard() {
+  const { answers } = push.read(judges.long);
+  const { points, peak } = push.push(answers);
+  const best = { judge: Math.max(...answers.map((a) => a.judge)), yours: Math.max(...answers.map((a) => a.yours)) };
+  const at = hill.places(points, best);
+  const last = at.at(-1);
+  const top = at[points.indexOf(peak)];
+  const p = new Play('#8fd3ea');
+  const [from, time] = [0.4, 3.6];
+  const share = (x) => (x - hill.LEFT) / (last.x - hill.LEFT);
+  p.add(hill.sky);
+  p.add(
+    p.come(hill.hill(at) + hill.trail(at), `clip-path:inset(0 ${n(((W - hill.LEFT) / W) * 100)}% 0 0)`, from, {
+      time,
+      ease: 'linear',
+    }),
+  );
+  p.add(p.come(hill.flag(top.x, top.yours), 'transform:translateY(40px);opacity:0', from + time * share(top.x)));
+  p.add(
+    `<g transform="translate(${n(last.x)} ${n(last.judge)})">` +
+      p.go(
+        hill.kite,
+        Object.fromEntries(
+          at.map((spot) => [
+            n(share(spot.x) * 100),
+            `transform:translate(${n(spot.x - last.x)}px,${n(spot.judge - last.judge)}px)`,
+          ]),
+        ),
+        from,
+        time,
+        { ease: 'linear' },
+      ) +
+      `</g>`,
+  );
+  return p.file();
+}
+
+/** Bottles fill the sea through the night. Then the light finds one, and they keep coming until morning. */
+function beforeAnyoneNotices() {
+  const { badEachHour, before, after } = notice.once(
+    notice.clean({ actions: 2000, wrong: 5, check: 2, wait: 8, stop: 4, cost: 40, spot: 80, look: 1.5, often: 4 }),
+  );
+  const many = before.usual + Math.round(after);
+  const hours = many / badEachHour;
+  const x = (hour) => 60 + (hour / hours) * 1080;
+  const found = x(hours - 12);
+  const p = new Play('#14264d');
+  const start = 0.4;
+  const time = 3.8;
+  const bottles = Array.from({ length: many }, (_, i) => ({
+    x: x((i + 0.5) / badEachHour),
+    y: shore.depth(i),
+    when: start + ((i + 0.5) / many) * time,
+  }));
+  const lit = bottles.reduce((a, b) => (Math.abs(b.x - found) < Math.abs(a.x - found) ? b : a));
+  lit.y = 392;
+  p.add(shore.sky(found, 1140) + shore.sea);
+  p.add(p.come(shore.lighthouse(found + 74, lit), 'opacity:0', lit.when, { time: 0.4, ease: 'linear' }));
+  bottles.forEach((b, i) =>
+    p.add(
+      `<g transform="translate(${n(b.x)} ${n(b.y)}) scale(1.9) rotate(${((i * 37) % 50) - 25})">` +
+        p.come(shore.bottle(b === lit ? '#ffd23f' : undefined), 'transform:translateY(-14px);opacity:0', b.when, {
+          time: 0.5,
+        }) +
+        `</g>`,
+    ),
+  );
+  return p.file();
+}
+
 export const plays = {
+  'two-answers': twoAnswers,
+  'how-many-agents': howManyAgents,
+  'push-too-hard': pushTooHard,
+  'before-anyone-notices': beforeAnyoneNotices,
   'planted-mistakes': plantedMistakes,
   'second-judge': secondJudge,
   'run-it-again': runItAgain,
@@ -747,5 +889,5 @@ export const plays = {
   'sign-shop': signShop,
   'night-press': nightPress,
 };
-/** The cover of Word of Mouth is the last moment of its play. */
+/** The last moment of a play, as a picture that stands still. */
 export const still = (svg) => svg.replace(/<style>.*?<\/style>/s, '').replace(/ class="k\d+"/g, '');

@@ -1,6 +1,7 @@
 // One page for each room in data/rooms.json. To rename a room, change that file. To move a project, change its kind.
 import { escape, lines } from '../lib/html.mjs';
 import {
+  concepts,
   evals,
   find,
   ideasIn,
@@ -22,7 +23,8 @@ const nextOnTheBench = (room, about) =>
 
 // ---- AI tools ----
 const toolCount = evals.flatMap((job) => job.show).length;
-const twoWaysIn = `  <section class="wrap block"><ul class="ways">
+const waysIn = `  <section class="wrap block"><ul class="ways">
+      <li><a href="../concepts/"><b>100 ideas in AI</b><span>What people want to understand right now, in nine groups. Each idea gets a small tool, and ${concepts.filter((c) => c.live).length} are ready.</span></a></li>
       <li><a href="../evals/"><b>Evals, start to finish</b><span>Five jobs in order, from the first bad answer to the day it gets worse. ${toolCount} tools and lessons, built and planned.</span></a></li>
       <li><a href="../path/"><b>Pick your path</b><span>Say whether you build it, ship it or answer for it, and get the projects that fit.</span></a></li>
     </ul></section>`;
@@ -44,7 +46,7 @@ function askedAtWork(question) {
 }
 
 const engineers = (room) => [
-  twoWaysIn,
+  waysIn,
   block(
     'What happened at work?',
     'Pick the one that sounds like today.',
