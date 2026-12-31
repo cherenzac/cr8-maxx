@@ -170,7 +170,7 @@
     const start = performance.now();
     const long = (500 + Math.abs(to - from) * 90) * slow;
     (function step(at) {
-      const t = Math.min(1, (at - start) / long);
+      const t = Math.max(0, Math.min(1, (at - start) / long)); // a slow frame can carry a time from before the start
       time = from + (to - from) * (1 - (1 - t) ** 3);
       paint();
       if (t < 1) glide = requestAnimationFrame(step);
