@@ -2,7 +2,7 @@ export default {
   title: 'Vibe coding and AI engineering',
   short:
     'Vibe coding is asking AI for software and using it without reading the code. AI engineering is building with AI so that other people can rely on the result.',
-  thumb: 'Same bicycle, different brakes.',
+  thumb: 'What makes a demo safe to give to customers.',
   added: '2026-12-28',
   label: 'A pelican rides a bicycle down a hill. In the last step the same bicycle has brakes, a map and a meter.',
   steps: [

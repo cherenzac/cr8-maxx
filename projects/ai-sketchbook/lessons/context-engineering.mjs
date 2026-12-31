@@ -2,7 +2,7 @@ export default {
   title: 'Context engineering',
   short:
     'Context engineering is choosing what goes in the window at each step, and what stays outside until it is needed.',
-  thumb: 'Pack for this trip, not for every trip.',
+  thumb: 'What to put in each request, and what to leave out.',
   poster: 1,
   added: '2026-12-28',
   label: 'A pelican at a pile of paper. Four moves follow: write it down, pick, shrink and split.',

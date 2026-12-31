@@ -1,25 +1,21 @@
 /* Pick your path: three doors with something going on behind each. scripts/guides.mjs writes the page and the doors on the front page. */
-/* the doors should fit on the first screen */
-.room-path .lead{padding-block:clamp(.4rem,1.4vw,1.2rem) clamp(1rem,2vw,1.6rem)}
-.room-path .lead h1{font-size:clamp(3rem,7.4vw,6rem)}
 .paths>.block:first-child{padding-top:clamp(1.4rem,3vw,2.4rem)}
 .doorway{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(.9rem,3vw,2.6rem)}
-.doorway a{display:grid;gap:.9rem;text-decoration:none;color:inherit;text-align:center;justify-items:center;border-radius:20px}
-.arch{position:relative;display:block;width:100%;aspect-ratio:5/6;max-height:clamp(12rem,56svh,30rem);border-radius:50% 50% 14px 14px/42% 42% 3% 3%;overflow:hidden;box-shadow:0 0 0 clamp(5px,.8vw,11px) #7a4a2f,0 26px 40px -18px rgba(6,24,44,.55);perspective:900px;transition:transform .5s var(--spring);background:#7a4a2f}
+.doorway a{display:grid;gap:.9rem;text-decoration:none;color:inherit;text-align:center;justify-items:center;border-radius:var(--frame)}
+.arch{position:relative;display:block;width:100%;aspect-ratio:5/6;max-height:clamp(12rem,56svh,30rem);border-radius:50% 50% 14px 14px/42% 42% 3% 3%;overflow:hidden;box-shadow:0 0 0 clamp(5px,.8vw,11px) #7a4a2f;perspective:900px;background:#7a4a2f}
 @media (min-width:900px){.arch{aspect-ratio:1/1}}
 .arch svg{position:absolute;inset:0;width:100%;height:100%}
 .shutter{position:absolute;top:0;bottom:0;width:50%;background:repeating-linear-gradient(#0000 0 14px,rgba(0,0,0,.2) 14px 18px),var(--leaf);box-shadow:inset 0 0 0 clamp(4px,.7vw,9px) color-mix(in srgb,var(--leaf) 84%,#000);transition:transform .9s var(--spring);backface-visibility:hidden}
 .shutter.l{left:0;transform-origin:0 50%;transform:rotateY(-72deg)}
 .shutter.r{right:0;transform-origin:100% 50%;transform:rotateY(72deg)}
 .arch{--leaf:#2a5566}
-.doorway a:is(:hover,:focus-visible) .arch{transform:translateY(-6px)}
 .doorway a:is(:hover,:focus-visible,[aria-current]) .shutter.l{transform:rotateY(-96deg)}
 .doorway a:is(:hover,:focus-visible,[aria-current]) .shutter.r{transform:rotateY(96deg)}
 .doorway.picked a:not([aria-current],:hover,:focus-visible) .shutter.l{transform:rotateY(-38deg)}
 .doorway.picked a:not([aria-current],:hover,:focus-visible) .shutter.r{transform:rotateY(38deg)}
 .doorway b{display:inline-block;font-size:clamp(1.12rem,3vw,2.3rem);line-height:1.06;letter-spacing:-.018em;font-weight:800;text-wrap:balance}
 .doorway a:hover b{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:.16em}
-.doorway [aria-current] b{background:var(--mark);color:var(--on-mark);padding:.12em .5em;border-radius:12px}
+.doorway [aria-current] b{background:var(--mark);color:var(--on-mark);padding:.12em .5em;border-radius:var(--frame)}
 .doorway .who{font-size:1.05rem;line-height:1.35;color:var(--soft);display:block;padding-top:.5rem}
 .doorway .words{display:block}
 .paths .under{display:flex;flex-wrap:wrap;gap:.2rem 1.6rem;align-items:center;padding-top:1.6rem}
@@ -34,8 +30,8 @@
 .asked>h3{grid-column:1;font-size:clamp(1.15rem,1.7vw,1.45rem);line-height:1.22;font-weight:750;letter-spacing:-.01em}
 .asked>h3 :is(b,span){display:block}
 .asked>h3 span{font-size:1.05rem;font-weight:500;letter-spacing:0;line-height:1.35;padding-top:.15rem}
-.asked>h3 button{display:block;width:100%;min-height:64px;padding:.8rem 1.1rem;border:0;border-radius:14px;background:var(--sea);color:var(--on-sea);font:inherit;letter-spacing:inherit;text-align:left;cursor:pointer;transition:transform .45s var(--spring),background-color var(--quick)}
-.asked>h3 button:hover{transform:translateX(5px)}
+.asked>h3 button{display:block;width:100%;min-height:64px;padding:.8rem 1.1rem;border:0;border-radius:var(--frame);background:var(--sea);color:var(--on-sea);font:inherit;letter-spacing:inherit;text-align:left;cursor:pointer;transition:background-color var(--quick)}
+.asked>h3 button:hover{text-decoration:underline;text-underline-offset:.2em}
 .asked>h3 button[aria-expanded=true]{background:var(--mark);color:var(--on-mark)}
 .match{grid-column:2;display:grid;gap:1.1rem 1.4rem}
 .match li{display:grid;gap:.3rem;align-content:start}
@@ -63,24 +59,23 @@
 .later{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.4rem clamp(1rem,2vw,1.6rem)}
 .later li{display:grid;gap:.45rem;align-content:start}
 .later h4{font-size:1.2rem;line-height:1.2}
-.later .doodle{border-radius:12px;margin-bottom:.2rem}
+.later .doodle{border-radius:var(--frame);margin-bottom:.2rem}
 .later p{font-size:1rem;line-height:1.45;color:var(--soft)}
 .said{font-size:1.1rem;padding-bottom:1.2rem;margin-top:-.6rem}
 .sub{font-size:1.35rem;padding:2.4rem 0 1rem}
 
 /* evals: five jobs, one after the other */
-.stones{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.8rem}
-.stones a{display:grid;justify-items:center;gap:.7rem;text-align:center;text-decoration:none;font-weight:750;line-height:1.2;color:var(--on-sea)}
-.stones i{display:grid;place-items:center;width:clamp(3.4rem,8vw,6.2rem);aspect-ratio:1;border-radius:46% 54% 52% 48%/54% 48% 52% 46%;background:var(--mark);color:var(--on-mark);font-style:normal;font-weight:800;font-size:clamp(1.7rem,4vw,3rem);box-shadow:0 .5rem 0 rgba(4,30,54,.22);transition:transform .45s var(--spring)}
-.stones li:nth-child(even) a{padding-top:1.6rem}
-.stones a:hover i{transform:translateY(-8px) rotate(-6deg)}
+.stones{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding-top:clamp(1.4rem,3vw,2.4rem)}
+.stones a{position:relative;display:grid;gap:.55rem;padding-right:1rem;text-decoration:none;font-weight:700;line-height:1.2}
+.stones i{position:relative;display:grid;place-items:center;width:2.4rem;height:2.4rem;border-radius:50%;background:var(--mark);color:var(--on-mark);font-style:normal;font-weight:800;font-size:1.25rem}
+/* a line from each step to the next */
+.stones li:not(:last-child) a::before{content:"";position:absolute;left:2.4rem;right:0;top:1.2rem;border-top:2px solid var(--edge)}
 .stones a:hover span{text-decoration:underline;text-underline-offset:.2em}
-.pond{background:var(--sea);border-radius:22px;padding:clamp(1.2rem,3vw,2.4rem);margin-top:clamp(1.4rem,3vw,2.4rem)}
 .step{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.3fr);gap:1.6rem clamp(1.4rem,4vw,3.4rem);scroll-margin-top:1rem}
 .step .head{margin:0;align-content:start}
-.step .big{font-size:clamp(4.5rem,11vw,9rem);line-height:.8;font-weight:800;letter-spacing:-.03em;color:var(--act)}
+.step .big{font-size:clamp(2.6rem,4.4vw,3.6rem);line-height:.9;font-weight:800;letter-spacing:-.03em;color:var(--act)}
 .step .later{grid-template-columns:repeat(3,minmax(0,1fr))}
-.step .shelf+.later{padding-top:2.2rem}
+.step .sub:first-child{padding-top:0}
 
 @media (prefers-reduced-motion:no-preference){
   .arch svg :is(.tap,.spark,.bob,.go,.stay,.beam){animation:3s ease-in-out infinite;transform-box:view-box}
@@ -104,7 +99,7 @@
 @keyframes drift-by{from{transform:translateX(-50px)}to{transform:translateX(60px)}}
 @keyframes open-l{from{transform:rotateY(0)}}
 @keyframes open-r{from{transform:rotateY(0)}}
-@media (max-width:900px){.later,.step .later{grid-template-columns:repeat(2,minmax(0,1fr))}.step{grid-template-columns:minmax(0,1fr)}.step .head{grid-template-columns:auto minmax(0,1fr);gap:.3rem 1rem;align-items:center}.step .head p{grid-column:1/-1}.step .big{font-size:4rem}}
+@media (max-width:900px){.later,.step .later{grid-template-columns:repeat(2,minmax(0,1fr))}.step{grid-template-columns:minmax(0,1fr)}.step .head{grid-template-columns:auto minmax(0,1fr);gap:.3rem .9rem;align-items:baseline}.step .head p{grid-column:1/-1}}
 @media (max-width:760px){
   .asked{grid-template-columns:minmax(0,1fr)}
   .asked .match{grid-column:1}
@@ -114,7 +109,7 @@
 @media (max-width:640px){
   .doorway .who{display:none}.shutter{background-size:auto}
   .doorway a{gap:.9rem}
-  .stones{grid-template-columns:minmax(0,1fr);gap:.4rem}
-  .stones a{grid-template-columns:3.4rem minmax(0,1fr);justify-items:start;align-items:center;text-align:left;min-height:52px;font-size:1.15rem}
-  .stones li:nth-child(even) a{padding-top:0;padding-left:1.4rem}
+  .stones{grid-template-columns:minmax(0,1fr)}
+  .stones a{grid-template-columns:2.4rem minmax(0,1fr);gap:.9rem;align-items:center;min-height:52px}
+  .stones li:not(:last-child) a::before{left:1.2rem;right:auto;top:calc(50% + 1.2rem);height:calc(100% - 2.4rem);border-top:0;border-left:2px solid var(--edge)}
 }

@@ -3,8 +3,8 @@
     "key": "engineers",
     "path": "engineers/",
     "name": "AI tools",
-    "line": "For people who already work with AI. Bring a real problem and leave with a number or a picture you can show your team.",
-    "lead": "For people who build AI, ship it or answer for it. Each tool starts from a question that comes up at work.",
+    "line": "Test a judge, plan your agents, find where your own pages disagree. Use your own data.",
+    "lead": "Each one answers a question that comes up at work, with your own data. Nothing to install, and nothing you type leaves your browser.",
     "kinds": ["engineer"]
   },
   {

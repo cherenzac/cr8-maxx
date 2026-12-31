@@ -1,7 +1,7 @@
 export default {
   title: 'Tokens in, tokens out',
   short: 'A model reads and writes in small pieces of text called tokens. You pay for every piece, in both directions.',
-  thumb: 'Words get cut up before they are read.',
+  thumb: 'How text is cut up, counted and charged for.',
   added: '2026-12-28',
   label: 'A question is cut into seven pieces. The pelican reads them, then writes an answer one piece at a time.',
   steps: [

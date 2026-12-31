@@ -2,7 +2,7 @@ export default {
   title: 'The KV cache',
   short:
     'While a model writes, it keeps notes on every token it has already read, so it never works them out twice. Those notes are the KV cache.',
-  thumb: 'Notes on a shelf, so it reads once.',
+  thumb: 'Why a long text costs memory, not only time.',
   added: '2026-12-28',
   label:
     'Tokens along the top, each with a K note and a V note on a shelf below. Only the newest token needs new notes.',

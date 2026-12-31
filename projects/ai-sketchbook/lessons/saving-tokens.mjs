@@ -2,7 +2,7 @@ export default {
   title: 'Five ways to spend less on tokens',
   short:
     'Send less, reuse the start, ask for less back, wait when you can, and give small jobs to small models. Do them in that order.',
-  thumb: 'Each step takes a slice off the bill.',
+  thumb: 'Five changes, in the order to try them.',
   added: '2026-12-28',
   label: 'A tall bill that gets shorter in five steps: send less, reuse, shorter answers, wait, smaller model.',
   steps: [

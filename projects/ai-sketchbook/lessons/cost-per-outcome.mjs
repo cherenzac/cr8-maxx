@@ -2,7 +2,7 @@ export default {
   title: 'Cost per finished task',
   short:
     'Add up everything you spend, count only the tasks that ended well, and divide. That is the number to compare.',
-  thumb: 'The cheap one is not always cheaper.',
+  thumb: 'Count the failed tries and the checking too.',
   added: '2026-12-28',
   label:
     'A cheap model tries three times and a person fixes the result. A more expensive model gets it right the first time. Two bars compare the totals.',

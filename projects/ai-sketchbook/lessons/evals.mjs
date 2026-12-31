@@ -1,7 +1,7 @@
 export default {
   title: 'Evals: tests for answers',
   short: 'An eval is a set of real questions with a way to mark the answers, run each time you change something.',
-  thumb: 'Marking the homework, every time.',
+  thumb: 'Mark the same questions after every change.',
   added: '2026-12-28',
   label: 'A mark sheet with ticks and crosses, then three kinds of marker: code, a model and a person.',
   steps: [

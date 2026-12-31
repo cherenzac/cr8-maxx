@@ -2,7 +2,7 @@ export default {
   title: 'Prompt caching',
   short:
     'If many requests start with the same text, the service can keep the work it did on that text and charge you far less to read it again.',
-  thumb: 'One moved clock saves the whole start.',
+  thumb: 'Keep the start the same and pay less for it.',
   added: '2026-12-28',
   label:
     'Two requests as rows of blocks. The tools, rules and long guide at the start match. The clock and the question come after them.',

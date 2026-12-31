@@ -1,7 +1,7 @@
 .sheet{background:#ffdba6}
 .rest{display:grid;gap:1rem}
 .game{display:grid;gap:1rem;padding-top:1.2rem;min-height:100vh;align-content:start}
-.clock{height:clamp(96px,17vh,170px);border-radius:12px;overflow:hidden;background:#ffdba6}
+.clock{height:clamp(96px,17vh,170px);border-radius:var(--frame);overflow:hidden;background:#ffdba6}
 .clock{position:relative;background:linear-gradient(#6fc3e4,#ffdba6 62%,#ffb98f 74%)}
 .clock i{--down:0;position:absolute;left:50%;top:calc(9% + var(--down)*69%);height:40%;aspect-ratio:1;transform:translateX(-50%);border-radius:50%;background:#ffd23f;box-shadow:0 0 0 6px #fff3c4}
 .clock b{position:absolute;inset:72% 0 0;background:#2f8fb5;border-top:6px solid #5cb9d6}
@@ -9,7 +9,7 @@
 .game h2{max-width:32ch}
 .game h2:focus,.mine h2:focus{outline:none}
 .papers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(.8rem,2vw,1.6rem);align-items:start}
-.papers button{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.2rem 1rem;align-content:start;text-align:left;padding:1.2rem 1.3rem 1.5rem;border:0;border-radius:12px;background:var(--surface);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--edge);font:inherit;font-size:1.08rem;line-height:1.5;cursor:pointer;transition:transform .35s var(--spring),box-shadow var(--quick)}
+.papers button{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.2rem 1rem;align-content:start;text-align:left;padding:1.2rem 1.3rem 1.5rem;border:0;border-radius:var(--frame);background:var(--surface);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--edge);font:inherit;font-size:1.08rem;line-height:1.5;cursor:pointer;transition:transform .35s var(--spring),box-shadow var(--quick)}
 .papers button:hover{transform:translateY(-4px);box-shadow:inset 0 0 0 2.5px var(--act)}
 .papers button>b{font:800 1.7rem/1.1 "Bricolage Grotesque",system-ui,sans-serif;color:var(--act)}
 .papers button.picked{transform:translateY(-10px) rotate(-1deg);box-shadow:inset 0 0 0 3px var(--act)}
@@ -34,7 +34,7 @@ summary::-webkit-details-marker{display:none}
 
 .tricks li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr) minmax(0,1.2fr);gap:.6rem clamp(1.2rem,3vw,2.6rem);padding:1.15rem 0;border-top:1px solid var(--rule);align-items:start}
 .tricks h3{display:flex;flex-wrap:wrap;gap:.3rem .6rem;align-items:center;margin-bottom:.25rem}
-.tag{font:700 var(--small)/1.2 "Hanken Grotesk",system-ui,sans-serif;letter-spacing:0;padding:.25rem .65rem;border-radius:99px;background:var(--mark);color:var(--on-mark)}
+.tag{font:700 var(--small)/1.2 "Hanken Grotesk",system-ui,sans-serif;letter-spacing:0;padding:.25rem .65rem;border-radius:var(--round);background:var(--mark);color:var(--on-mark)}
 .tag.no{background:none;box-shadow:inset 0 0 0 1.5px var(--edge);color:var(--soft)}
 .bars{display:grid;grid-template-columns:4.2rem minmax(0,1fr) 7rem;gap:.35rem .7rem;align-items:center;font-size:var(--small);line-height:1.2;padding-top:.2rem}
 .bars i{position:relative;height:16px;border-radius:99px;background:color-mix(in srgb,var(--rule) 55%,transparent)}

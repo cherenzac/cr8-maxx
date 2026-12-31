@@ -27,11 +27,11 @@ const COVER_FROM_FILM = [
   'before-anyone-notices',
 ];
 
-/** "Take it with you": how to run a tool's script without the site. script in data/projects.json is the command after "node". */
+/** "Run it in a terminal": how to run a tool's script without the site. script in data/projects.json is the command after "node". */
 const RAW = 'https://raw.githubusercontent.com/cherenzac/cr8-maxx/main/';
 function takeAway({ path, script }) {
   const [file] = script.split(' ');
-  return `<div class="head"><h2>Take it with you</h2><p>One file, nothing to install. It needs Node 18 or newer.</p></div>
+  return `<div class="head"><h2>Run it in a terminal</h2><p>One file, nothing to install. It needs Node 18 or newer.</p></div>
     <div class="say"><pre id="command"><code>curl -O ${RAW}${path}${file}
 node ${escape(script)}</code></pre>
       <button class="button plain" type="button" data-copy="command">Copy the command</button>

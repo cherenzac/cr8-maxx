@@ -2,7 +2,7 @@ export default {
   title: 'Agents and the growing bill',
   short:
     'An agent is a model that uses tools in a loop until the job is done. Each turn sends the whole story again, so long jobs get expensive fast.',
-  thumb: 'Think, act, look, repeat.',
+  thumb: 'Why every extra step costs more than the last.',
   added: '2026-12-28',
   label:
     'A pelican in the middle of a loop marked think, use a tool, read the result. Beside it, a stack that grows each turn.',

@@ -27,7 +27,13 @@ export const shelf = (projects) =>
   lines(projects.map((p) => `<li data-thing>${projectCard(p)}</li>`)) +
   `\n    </ul>`;
 
-const bench = (idea, place) =>
+/** Why an idea is worth building, with the page that says so. */
+const reason = ({ why, source }) =>
+  why
+    ? `<p class="why soft">${escape(why)}${source ? ` <a href="${escape(source[1])}">${escape(source[0])}</a>` : ''}</p>`
+    : '';
+
+const bench = (idea, place, why) =>
   `<li class="idea${idea === upNext ? ' next' : ''}">` +
   doodle(idea.name) +
   `<div>` +
@@ -36,9 +42,9 @@ const bench = (idea, place) =>
   `</h3>` +
   tags(idea.for) +
   `<p>${escape(idea.what)}</p>` +
-  (idea.who ? `<p class="soft"><b>Who it helps:</b> ${escape(idea.who)}</p>` : '') +
+  (why ? reason(idea) : '') +
   `</div></li>`;
 
-/** Ideas in the order they will be built. */
-export const benchList = (ideas) =>
-  `<ol class="bench-list">\n      ${lines(ideas.map((idea, i) => bench(idea, i + 1)))}\n    </ol>`;
+/** Ideas in the order they will be built. With why, each says what makes it worth building and links the source. */
+export const benchList = (ideas, { why = false } = {}) =>
+  `<ol class="bench-list">\n      ${lines(ideas.map((idea, i) => bench(idea, i + 1, why)))}\n    </ol>`;

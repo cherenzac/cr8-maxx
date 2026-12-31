@@ -63,7 +63,7 @@ const everything = [
     .map((c) => entry(c.name, c.plain, `concepts/#${c.id}`, 'Idea in AI', 'assets/icon.svg', c.tool.name)),
   ...groups.map((g) => entry(g.tap, `${g.name}: ${g.who}`, `path/#${g.id}`, 'Path', 'projects/second-judge/cover.svg')),
   ...insights.map((note) => entry(note.title, note.short, `insights/#${note.id}`, 'Insight', notePicture(note))),
-  ...doors.map((door) => entry(door.name, door.what, door.to, 'Behind it', door.pic)),
+  ...doors.map((door) => entry(door.name, door.what, door.to, 'About', door.pic)),
   ...ideas.map((idea) =>
     entry(idea.name, idea.what, `ideas/#${idea.room}`, 'Idea, not built yet', 'assets/icon.svg', idea.for.join(' ')),
   ),

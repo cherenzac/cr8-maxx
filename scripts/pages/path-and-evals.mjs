@@ -15,8 +15,9 @@ const waiting = (names) => names.map(find).filter((x) => !x.live);
 const notYet = (x) => `<span class="not-yet">${x.next ? 'Up next, not built yet' : 'Not built yet'}</span>`;
 const later = (names) =>
   waiting(names).length
-    ? `<ul class="later">
-      ${lines(waiting(names).map((x) => `<li>${doodle(x.name)}<h4>${escape(x.name)}</h4>${notYet(x)}${tags(x.for)}<p>${escape(x.what)}</p></li>`))}
+    ? `<h3 class="sub">Not built yet</h3>
+    <ul class="later">
+      ${lines(waiting(names).map((x) => `<li>${doodle(x.name)}<h4>${escape(x.name)}</h4>${x.next ? '<span class="not-yet">Up next</span>' : ''}${tags(x.for)}<p>${escape(x.what)}</p></li>`))}
     </ul>`
     : '';
 
@@ -36,7 +37,7 @@ const skillNow = (skill) =>
   `<h3><b>${escape(skill.name)}</b><span>${escape(skill.said)}</span></h3>` +
   `<ul class="match">${[...live(skill.show), ...waiting(skill.show)].map(match).join('')}</ul>`;
 const skillLater = (skill) => `<h3 class="sub">${escape(skill.name)}</h3>
-    <p class="said">${escape(skill.said)} Nothing here is built yet, and these are coming.</p>
+    <p class="said">${escape(skill.said)}</p>
     ${later(skill.show)}`;
 
 const lower = (text) => text[0].toLowerCase() + text.slice(1);
@@ -57,7 +58,7 @@ const path = page({
   color: 'path',
   title: 'Pick your path: cr8-maxx',
   name: 'Pick your path',
-  lead: 'For people who already work with AI. Say what your part is, then pick the skill you need today.',
+  lead: 'Choose your part of the work, then the skill you need today.',
   share: 'path/share.png',
   main: ' class="paths"',
   styles: ['assets/pages/path.css'],
@@ -89,10 +90,10 @@ const evalPage = page({
   color: 'evals',
   title: 'Evals: cr8-maxx',
   name: 'Evals',
-  lead: 'How to know your AI is good enough, in five jobs. Each has tools you can use today, and what we are building next.',
+  lead: 'How to know your AI is good enough, in five jobs.',
   styles: ['assets/pages/path.css'],
   scripts: ['assets/shared/covers.js'],
-  body: `  <nav class="wrap" aria-label="The five jobs"><ol class="stones pond">
+  body: `  <nav class="wrap" aria-label="The five jobs"><ol class="stones">
       ${lines(evals.map(stone))}
     </ol></nav>
 ${evals.map(step).join('\n')}

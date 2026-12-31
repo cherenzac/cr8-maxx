@@ -4,7 +4,7 @@ import { escape, wayUp } from '../lib/html.mjs';
 import { inRoom, projects, roomOf, rooms } from '../lib/site.mjs';
 
 const CODE = 'https://github.com/cherenzac/cr8-maxx';
-const MENU = [...rooms.map((room) => [room.name, room.path]), ['Behind it', 'behind/']];
+const MENU = [...rooms.map((room) => [room.name, room.path]), ['About', 'behind/']];
 
 // Pages that are not in the menu themselves, and the menu link that is lit while one of them is open.
 const UNDER = {

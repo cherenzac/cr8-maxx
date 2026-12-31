@@ -194,3 +194,25 @@ test('every tool that opens with an example says so and can be cleared', () => {
     );
   }
 });
+
+test('corners come in two sizes: --round for things people press, --frame for pictures and panels', () => {
+  const sheets = readdirSync(root, { recursive: true }).filter((file) => /^(?!\.git|node_modules).*\.css$/.test(file));
+  assert.ok(sheets.length > 20);
+  for (const file of sheets)
+    for (const [, corner] of readFileSync(join(root, file), 'utf8').matchAll(/border-radius:([^;}]+)/g))
+      assert.doesNotMatch(
+        corner,
+        /^(?:9|[1-8]\d)px$|^999px$/,
+        `${file}: use var(--round) or var(--frame), not ${corner}`,
+      );
+});
+
+test('headings and links use plain names', () => {
+  // The style guide shows an old name as an example, and these two pages quote the changelog.
+  const quoting = ['style/index.html', 'timeline/index.html', 'behind/index.html'];
+  for (const page of pages.filter((name) => !quoting.includes(name))) {
+    const html = readFileSync(join(root, page), 'utf8');
+    for (const vague of ['Still at sea', 'on the bench', 'Behind it', 'Take it with you'])
+      assert.ok(!html.includes(vague), `${page} says "${vague}"`);
+  }
+});

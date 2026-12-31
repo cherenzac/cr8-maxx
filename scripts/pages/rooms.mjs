@@ -18,15 +18,15 @@ import {
 import { benchList, shelf } from '../parts/cards.mjs';
 import { block, page } from '../parts/page.mjs';
 
-const nextOnTheBench = (room, about) =>
-  ideasIn(room).length ? block('Next on the bench', about, benchList(ideasIn(room)), 'ideas') : '';
+const toBeBuilt = (room, about) =>
+  ideasIn(room).length ? block('Next to be built', about, benchList(ideasIn(room)), 'ideas') : '';
 
 // ---- AI tools ----
 const toolCount = evals.flatMap((job) => job.show).length;
 const waysIn = `  <section class="wrap block"><ul class="ways">
-      <li><a href="../concepts/"><b>100 ideas in AI</b><span>What people want to understand right now, in nine groups. Each idea gets a small tool, and ${concepts.filter((c) => c.live).length} are ready.</span></a></li>
-      <li><a href="../evals/"><b>Evals, start to finish</b><span>Five jobs in order, from the first bad answer to the day it gets worse. ${toolCount} tools and lessons, built and planned.</span></a></li>
-      <li><a href="../path/"><b>Pick your path</b><span>Say whether you build it, ship it or answer for it, and get the projects that fit.</span></a></li>
+      <li><a href="../concepts/"><b>100 ideas in AI</b><span>Nine groups, from evals to cost. ${concepts.filter((c) => c.live).length} have a working tool.</span></a></li>
+      <li><a href="../evals/"><b>Evals, start to finish</b><span>Five jobs in order, with ${toolCount} tools and lessons, built and planned.</span></a></li>
+      <li><a href="../path/"><b>Pick your path</b><span>Only what fits your part: building, shipping or answering for it.</span></a></li>
     </ul></section>`;
 
 /** The project or lesson that answers a question from work. */
@@ -41,22 +41,15 @@ function askedAtWork(question) {
   return (
     `<li><a href="../${escape(question.to)}">` +
     `<span class="ask">${escape(question.ask)}</span>` +
-    `<span class="to"><b>${escape(name)}</b> ${kind}</span></a></li>`
+    `<span class="to"><b>${escape(name)}</b> ${kind.toLowerCase()}</span></a></li>`
   );
 }
 
 const engineers = (room) => [
   waysIn,
-  block(
-    'What happened at work?',
-    'Pick the one that sounds like today.',
-    `<ul class="asks">\n      ${lines(questions.map(askedAtWork))}\n    </ul>`,
-  ),
-  block('Ready to use', 'Nothing to install, and nothing you type leaves your browser.', shelf(inRoom(room))),
-  nextOnTheBench(
-    room,
-    'In the order they will be built. Each starts from a problem that people have measured or written about.',
-  ),
+  block('Start from a problem', '', `<ul class="asks">\n      ${lines(questions.map(askedAtWork))}\n    </ul>`),
+  block('Ready to use', '', shelf(inRoom(room))),
+  toBeBuilt(room, 'In this order. <a href="../ideas/">Why each one, with sources</a>'),
 ];
 
 // ---- Learn ----
@@ -78,7 +71,7 @@ const sketchbookFirst = (list) => [
 const learn = (room) => [
   block('Start here', '', shelf(sketchbookFirst(inRoom(room)))),
   ...parts.map(lessonBlock),
-  nextOnTheBench(room, 'Lessons that nobody has built yet.'),
+  toBeBuilt(room, ''),
 ];
 
 // ---- Make ----
@@ -87,7 +80,7 @@ const make = (room) => {
   return [
     block('On a screen', 'Download a picture for a slide, a post or a wall.', ofKind('picture')),
     block('With your hands', 'Print, cut, fold or sew.', ofKind('print')),
-    nextOnTheBench(room, ''),
+    toBeBuilt(room, ''),
   ];
 };
 
@@ -99,7 +92,7 @@ const today = `<div class="today"><a class="poster" id="poster" href="../project
 const daily = (room) => [
   block('Today', '', today),
   block('For the things you do every day', '', shelf(inRoom(room))),
-  nextOnTheBench(room, ''),
+  toBeBuilt(room, ''),
 ];
 
 // ---- the four pages ----

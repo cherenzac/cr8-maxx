@@ -4,8 +4,8 @@
 .say-it{display:grid;gap:.4rem}
 .say-it label{font-size:1.15rem}
 .say-it .line{display:flex;gap:.6rem}
-.say-it input{flex:1;min-height:64px;padding:.2rem 1.2rem;border:3px solid var(--lava);border-radius:14px;background:#fffdf6;color:var(--lava);font-size:clamp(1.5rem,2.4vw,2rem);font-family:"Bricolage Grotesque","Hanken Grotesk",system-ui,sans-serif;font-weight:700;letter-spacing:-.02em}
-.say-it .button{min-height:64px;border-radius:14px;padding-inline:1.3rem;white-space:nowrap;min-width:9.6rem}
+.say-it input{flex:1;min-height:64px;padding:.2rem 1.2rem;border:3px solid var(--lava);border-radius:var(--frame);background:#fffdf6;color:var(--lava);font-size:clamp(1.5rem,2.4vw,2rem);font-family:"Bricolage Grotesque","Hanken Grotesk",system-ui,sans-serif;font-weight:700;letter-spacing:-.02em}
+.say-it .button{min-height:64px;border-radius:var(--frame);padding-inline:1.3rem;white-space:nowrap;min-width:9.6rem}
 /* the roof in the picture joins the one above it, so both turn strong together: at night, and in dark mode */
 :root[data-hour=night]{--roof:var(--roof-orange)}
 @media (prefers-color-scheme:dark){main .office{--roof:#ff6b35;--roof-line:#c9431a}}
@@ -73,13 +73,13 @@
 .doors{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(.8rem,1.6vw,1.4rem)}
 .door{grid-column:span 5}
 .door:nth-child(4n+1),.door:nth-child(4n){grid-column:span 7}
-.door a{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:clamp(21rem,32vw,29rem);padding:clamp(1.1rem,2.2vw,2rem);border-radius:22px;overflow:hidden;background:var(--room);color:var(--on-room);text-decoration:none;transition:transform .6s var(--spring)}
-.door a:hover{transform:scale(1.012)}.door a:active{transform:scale(.99)}
+.door a{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:clamp(19rem,27vw,24rem);padding:clamp(1.1rem,2.2vw,2rem);border-radius:var(--frame);overflow:hidden;background:var(--room);color:var(--on-room);text-decoration:none}
+.door a:hover b{text-decoration:underline;text-decoration-thickness:.07em;text-underline-offset:.14em}
 .door .words{position:relative;display:grid;gap:.3rem}
-.door b{font-size:clamp(2.5rem,5.4vw,4.8rem);font-weight:800;letter-spacing:-.025em;line-height:.95}
+.door b{font-size:clamp(2.1rem,3.8vw,3.3rem);font-weight:800;letter-spacing:-.025em;line-height:.95}
 .door .words span{font-size:1.1rem;line-height:1.4;max-width:34rem;font-weight:500}
 .fan{position:absolute;inset:0 0 auto;height:60%}
-.fan img{position:absolute;width:min(58%,23rem);aspect-ratio:3/2;object-fit:cover;border-radius:12px;box-shadow:0 18px 34px -14px rgba(6,24,44,.55);left:50%;top:50%;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) rotate(var(--turn));transition:transform .7s var(--spring)}
+.fan img{position:absolute;width:min(58%,23rem);aspect-ratio:3/2;object-fit:cover;border-radius:var(--frame);box-shadow:3px 4px 0 rgba(6,24,44,.22);left:50%;top:50%;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) rotate(var(--turn));transition:transform .7s var(--spring)}
 .f0{--dx:0%;--dy:0%;--turn:-2deg;z-index:3}.f1{--dx:-44%;--dy:-12%;--turn:-11deg;z-index:2}.f2{--dx:44%;--dy:-10%;--turn:10deg;z-index:1}
 .of2 .f0{--dx:24%}.of2 .f1{--dx:-34%;--turn:-9deg}
 .door a:is(:hover,:focus-visible) .f0{--dy:-7%;--turn:1deg}
@@ -108,7 +108,7 @@
 .shallows .head{margin-bottom:0}
 .afloat{padding-bottom:var(--gap-xl)}
 .ideas{display:flex;flex-wrap:wrap;justify-content:center;gap:2.4rem clamp(1rem,2vw,1.8rem);margin-top:-5.2rem}
-.ideas li{flex:0 0 calc(20% - 1.8rem);display:grid;gap:1.1rem;align-content:start;justify-items:center;text-align:center}
+.ideas li{flex:0 0 calc(20% - 1.8rem);display:grid;gap:1.1rem;align-content:start;justify-items:start}
 .bottle{width:92px;height:130px;overflow:visible;transform:rotate(var(--lean,16deg));transform-origin:50% 80%}
 .ideas li:nth-child(2n) .bottle{--lean:-20deg}.ideas li:nth-child(3n) .bottle{--lean:28deg}
 .bottle .glass{fill:rgba(126,196,186,.5);stroke:#2f7f78;stroke-width:4}
@@ -118,7 +118,7 @@
 .bottle .cork{fill:#c08a55}
 .ideas .next .note{fill:var(--mark)}
 .ideas p{font-size:1rem;line-height:1.45;color:var(--on-sea-soft)}
-.ideas .tag{display:inline-block;margin-top:.5rem;background:var(--mark);color:var(--on-mark);font-weight:700;font-size:var(--small);border-radius:var(--round);padding:.1rem .6rem}
+.ideas .tag{display:inline-block;margin-left:.5rem;font-family:"Hanken Grotesk",system-ui,sans-serif;letter-spacing:0;vertical-align:.15em;background:var(--mark);color:var(--on-mark);font-weight:700;font-size:var(--small);border-radius:var(--round);padding:.1rem .6rem}
 @media (prefers-reduced-motion:no-preference){
   .bottle g{animation:bob 4.4s ease-in-out infinite alternate;transform-origin:50% 90%}
   .ideas li:nth-child(2) g{animation-duration:3.700s;animation-delay:-1.500s}.ideas li:nth-child(3) g{animation-duration:5s;animation-delay:-3s}
@@ -149,12 +149,12 @@
   .title h1{font-size:2.35rem}
   .say-it input,.say-it .button{min-height:56px}
   .say-it .button{min-width:0;padding-inline:.9rem;line-height:1.1;white-space:normal;width:7.2rem}
-  .door a{min-height:23rem}
+  .door a{min-height:20rem}
   .fan img{width:68%}
   .projects{grid-template-columns:minmax(0,1fr);gap:2rem}
   .shallows{margin-top:3.4rem}
   .ideas{display:grid;grid-template-columns:minmax(0,1fr);margin-top:0;padding-top:1rem;gap:1.6rem}
-  .ideas li{grid-template-columns:72px minmax(0,1fr);justify-items:start;text-align:left;align-items:center}
+  .ideas li{grid-template-columns:72px minmax(0,1fr);align-items:center}
   .bottle{width:64px;height:92px}
   .hours button{font-size:var(--small);padding:0 .2rem}
   .head .choices{flex-wrap:nowrap;overflow-x:auto;margin-inline:calc(-1*var(--gutter));padding:4px var(--gutter);scrollbar-width:none}
@@ -166,7 +166,7 @@
 
 /* the open book (assets/home/book.js). Wide: the page turns over the spine. Narrow: it flips over the top, like a notepad. */
 .book.open{position:relative;display:grid;grid-template-columns:1fr 1fr;height:clamp(20rem,31vw,26rem);perspective:2200px;filter:drop-shadow(0 22px 22px rgba(9,40,66,.28))}
-.book.open::before{content:"";position:absolute;inset:-9px -12px -12px;border-radius:14px;background:var(--deep-water)}
+.book.open::before{content:"";position:absolute;inset:-9px -12px -12px;border-radius:var(--frame);background:var(--deep-water)}
 .sheetlet{position:relative;overflow:hidden;background:#fffdf6;color:#1d1f26;padding:clamp(1.1rem,2.2vw,2rem);display:grid;align-content:center;gap:.7rem;--focus:#0b6fb5}
 .sheetlet.pic{border-radius:8px 0 0 8px;padding:clamp(.8rem,1.6vw,1.4rem)}
 .sheetlet.say{border-radius:0 8px 8px 0}

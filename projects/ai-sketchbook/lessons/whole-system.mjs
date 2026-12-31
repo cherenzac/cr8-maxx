@@ -2,7 +2,7 @@ export default {
   title: 'Draw the whole system',
   short:
     'An AI product is a few boxes and arrows. If you can draw them and say why each one is there, you understand it.',
-  thumb: 'Every box, and the reason for it.',
+  thumb: 'Name each part and say why it is there.',
   added: '2026-12-28',
   label:
     'A map of an AI product: question, router, context, model, tools, check and answer, with evals and a cost meter below.',

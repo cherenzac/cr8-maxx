@@ -2,7 +2,7 @@ export default {
   title: 'Choosing a model, and routing',
   short:
     'Routing sends each request to the cheapest model that can do it well, and keeps the strong model for the hard ones.',
-  thumb: 'Small bird, small jobs.',
+  thumb: 'Send easy work to a cheaper model.',
   added: '2026-12-28',
   label:
     'Questions reach a sorting desk. Easy ones go to a small bird, hard ones to a pelican, and a check sends failures up.',

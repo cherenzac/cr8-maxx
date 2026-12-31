@@ -2,13 +2,13 @@
 import { escape, lines } from '../lib/html.mjs';
 import { conceptGroups } from '../lib/site.mjs';
 
-const jump = (group, i, to) => {
+const jump = (group, to) => {
   const done = group.concepts.filter((c) => c.live).length;
   return (
-    `<li><a href="${to}#${group.key}"><i aria-hidden="true">${i + 1}</i>` +
-    `<span>${escape(group.name)}</span><small>${done} of ${group.concepts.length} ready</small></a></li>`
+    `<li><a href="${to}#${group.key}"><span>${escape(group.name)}</span>` +
+    `<small>${done ? `<b>${done} ready</b> of ${group.concepts.length}` : `${group.concepts.length} planned`}</small></a></li>`
   );
 };
 export const jumps = (to = '') => `<ol class="jumps">
-      ${lines(conceptGroups.map((group, i) => jump(group, i, to)))}
+      ${lines(conceptGroups.map((group) => jump(group, to)))}
     </ol>`;

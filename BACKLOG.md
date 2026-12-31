@@ -33,6 +33,9 @@ Before building any of them, search for free tools that already do it. If a good
 
 ## Other work
 
+- Design: each room page could open on its best tool, already running, before any list. Try it in AI tools first.
+- Design: Make and Every day still show every project as the same card. Give the newest one more room.
+- Design: read every tool page aloud once and cut what the picture already says, one page a night.
 - AI Sketchbook: a new lesson at least once a week, in the order of `projects/ai-sketchbook/plan.json`. Its README says how.
 - January 1: the five checks from the style guide on every page, instead of a new project.
 - Run It Again: a way in for marks from 1 to 5, and three prompts at once.
@@ -65,5 +68,6 @@ Before building any of them, search for free tools that already do it. If a good
 
 Waiting for a yes before anyone builds them:
 
+- Front page, a shorter order: three AI tools straight under the office, then the paths, the 100 ideas and the rooms. The wall of 18 project cards goes, since the rooms, Find and the timeline already hold every project.
 - Hub Map, first night: a drawn map of the projects here and in the two sites next door, read from a data file checked into this repository.
 - Topic Board, first night: tags you can move around a board, each with a name, a color and a link, kept in the browser.

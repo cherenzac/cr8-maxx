@@ -64,7 +64,7 @@ const projectList = `<ul class="projects">
       ${lines(projects.map((p) => `<li data-for="${p.for.join(' ')}" data-thing>${projectCard(p, '')}</li>`))}
     </ul>`;
 
-// ---- the ideas: not built yet, so they are still out at sea, each in a bottle ----
+// ---- the ideas nobody has built yet, each in a bottle at the waterline ----
 const bottle =
   `<svg class="bottle" viewBox="0 0 120 170" aria-hidden="true"><g>` +
   `<path class="glass" d="M46 34h28v24c0 12 20 18 20 42v44a14 14 0 0 1-14 14H40a14 14 0 0 1-14-14v-44c0-24 20-30 20-42Z"/>` +
@@ -75,10 +75,9 @@ const bottle =
   `</g></svg>`;
 const afloat = (idea) =>
   `<li${idea === upNext ? ' class="next"' : ''}>${bottle}<div>` +
-  `<h3>${escape(idea.name)}</h3>` +
+  `<h3>${escape(idea.name)}${idea === upNext ? ' <span class="tag">Up next</span>' : ''}</h3>` +
   tags(idea.for, '') +
   `<p>${escape(idea.what)}</p>` +
-  (idea === upNext ? '<span class="tag">Up next</span>' : '') +
   `</div></li>`;
 const ideaList = `<ul class="ideas">
       ${lines(ideas.slice(0, 5).map(afloat))}

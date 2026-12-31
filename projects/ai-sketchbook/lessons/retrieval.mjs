@@ -2,7 +2,7 @@ export default {
   title: 'Retrieval, also called RAG',
   short:
     'Retrieval looks up the right pages first and gives them to the model with the question, so it can answer from your facts.',
-  thumb: 'An open book exam for a model.',
+  thumb: 'Find the right page first, then answer from it.',
   poster: 3,
   added: '2026-12-28',
   label: 'A question goes to a shelf of books. Two pages come back, and the pelican answers with a page number.',

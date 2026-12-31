@@ -59,8 +59,21 @@ A tool earns its place when a Builder, Shipper or Leader would use it on their o
 - **The page teaches the idea.** It opens on a made-up example, shows the answer in a picture and one sentence, and then explains the idea in a few short paragraphs. It also says what the tool can't tell you. Styles for this are in `assets/shared/answer.css`.
 - **The README starts with the command** and its real output, and ends with the sums, the limits and the sources.
 - **It is tested on something real.** Check sums against a run of thousands of random tries, or by hand. Run a tool that reads files on files nobody wrote for it, and write down what it got wrong.
-- Put the command after `node` in `script` in `data/projects.json`. The build then fills the "Take it with you" part of the page.
+- Put the command after `node` in `script` in `data/projects.json`. The build then fills the "Run it in a terminal" part of the page.
 - Add `share.png`, 1200 by 630: the question the tool answers, one line, and its cover.
+
+## Keep it from looking AI-made
+
+The style guide has [the full list](style/index.html#choices). These are the ones a new page breaks most often:
+
+- A list gets lines, not a box for each row. `.jumps`, `.asks` and `.bench-list` are ready to use.
+- Corners are `--round` or `--frame`. A test stops any other size.
+- A badge on every row is a heading. Write "Not built yet" once, above the list.
+- A new tool gets the large picture, and an idea stays small until it works.
+- Headings say the thing in plain words. A test holds the names that were too vague.
+- An idea for AI tools shows its `why` and `source` on the ideas page, so write both for a reader.
+
+Before adding something to make a page look better, take something away and look again.
 
 ## Open on an example
 

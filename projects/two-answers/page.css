@@ -1,7 +1,7 @@
 .sheet{background:#86cfea}
 .bench textarea{min-height:10.5rem}
 #findings{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.4rem;padding:0;list-style:none}
-.finding{display:grid;gap:.8rem;align-content:start;padding:1.2rem 1.3rem 1rem;border-radius:16px;background:var(--surface);box-shadow:inset 0 0 0 1.5px var(--rule)}
+.finding{display:grid;gap:.8rem;align-content:start;padding:1.2rem 1.3rem 1rem;border-radius:var(--frame);background:var(--surface);box-shadow:inset 0 0 0 1.5px var(--rule)}
 .finding ul{display:grid;gap:.9rem}
 .finding li{display:grid;gap:.15rem}
 .finding li p{font-size:1.12rem;overflow-wrap:anywhere}

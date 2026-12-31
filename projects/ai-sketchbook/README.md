@@ -26,7 +26,7 @@ At least one a week. If the newest `added` date in `lessons/` is 7 days old or m
 1. Take the first item in `plan.json`. If something new in the field matters more this week, write that instead and leave the plan as it is.
 2. Read at least one first-hand source, like the maker's own documentation or the paper. Give a number only if the source has it. Never copy sentences or drawings.
 3. Copy the lesson closest to it in `lessons/` to `lessons/<slug>.mjs` and change every part:
-   - `title`, `short` (what it is, in one or two sentences) and `thumb` (under eight words)
+   - `title`, `short` (what it is, in one or two sentences) and `thumb` (under twelve words: what someone will know after it, not a joke about it)
    - `sketch(s)`: 800 wide, 520 high, drawn in steps. `{ from: 2, until: 3 }` shows a part in steps 2 and 3 only
    - `steps`: one or two sentences for each step of the sketch
    - `label`: the finished drawing in words, for people who cannot see it

@@ -2,7 +2,7 @@ export default {
   title: 'Small models and fine-tuning',
   short:
     'A small model is cheap and quick at narrow jobs. Fine-tuning trains it further on your own examples, so it does one job your way.',
-  thumb: 'Same small bird, with practice.',
+  thumb: 'When a small model is enough, and how to train it.',
   added: '2026-12-28',
   label:
     'A small bird sorts letters. It studies a stack of examples and gets a cap. A card marked facts that change gets a cross.',

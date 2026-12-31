@@ -2,6 +2,16 @@
 
 Newest first. One entry per night of work, with only what actually changed.
 
+## 2026-12-31
+
+- The site has fewer boxes. Lists of questions, ideas and groups are rows with lines now, and the tools that work are the largest thing on their page.
+- Who each project is for shows as plain words beside a small picture, in place of a colored badge.
+- Page titles are smaller, so the first tool or question shows sooner.
+- Every idea shows why it is worth building and links the source.
+- Plainer names: "Not built yet" was "Still at sea", "Next to be built" was "Next on the bench", and About was "Behind it". Page addresses are the same.
+- Each AI Sketchbook lesson says what you will know after it.
+- The style guide has ten rules that keep pages from looking AI-made, and tests hold two of them.
+
 ## 2026-12-30
 
 - A page for 100 ideas in AI that people want to understand, in nine groups: evals, search, agents, alignment and five more. Each has one small tool that teaches it, built or planned, and the list says what comes next.

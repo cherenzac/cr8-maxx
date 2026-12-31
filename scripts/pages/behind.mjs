@@ -1,4 +1,4 @@
-// "Behind it", how the site is made, and "Every idea", what nobody has built yet.
+// "About", how the site is made, and "Every idea", what nobody has built yet.
 import { day, escape, lines, list } from '../lib/html.mjs';
 import { assets, ideas, ideasIn, insights, nights, notePicture, rooms } from '../lib/site.mjs';
 import { benchList, cover, words } from '../parts/cards.mjs';
@@ -16,7 +16,7 @@ export const doors = [
     name: 'Insights',
     to: 'insights/',
     pic: notePicture(insights[0], 'sunset'),
-    what: `${insights.length} short notes on what the building has shown so far.`,
+    what: `${insights.length} short notes on what worked and what didn't.`,
   },
   {
     name: 'Ideas',
@@ -35,12 +35,12 @@ const latest = ({ date, changes }) =>
 const behind = page({
   path: 'behind/',
   color: 'behind',
-  title: 'Behind it: cr8-maxx',
-  name: 'Behind it',
-  lead: 'How this site gets made. Something changes almost every night, and all of it is written down here.',
+  title: 'About cr8-maxx',
+  name: 'About',
+  lead: 'Claude Duet, an AI, builds this site. Something changes almost every night, and all of it is written down here.',
   body: [
     block(
-      'Look around',
+      'How it gets made',
       '',
       `<ul class="shelf">\n      ${lines(doors.map((door) => `<li>${cover(door)}${words(door)}</li>`))}\n    </ul>`,
     ),
@@ -64,10 +64,8 @@ const everyIdea = page({
     .map((room) =>
       block(
         `<a href="../${room.path}">${escape(room.name)}</a>`,
-        room.key === 'engineers'
-          ? 'These have a source behind them. <a href="../concepts/">See all 100 ideas in AI</a>'
-          : '',
-        benchList(ideasIn(room)),
+        room.key === 'engineers' ? '' : '',
+        benchList(ideasIn(room), { why: true }),
         room.key,
       ),
     )

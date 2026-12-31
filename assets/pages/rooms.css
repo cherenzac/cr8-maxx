@@ -1,59 +1,54 @@
 /* The pages for each room, the ideas and how the site is made. scripts/rooms.mjs writes them. */
-.lead{padding-block:clamp(1rem,3vw,2.6rem) clamp(1.8rem,4vw,3.4rem)}
-.lead h1{font-size:clamp(3.2rem,10vw,8rem);letter-spacing:-.035em;line-height:.95;padding-bottom:.12em;font-weight:800}
-.lead p{font-size:clamp(1.15rem,1.8vw,1.45rem);max-width:44ch}
+.lead{padding-block:clamp(.5rem,1.4vw,1.2rem) clamp(1.2rem,2.4vw,2rem)}
+.lead h1{font-size:clamp(2.7rem,5.6vw,4.6rem);letter-spacing:-.03em;line-height:1;font-weight:800}
+.lead p{font-size:clamp(1.1rem,1.5vw,1.25rem);max-width:58ch}
 .head h2 a{text-decoration-thickness:3px}
 
 /* the things in a room */
 .shelf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2.4rem clamp(1.2rem,3vw,2.6rem)}
 .shelf li{display:grid;gap:.7rem;align-content:start}
-.shelf h3{font-size:clamp(1.5rem,2.3vw,2rem)}
+.shelf h3{font-size:clamp(1.45rem,1.9vw,1.7rem)}
 .shelf h3 a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
 .shelf li:hover h3 a{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.2em}
 .shelf.one{grid-template-columns:minmax(0,1fr)}
 .shelf.one li{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(1.2rem,3vw,2.6rem);align-items:center}
-.shelf.one h3{font-size:clamp(2rem,4vw,3.4rem);letter-spacing:-.02em}
-.shelf.one p{font-size:1.2rem}
+.shelf.one h3{font-size:clamp(1.7rem,2.8vw,2.4rem);letter-spacing:-.02em}
 
-/* other ways in, at the top of AI tools */
-.ways{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.8rem}
-.ways a{display:grid;gap:.4rem;align-content:start;height:100%;padding:1.4rem 1.5rem 1.6rem;border-radius:20px;background:#0b4f7d;color:#fff;text-decoration:none;transition:transform .45s var(--spring)}
-.ways li:nth-child(2) a{background:#a9dcec;color:#1d1f26}
-.ways li:nth-child(3) a{background:#ff7a45;color:#1d1f26}
-.ways a:hover{transform:translateY(-5px)}
-.ways b{font-size:clamp(1.7rem,3vw,2.6rem);line-height:1.05;letter-spacing:-.018em}
-.ways a:hover b{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:.16em}
-.ways span{font-size:1.12rem;max-width:44ch}
+/* other ways in, at the top of AI tools: three links, not three more boxes */
+.ways{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(1.2rem,3vw,2.6rem)}
+.ways a{display:grid;gap:.3rem;align-content:start;height:100%;padding:.9rem 0 1.2rem;border-top:3px solid var(--act);text-decoration:none}
+.ways b{font-size:clamp(1.35rem,1.9vw,1.7rem);line-height:1.1;letter-spacing:-.018em;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.16em}
+.ways a:hover b{text-decoration-thickness:4px}
+.ways span{color:var(--soft)}
+.block:has(>.ways){padding-top:clamp(1.4rem,3vw,2.4rem)}
 
 /* questions from work, each with the page that answers it */
-.asks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem}
-.asks a{display:flex;flex-direction:column;justify-content:space-between;gap:1.1rem;height:100%;padding:1.2rem 1.3rem;border-radius:16px;background:var(--sea);color:var(--on-sea);text-decoration:none;transition:transform .45s var(--spring),background-color var(--quick)}
-.asks a:is(:hover,:focus-visible){background:var(--mark);color:var(--on-mark);transform:translateY(-4px) rotate(-.4deg)}
-.asks a:active{transform:scale(.985)}
-.ask{font-size:clamp(1.3rem,2vw,1.7rem);line-height:1.18;font-weight:750;letter-spacing:-.015em;text-wrap:balance}
-.asks .to b{text-decoration:underline;text-underline-offset:.2em}
+.asks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(1.5rem,4vw,3.5rem)}
+.asks a{display:grid;grid-template-columns:minmax(0,1fr) 11rem;gap:.1rem 1.2rem;align-items:center;height:100%;min-height:64px;padding:.6rem 0;border-top:2px solid var(--rule);text-decoration:none}
+.asks a:hover{border-color:var(--act)}
+.ask{font-size:1.2rem;line-height:1.2;font-weight:700;letter-spacing:-.01em;text-wrap:pretty}
+.asks .to{line-height:1.25;color:var(--soft);font-size:var(--small)}
+.asks .to b{color:var(--act);font-size:var(--text);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}
+.asks a:hover .to b{text-decoration-thickness:2px}
 
 /* lessons */
 .lessons{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.8rem clamp(1rem,2vw,1.6rem)}
 .lessons li{display:grid;gap:.35rem;align-content:start}
 .lessons a{display:grid;gap:.6rem;text-decoration:none}
-.lessons img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:10px;background:var(--surface);box-shadow:inset 0 0 0 1px var(--rule);transition:transform .45s var(--spring)}
-.lessons a:hover img{transform:translateY(-5px)}
+.lessons img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:var(--frame);background:var(--surface);box-shadow:inset 0 0 0 1px var(--rule)}
+.lessons a:hover img{box-shadow:0 0 0 3px var(--act)}
 .lessons b{font-size:1.15rem;line-height:1.2}
 .lessons a:hover b{text-decoration:underline;text-underline-offset:.2em}
 .lessons p{font-size:1rem;line-height:1.45;color:var(--soft)}
 
-/* what comes next */
-.bench-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2.4rem clamp(1.2rem,3vw,2.6rem)}
-.idea{display:grid;gap:1rem;align-content:start}
-.doodle{display:block;width:100%;height:auto;border-radius:18px;transition:transform .5s var(--spring)}
-.idea:hover .doodle{transform:rotate(-1.2deg) scale(1.015)}
-.idea>div{display:grid;gap:.45rem}
-.idea h3{font-size:clamp(1.5rem,2.3vw,2rem);display:flex;flex-wrap:wrap;gap:.3rem .7rem;align-items:center}
+/* what comes next: a small picture beside its words, so the tools that work stay the big ones */
+.bench-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(1.5rem,4vw,3.5rem)}
+.idea{display:grid;grid-template-columns:clamp(5.5rem,10vw,8.5rem) minmax(0,1fr);gap:.4rem 1.3rem;align-content:start;padding-block:1.3rem 1.5rem;border-top:2px solid var(--rule)}
+.doodle{display:block;width:100%;height:auto;border-radius:var(--round)}
+.idea>div{display:grid;gap:.3rem;align-content:start}
+.idea h3{display:flex;flex-wrap:wrap;gap:.3rem .7rem;align-items:center}
 .idea h3 .no{color:var(--act)}
-.idea p:not(.soft){font-size:1.12rem}
-.idea .soft{font-size:1rem}
-.idea b{color:var(--ink)}
+.idea .why{font-size:var(--small);line-height:1.45}
 .tag{background:var(--mark);color:var(--on-mark);font-size:var(--small);font-weight:700;border-radius:var(--round);padding:.15rem .6rem}
 
 /* today */
@@ -72,6 +67,7 @@
 @media (max-width:900px){.ways{grid-template-columns:minmax(0,1fr)}.lessons{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:640px){
   .shelf,.shelf.one li,.ways,.bench-list,.asks,.today,.log>li{grid-template-columns:minmax(0,1fr)}
+  .asks a{grid-template-columns:minmax(0,1fr)}
   .lessons{gap:1.4rem .9rem}.lessons b{font-size:1.05rem}
   .poster{max-width:17rem;justify-self:center}
 }

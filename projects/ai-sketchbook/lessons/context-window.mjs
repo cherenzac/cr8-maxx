@@ -2,7 +2,7 @@ export default {
   title: 'The context window',
   short:
     'The context window is everything a model can look at when it answers. Beyond what it learned in training, it knows nothing else.',
-  thumb: 'A beak can only hold so much.',
+  thumb: 'What happens when the text no longer fits.',
   added: '2026-12-28',
   label: 'Cards marked rules, files, chat and question go into the beak of a pelican. Too many cards make it spill.',
   steps: [

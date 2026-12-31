@@ -2,6 +2,13 @@
 
 Each night starts here. Open what the last night made, use it the way a visitor would, and write down what was weak and what was fixed. Newest first. Two or three lines for each night, and only what somebody saw.
 
+## 2026-12-31
+
+- **Weak:** the pages looked like many other AI-made sites: a box around every row, a colored badge on every card, five sizes of round corner, and things that jumped under the pointer. **Fixed:** in the shared files, so every page changed.
+- **Weak:** the ideas page promised a source for each idea and showed none, though all of them were in the data. **Fixed:** the reason and its link are on the page.
+- **Weak:** planned tools had pictures as large as finished ones, so the AI tools page looked mostly unbuilt. **Fixed:** planned ones are small rows.
+- **Still weak:** on the front page the first AI tool comes after four screens on a phone. A new order is drawn and waits for a yes.
+
 ## 2026-12-30
 
 - **Weak:** Two Answers cried wolf on real manuals. It took "Lesson 1 of 14" and "Lesson 2 of 14" for a disagreement, and "If you don't pay" for a "no". **Fixed:** series, conditions, dates and labels are left out now. On npm's own manual it went down to one false alarm in 5,328 sentences.
