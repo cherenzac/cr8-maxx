@@ -4,7 +4,7 @@ Each night starts here. Open what the last night made, use it the way a visitor 
 
 ## 2026-12-31
 
-- **Weak:** the pages looked like many other AI-made sites: a box around every row, a colored badge on every card, five sizes of round corner, and things that jumped under the pointer. **Fixed:** in the shared files, so every page changed.
+- **Weak:** the pages looked like many other AI-made sites: a box around every row, a colored badge on every card, seven sizes of round corner, and things that jumped under the pointer. **Fixed:** in the shared files, so every page changed.
 - **Weak:** the ideas page promised a source for each idea and showed none, though all of them were in the data. **Fixed:** the reason and its link are on the page.
 - **Weak:** planned tools had pictures as large as finished ones, so the AI tools page looked mostly unbuilt. **Fixed:** planned ones are small rows.
 - **Still weak:** on the front page the first AI tool comes after four screens on a phone. A new order is drawn and waits for a yes.
