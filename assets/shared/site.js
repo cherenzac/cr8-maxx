@@ -284,7 +284,7 @@
       () => globalThis.Cr8Find.open(new URL('../..', base).href),
       () => {
         finding = null;
-        location.href = new URL('../../#projects', base).href;
+        location.href = new URL('../../timeline/', base).href;
       },
     );
   }

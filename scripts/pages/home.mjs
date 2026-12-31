@@ -2,7 +2,7 @@
 import { officeLayers } from '../drawings/scene.mjs';
 import { load } from '../lib/files.mjs';
 import { escape, lines } from '../lib/html.mjs';
-import { groups, ideas, inRoom, insights, notePicture, projects, rooms, SKETCHBOOK, upNext } from '../lib/site.mjs';
+import { ideas, inRoom, insights, notePicture, projects, rooms, SKETCHBOOK, upNext } from '../lib/site.mjs';
 import { projectCard } from '../parts/cards.mjs';
 import { doorway } from '../parts/doorway.mjs';
 import { fill } from '../parts/frame.mjs';
@@ -52,16 +52,10 @@ const roomDoors = `<ul class="doors">
       ${lines(rooms.map(roomDoor))}
     </ul>`;
 
-// ---- the projects, and the choices that sort them ----
-const choice = (key, name, more = '') =>
-  `<label><input type="radio" name="kind" value="${key}"${more}><span>${escape(name)}</span></label>`;
-const choices = [
-  choice('', 'Everything', ' checked'),
-  ...groups.map((group) => choice(group.key, group.name)),
-  choice('everyone', 'Everyone'),
-].join('');
-const projectList = `<ul class="projects">
-      ${lines(projects.map((p) => `<li data-for="${p.for.join(' ')}" data-thing>${projectCard(p, '')}</li>`))}
+// ---- the newest AI tools, straight under the office. Every project is in its room, in Find and on the timeline. ----
+const tools = inRoom(rooms.find((room) => room.key === 'engineers'));
+const newestTools = `<ul class="projects">
+      ${lines(tools.slice(0, 3).map((p) => `<li data-thing>${projectCard(p, '')}</li>`))}
     </ul>`;
 
 // ---- the ideas nobody has built yet, each in a bottle at the waterline ----
@@ -102,8 +96,8 @@ export default () => ({
     path: doorway('path/'),
     concepts: jumps('concepts/'),
     rooms: roomDoors,
-    kinds: choices,
-    projects: projectList,
+    count: `See all ${tools.length}`,
+    projects: newestTools,
     ideas: ideaList,
     insights: book,
   }),

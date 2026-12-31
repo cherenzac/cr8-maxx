@@ -68,6 +68,5 @@ Before building any of them, search for free tools that already do it. If a good
 
 Waiting for a yes before anyone builds them:
 
-- Front page, a shorter order: three AI tools straight under the office, then the paths, the 100 ideas and the rooms. The wall of 18 project cards goes, since the rooms, Find and the timeline already hold every project.
 - Hub Map, first night: a drawn map of the projects here and in the two sites next door, read from a data file checked into this repository.
 - Topic Board, first night: tags you can move around a board, each with a name, a color and a link, kept in the browser.

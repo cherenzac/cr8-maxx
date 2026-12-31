@@ -85,3 +85,14 @@ test('each word does one thing outside, and any other word flies by behind a pla
     for (const word of line.list) assert.ok(read(word).say, word);
   }
 });
+test('the front page shows the three newest AI tools before anything else to choose from', () => {
+  const html = readFileSync(`${root}index.html`, 'utf8');
+  const tools = json('data/projects.json').filter((p) => p.kind === 'engineer');
+  const shown = [...html.matchAll(/data-thing><a class="cover" href="([^"]+)"/g)].map((match) => match[1]);
+  assert.deepEqual(
+    shown,
+    tools.slice(0, 3).map((p) => p.path),
+  );
+  assert.ok(html.indexOf('id="projects"') < html.indexOf('id="path"'));
+  assert.ok(html.includes(`See all ${tools.length}`));
+});

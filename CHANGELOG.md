@@ -10,6 +10,7 @@ Newest first. One entry per night of work, with only what actually changed.
 - Every idea shows why it is worth building and links the source.
 - Plainer names: "Not built yet" was "Still at sea", "Next to be built" was "Next on the bench", and About was "Behind it". Page addresses are the same.
 - Each AI Sketchbook lesson says what you will know after it.
+- The front page is shorter. The three newest AI tools are straight under the office, and every other project is in its room, in Find and on the timeline.
 - The style guide has ten rules that keep pages from looking AI-made, and tests hold two of them.
 
 ## 2026-12-30

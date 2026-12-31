@@ -35,12 +35,15 @@ test('a tag and a path agree: each thing is on its main path, and a path only sh
 test('the tag is on every project page, every card and every idea', () => {
   for (const p of projects)
     assert.match(read(`${p.path}index.html`), /<h1>[^<]+<\/h1>\s*<!-- build:for -->\s*<p class="who-for">/, p.name);
-  assert.equal(
-    read('index.html')
-      .match(/data-thing>.*?<\/li>/gs)
-      .filter((li) => li.includes('class="who-for"')).length,
-    projects.length,
+  const cards = ['index', 'engineers/index', 'learn/index', 'make/index', 'daily/index'].flatMap((page) =>
+    read(`${page}.html`).match(/data-thing>.*?<\/li>/gs),
   );
+  for (const card of cards) assert.ok(card.includes('class="who-for"'), card.slice(0, 200));
+  for (const p of projects)
+    assert.ok(
+      cards.some((card) => card.includes(`${p.path}"`)),
+      `${p.name} is in no room`,
+    );
   assert.equal(read('ideas/index.html').match(/class="who-for"/g).length, ideas.length);
 });
 test('each path has at least three skills that lead to something you can use now', () => {

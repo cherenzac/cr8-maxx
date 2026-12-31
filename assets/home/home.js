@@ -1,5 +1,5 @@
 /* The front page: a live sea, a sun you can drag, a radio and a lamp that work, and what a typed word does outside.
-   Without this script the page is whole: a still picture, a list of projects and a list of insights. */
+   Without this script the page is whole: a still picture, a few projects and a list of insights. */
 (function () {
   'use strict';
   const { calm, play, surf, sound, toast } = globalThis.Cr8;
@@ -524,40 +524,5 @@
       toast('Copying is blocked here, so the link is in your address bar.');
       history.replaceState(null, '', link);
     }
-  });
-
-  // ---- show the projects for one group. The cards that stay slide to their new places. ----
-  const kinds = $('kinds');
-  kinds.hidden = false;
-  kinds.addEventListener('change', () => {
-    const kind = kinds.elements.kind.value;
-    const items = [...document.querySelectorAll('.projects li')];
-    const apply = () =>
-      items.forEach((li) => {
-        li.hidden = !!kind && !li.dataset.for.split(' ').includes(kind);
-      });
-    if (calm.matches || !items[0].animate) {
-      apply();
-      return;
-    }
-    const before = new Map(items.filter((li) => !li.hidden).map((li) => [li, li.getBoundingClientRect()]));
-    apply();
-    const spring = getComputedStyle(root).getPropertyValue('--spring').trim() || 'ease-out';
-    items
-      .filter((li) => !li.hidden)
-      .forEach((li) => {
-        const was = before.get(li);
-        const is = li.getBoundingClientRect();
-        const from = was
-          ? {
-              transform: `translate(${was.left - is.left}px,${was.top - is.top}px) scale(${was.width / is.width})`,
-              transformOrigin: '0 0',
-            }
-          : { transform: 'scale(.9)', opacity: 0 };
-        li.animate([from, { transform: 'none', transformOrigin: was ? '0 0' : '50% 50%', opacity: 1 }], {
-          duration: 620,
-          easing: spring,
-        });
-      });
   });
 })();
