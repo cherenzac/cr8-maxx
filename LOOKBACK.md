@@ -8,5 +8,22 @@ Each night starts here. Open what the last night made, use it the way a visitor 
 - **Weak:** it also missed "Returns are free" beside "Returns are not free", because the sentences were too short to trust. **Fixed:** a short pair counts when every other word is the same.
 - **Weak:** Push Too Hard blamed a judge that only guesses 14 times in 100. **Fixed:** it needs stronger proof now, and does it 2 times in 100.
 - **Weak:** four ideas on the first list were things free tools already do well, such as finding where two prompts differ. **Fixed:** they are off the list, and a search comes before every build.
+- **Weak:** How Many Agents? skipped a line it couldn't read and still said "One agent is enough", about half the plan. **Fixed:** it reads more ways to write a line, and the answer says how many lines it left out.
+- **Weak:** Two Answers missed "We ship to Canada" beside "We do not ship to Canada". **Fixed:** two sentences count when only the "not" is different. On npm's manual that added no false alarm.
+- **Weak:** the list said that AI judges favor longer answers. That was true of the first ones, in 2023. **Fixed:** the words follow tests from 2026 now, and so does You Be the Judge.
+- **Still weak:** the ten pairs in You Be the Judge have not been tried on a real group of people, so nobody knows yet if 25 seconds is the right time.
 - **Still weak:** nobody knows how many real disagreements Two Answers misses. That needs a set of pages where a person has marked them all.
-- **Still weak:** nobody has tried the four new tools on a real phone or in Safari.
+- **Still weak:** nobody has tried the five new tools on a real phone or in Safari.
+
+## Reviews of the build list
+
+At least once a week. What changed, why, and what it rests on.
+
+### 2026-12-30
+
+- **Moved up:** What Can It Reach?, Three Keys and Yes, Yes, Yes. In one survey 9 in 10 people who use agents let them write to real systems, up from about half in 2025. In another, security was the most common thing in the way.
+- **Moved up:** Which Day?. 87% of companies use evals, and 12% are very confident that they would catch a drop after launch.
+- **Moved up:** What Survives and Not In There. Made-up answers (61%) and losing track halfway (47%) are the top two complaints about agents.
+- **Replaced:** Will It Fit?, because more than ten free pages already do that sum. Read It Once teaches the same idea in a way we did not find elsewhere.
+- **Rewritten:** Longer Wins? is now Best Dressed, because length alone hardly moves newer judges.
+- **Sources:** [2026 AI Engineering Survey](https://www.notion.com/lp/ai-engineering-survey), about 1,050 people, May and June 2026. [State of Agent Engineering](https://www.langchain.com/blog/december-2026-langchain-newsletter), over 1,100 people, December 2026. [The Judge Can Debias Itself](https://arxiv.org/abs/2610.24320), October 2026.

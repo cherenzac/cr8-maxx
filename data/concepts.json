@@ -1,30 +1,30 @@
 {
   "next": [
-    "You Be the Judge",
     "Room to Say No",
-    "Hours Really Saved",
-    "Cut in Half",
-    "Longer Wins?",
     "What Can It Reach?",
+    "What Survives",
+    "Which Day?",
+    "Cut in Half",
+    "Three Keys",
+    "Yes, Yes, Yes",
+    "Hours Really Saved",
     "How Good Must It Be?",
     "Same Judge, Twice",
+    "Not In There",
+    "Lost in the Handoff",
     "Is This a Test?",
-    "Yes, Yes, Yes",
     "Do You Need the Model?",
     "Who Checks?",
-    "Lost in the Handoff",
     "Why Did It Go Up?",
     "Break It on Purpose",
-    "Three Keys",
-    "Which Day?",
     "Still Warm?",
     "Ten Percent First",
     "Sorting Table",
+    "Best Dressed",
     "Going in Circles",
     "Crying Wolf",
     "Rule or Script?",
     "Agent Walkthrough",
-    "Not In There",
     "Save Point",
     "Small One First",
     "New Keys",
@@ -93,14 +93,14 @@
         },
         {
           "name": "Bias in a judge",
-          "plain": "AI judges can favor the longer answer, the first one shown or the one that sounds sure.",
+          "plain": "A made-up source or kind words can win a judge over. Newer AI judges care less about length than the first ones did.",
           "for": [
             "shippers",
             "builders"
           ],
           "tool": {
             "name": "You Be the Judge",
-            "does": "Pick the better of two answers, ten times, fast. Then see which tricks worked on you and which work on AI judges.",
+            "does": "Pick the better of two answers, ten times, fast. See which tricks worked on you, then try the same ten on your AI judge.",
             "kind": "try"
           }
         },
@@ -1204,9 +1204,9 @@
           ],
           "lesson": "The KV cache",
           "tool": {
-            "name": "Will It Fit?",
-            "does": "Put in a model's sizes and your number of users. See what fills the memory first.",
-            "kind": "tool"
+            "name": "Read It Once",
+            "does": "Write a sentence and watch a model read it, with its notes and without them. Count the work the notes save, and the room they take.",
+            "kind": "try"
           }
         },
         {
@@ -1303,8 +1303,8 @@
             "shippers"
           ],
           "tool": {
-            "name": "Longer Wins?",
-            "does": "Paste your pairs. See how often the winner was only the longer one, the first one or the one with a list.",
+            "name": "Best Dressed",
+            "does": "Paste your pairs. See how often the winner was only the tidier one, the longer one, the first one or the one with a source.",
             "kind": "tool"
           }
         },

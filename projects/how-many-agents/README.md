@@ -40,6 +40,7 @@ One file, no dependencies. `--agents 3` draws that many, `--json` prints everyth
 
 ## The rules
 
+- A line needs a name and a time. "Write the draft 45 min after research" works too, and "research" finds "Research the market" when no other task has that word. A line it can't use is left out, and the answer says so.
 - A task starts when everything it waits for is finished and checked.
 - `--check` is the time one person needs for each finished task. That person does one check at a time, in the order things were finished.
 - `--handoff` is the time an agent needs to catch up when another agent did the work it builds on. An agent that carries on with its own work needs none.

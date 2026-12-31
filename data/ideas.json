@@ -1,19 +1,49 @@
 [
   {
-    "name": "You Be the Judge",
+    "name": "Room to Say No",
     "room": "engineers",
-    "what": "Ten questions with two answers each. Pick the better one, fast. Then see which tricks fooled you, which of them fool AI judges, and the line that stops each one.",
-    "who": "Anyone about to let an AI pick the better answer.",
-    "why": "In one test, an answer that only repeated itself in new words beat the original 91 percent of the time with two early judges, and 9 percent with GPT-4.",
+    "what": "Paste the form you ask the model to fill in. It marks each box where the only way out is to invent something, and shows the smallest change that lets the model say it doesn't know.",
+    "who": "Anyone whose AI fills in a form, a record or a function call.",
+    "why": "In a 2026 survey of about 1,050 AI engineers, 61 percent named made-up answers as a frustration with agents, more than anything else.",
     "source": [
-      "Judging LLM-as-a-Judge",
-      "https://arxiv.org/abs/2306.05685"
+      "2026 AI Engineering Survey",
+      "https://www.notion.com/lp/ai-engineering-survey"
     ],
     "for": [
-      "shippers",
       "builders"
     ],
     "state": "next"
+  },
+  {
+    "name": "What Survives",
+    "room": "engineers",
+    "what": "Paste a long chat and mark the rules in it. Shrink the space, and see which rules are still there when the old messages are cut or summed up.",
+    "who": "People whose agents run for hours.",
+    "why": "When a long session is squeezed, the first instructions tend to go. In one study, rules given once at the start were kept 82 to 87 percent of the time without squeezing, and 22 to 32 percent with it.",
+    "source": [
+      "NeurIPS 2026",
+      "https://neurips.cc/virtual/2026/176245"
+    ],
+    "for": [
+      "builders"
+    ],
+    "state": "idea"
+  },
+  {
+    "name": "Which Day?",
+    "room": "engineers",
+    "what": "A pass rate for each day comes in, one dot at a time. Press when you think the quality really dropped. Then see which day it was, and what a false alarm costs.",
+    "who": "People on call for something that answers customers.",
+    "why": "In a survey of 1,106 people building agents, 12 percent were very confident they would notice when one gets worse.",
+    "source": [
+      "LangChain survey",
+      "https://www.langchain.com/state-of-agent-engineering?report=2027"
+    ],
+    "for": [
+      "shippers",
+      "leaders"
+    ],
+    "state": "idea"
   },
   {
     "name": "Same Judge, Twice",
@@ -27,6 +57,21 @@
     ],
     "for": [
       "shippers",
+      "builders"
+    ],
+    "state": "idea"
+  },
+  {
+    "name": "Not In There",
+    "room": "engineers",
+    "what": "Paste a document and the data a model pulled from it. Every value that isn't in the document lights up.",
+    "who": "People who turn invoices, forms and emails into rows.",
+    "why": "The shape of the data is nearly always right now, so a wrong value gets past every check. In one test the best model got 83 percent of the values in a text exactly right.",
+    "source": [
+      "Paper",
+      "https://arxiv.org/abs/2604.25359"
+    ],
+    "for": [
       "builders"
     ],
     "state": "idea"
@@ -55,22 +100,6 @@
     "source": [
       "Ragas issue 3028",
       "https://github.com/vibrantlabsai/ragas/issues/3028"
-    ],
-    "for": [
-      "shippers",
-      "leaders"
-    ],
-    "state": "idea"
-  },
-  {
-    "name": "Which Day?",
-    "room": "engineers",
-    "what": "A pass rate for each day comes in, one dot at a time. Press when you think the quality really dropped. Then see which day it was, and what a false alarm costs.",
-    "who": "People on call for something that answers customers.",
-    "why": "In a survey of 1,106 people building agents, 12 percent were very confident they would notice when one gets worse.",
-    "source": [
-      "LangChain survey",
-      "https://www.langchain.com/state-of-agent-engineering?report=2027"
     ],
     "for": [
       "shippers",
@@ -110,17 +139,11 @@
     "state": "idea"
   },
   {
-    "name": "Not In There",
-    "room": "engineers",
-    "what": "Paste a document and the data a model pulled from it. Every value that isn't in the document lights up.",
-    "who": "People who turn invoices, forms and emails into rows.",
-    "why": "The shape of the data is nearly always right now, so a wrong value gets past every check. In one test the best model got 83 percent of the values in a text exactly right.",
-    "source": [
-      "Paper",
-      "https://arxiv.org/abs/2604.25359"
-    ],
+    "name": "Agent Walkthrough",
+    "room": "learn",
+    "what": "Follow one job as an AI agent does it, step by step, and see where a person decides.",
     "for": [
-      "builders"
+      "leaders"
     ],
     "state": "idea"
   },
@@ -248,21 +271,6 @@
     "state": "idea"
   },
   {
-    "name": "What Survives",
-    "room": "engineers",
-    "what": "Paste a long chat and mark the rules in it. Shrink the space, and see which rules are still there when the old messages are cut or summed up.",
-    "who": "People whose agents run for hours.",
-    "why": "When a long session is squeezed, the first instructions tend to go. In one study, rules given once at the start were kept 82 to 87 percent of the time without squeezing, and 22 to 32 percent with it.",
-    "source": [
-      "NeurIPS 2026",
-      "https://neurips.cc/virtual/2026/176245"
-    ],
-    "for": [
-      "builders"
-    ],
-    "state": "idea"
-  },
-  {
     "name": "Side by Side",
     "room": "engineers",
     "what": "List the steps your agent takes and how long each one runs. Drag two next to each other and watch the wait shrink.",
@@ -274,15 +282,6 @@
     ],
     "for": [
       "builders"
-    ],
-    "state": "idea"
-  },
-  {
-    "name": "Agent Walkthrough",
-    "room": "learn",
-    "what": "Follow one job as an AI agent does it, step by step, and see where a person decides.",
-    "for": [
-      "leaders"
     ],
     "state": "idea"
   },

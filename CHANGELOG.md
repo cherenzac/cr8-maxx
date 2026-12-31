@@ -9,7 +9,12 @@ Newest first. One entry per night of work, with only what actually changed.
 - Added How Many Agents?: write your plan, and see how long it takes with 1, 2, 3 or more agents, and what holds it up.
 - Added Push Too Hard: paste your AI judge's scores beside your own, and see how hard you can push on the judge before the answers get worse.
 - Added Before Anyone Notices: put in how much your AI does and how much of it people check, and see how many bad ones get out before someone stops it.
-- The four new tools are one file each. They run in your browser, in a terminal and in your own code.
+- Added You Be the Judge: pick the better of two answers, ten times, before the sun goes down. It shows which tricks worked on you and how often each one works on AI judges, and hands you the same ten to test your own.
+- How Many Agents? takes a line without a colon and finds a task by a part of its name. When it can't use a line, the answer says so.
+- Two Answers sees plain opposites now, such as "We ship to Canada" on one page and "We do not ship to Canada" on another.
+- The build list is in a new order, from what people who build with AI said troubles them. Two planned tools changed: Read It Once takes the place of Will It Fit?, and Longer Wins? is now Best Dressed.
+- A new insight: check your AI judge for made-up sources first.
+- The new tools are one file each. They run in your browser, in a terminal and in your own code.
 - The code, the words and the drawings have an MIT license now, so anyone can reuse them. The fonts keep their own license.
 - Every night now starts by looking back at the last one, and LOOKBACK.md says what was weak and what was fixed.
 - New lettering on every page: Bricolage Grotesque for headings and Hanken Grotesk for text, chosen after setting the real pages in seven pairs of fonts. It is more grown-up and still a little playful.

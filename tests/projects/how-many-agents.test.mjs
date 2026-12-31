@@ -35,6 +35,21 @@ test('it reads names with commas and "and", hours, bullets and headings', () => 
     { name: 'Serve', minutes: 2, after: [0, 1] },
   ]);
 });
+test('it takes a line without a colon, finds a task by a part of its name, and says how many lines it left out', () => {
+  const { tasks, problems, left } = C.read(
+    'Research the market 30 min\nWrite the draft 1 h after research\nWrite chapter 3',
+  );
+  assert.deepEqual(tasks, [
+    { name: 'Research the market', minutes: 30, after: [] },
+    { name: 'Write the draft', minutes: 60, after: [0] },
+  ]);
+  assert.match(problems[0], /Line 3 needs a name and a time/);
+  assert.equal(left, 1);
+  assert.match(C.leftOut(left), /leaves out 1 line /);
+  assert.equal(C.leftOut(0), '');
+  // Two tasks hold the word, so it does not guess.
+  assert.match(C.read('Test the API: 5\nTest the form: 5\nShip: 5, after test').problems[0], /waits for "test"/);
+});
 test('it says what is wrong with a line, and refuses a plan that waits for itself in a ring', () => {
   assert.match(C.read('Just words').problems[0], /Line 1 needs a name and a time/);
   assert.match(C.read('A: 5, after Bee').problems[0], /waits for "bee"/i);

@@ -12,6 +12,10 @@
     "to": "projects/push-too-hard/"
   },
   {
+    "ask": "Can our AI judge be talked into a wrong answer?",
+    "to": "projects/you-be-the-judge/"
+  },
+  {
     "ask": "If our AI breaks tonight, how bad is it by morning?",
     "to": "projects/before-anyone-notices/"
   },

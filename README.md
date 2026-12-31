@@ -15,6 +15,7 @@ node two.js docs/     # finds places where your own pages say different things
 
 ## Tools for AI work
 
+- [You Be the Judge](projects/you-be-the-judge/): pick the better of two answers, ten times, fast. See which tricks worked on you, then give the same ten to your AI judge.
 - [Two Answers](projects/two-answers/): point it at your help pages. It finds the places where they disagree, like refunds in 3 days on one page and 10 on another. Your AI can't tell which is right.
 - [How Many Agents?](projects/how-many-agents/): write your plan. See how long it takes with 1, 2, 3 or more agents, and what holds it up.
 - [Push Too Hard](projects/push-too-hard/): paste your AI judge's scores beside your own. See how hard you can push on the judge before the answers get worse.

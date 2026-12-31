@@ -8,7 +8,7 @@
     "know": "You have opened an agent's log to find out why it did that.",
     "skills": [
       { "name": "Context", "said": "It forgot the rules halfway through a long job.", "show": ["The context window", "Context engineering", "What Survives"] },
-      { "name": "Answers from your pages", "said": "The answer was in our documents, and it still got it wrong.", "show": ["Two Answers", "Retrieval, also called RAG", "Not In There"] },
+      { "name": "Answers from your pages", "said": "The answer was in our documents, and it still got it wrong.", "show": ["Two Answers", "Retrieval, also called RAG", "Room to Say No", "Not In There"] },
       { "name": "Testing", "said": "Our tests all pass, and the answers are still bad.", "show": ["Planted Mistakes", "Push Too Hard", "Loophole", "Still Teaching"] },
       { "name": "Agents and tools", "said": "Every extra step costs more and breaks more.", "show": ["How Many Agents?", "Agents and the growing bill", "Twin Tools", "Did It Run Twice?", "Leaky Pipe"] },
       { "name": "Cost and speed", "said": "We pay for the same instructions on every call.", "show": ["Prompt caching", "Five ways to spend less on tokens", "Still Warm?", "Side by Side"] },

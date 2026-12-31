@@ -132,7 +132,12 @@
       else if (!SMALL.has(token.low) && token.low.length > 1) words.push(stem(token.low));
     }
     if (nots === 1) facts.push({ kind: 'not', side: 'not', at: notAt });
-    return { words: [...new Set(words)], facts, nots, turned };
+    // The sentence without its "not", and without the "do" or "can" that comes with one.
+    const bare = tokens
+      .filter(({ low }) => !isNot(low) && !/^(do|does|did|can|any)$/.test(low))
+      .map(({ low }) => stem(low))
+      .join(' ');
+    return { words: [...new Set(words)], facts, nots, turned, bare };
   }
 
   const valueOf = (low) => (low in COUNT ? COUNT[low] : /\d/.test(low) ? Number(low.replace(/[^\d.]/g, '')) : null);
@@ -324,10 +329,10 @@
     // A shared unit is a shared subject too: both sentences are about days, or about money.
     const like = (sum(common) + shared) / (sum(common) + shared + sum(mine) + sum(theirs));
     const onlyNot = out.every((c) => c.kind === 'not');
-    // With nothing but a "not" between them, two sentences need more in common: three words, or a whole short sentence
-    // with a fact in it, such as "Returns are free" and "Returns are not free".
+    // With nothing but a "not" between them, two sentences need more in common: three words, or every word, such as
+    // "We ship to Canada" and "We do not ship to Canada".
     const enough = onlyNot
-      ? like >= 0.7 && (common.length > 2 || (shared > 0 && like > 0.99))
+      ? like >= 0.7 && (common.length > 2 || a.bare === b.bare)
       : common.length + shared > 1 && like >= 0.5;
     if (!enough) return null;
     // "The Basic plan costs $10" and "The Pro plan costs $20": each side names something the other doesn't.
@@ -449,7 +454,10 @@
     console.log(`\nRead ${statements} statements in ${files.length} file${files.length === 1 ? '' : 's'}.`);
     const SHOWN = 6;
     for (const group of shown) {
-      console.log(`\n${group.sure ? 'Disagree' : 'Maybe'}: ${group.answers.join(' or ')}`);
+      const yesNo = group.answers.includes('no "not"');
+      console.log(
+        `\n${group.sure ? 'Disagree' : 'Maybe'}: ${yesNo ? 'one says yes, another says no' : group.answers.join(' or ')}`,
+      );
       for (const place of group.places.slice(0, SHOWN))
         console.log(`  ${place.page}:${place.line}\n    ${light(place)}`);
       if (group.places.length > SHOWN) console.log(`  and ${group.places.length - SHOWN} more`);

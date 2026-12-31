@@ -1,5 +1,19 @@
 [
   {
+    "id": "check-the-made-up-source-first",
+    "title": "Check your judge for made-up sources first",
+    "short": "The best known weak spot of AI judges is length. On newer models a source nobody can check does more harm.",
+    "text": [
+      "The first studies of AI judges, in 2023, found that they liked longer answers and the answer they saw first. That advice is still copied around.",
+      "A test from October 2026 put the same tricks to three newer judges. Padding won 5 to 24 times in 100. A made-up source won 21 to 49 times.",
+      "One sentence in the judge's instructions helped a lot: with a warning about made-up sources, it was 9 to 25. For other tricks a warning did little, so test again after you add one."
+    ],
+    "seen": [
+      "projects/you-be-the-judge/"
+    ],
+    "added": "2026-12-30"
+  },
+  {
     "id": "test-the-judge-with-known-mistakes",
     "title": "Break a good answer to test the judge",
     "short": "You know what is wrong with it, because you did it. So you know what the judge should say.",

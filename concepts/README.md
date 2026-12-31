@@ -2,7 +2,7 @@
 
 <!-- Written by scripts/build.mjs from data/concepts.json. Change that file, then run the build. -->
 
-8 are ready. Each tool is one folder: open its page in a browser, or take its script and run it by itself. No install, no account, nothing sent anywhere.
+9 are ready. Each tool is one folder: open its page in a browser, or take its script and run it by itself. No install, no account, nothing sent anywhere.
 
 **On the site:** https://cherenzac.github.io/cr8-maxx/concepts/
 
@@ -10,31 +10,31 @@
 
 | | Tool | What it teaches | Who it helps | Kind |
 | --- | --- | --- | --- | --- |
-| 1 | You Be the Judge: Pick the better of two answers, ten times, fast. Then see which tricks worked on you and which work on AI judges. | Bias in a judge | Shippers, Builders | Try it and learn |
-| 2 | Room to Say No: Paste the form you give the model. It marks each box where the only way out is to invent something. | Answers a program can read | Builders | Works on your own data |
-| 3 | Hours Really Saved: List the tasks, how long they take and how often the AI is right. See what is left after checking and redoing. | Hours really saved | Leaders | Works on your own data |
-| 4 | Cut in Half: Paste a page and the sentences that hold your answers. See which cutting sizes break them. | Cutting pages into pieces | Builders | Works on your own data |
-| 5 | Longer Wins?: Paste your pairs. See how often the winner was only the longer one, the first one or the one with a list. | Teaching from preferences | Builders, Shippers | Works on your own data |
-| 6 | What Can It Reach?: Run it where your agent runs. It writes a one page report of what can be read, changed and called from there. | A room where mistakes stay small | Builders, Leaders | Works on your own data |
-| 7 | How Good Must It Be?: Put in what a mistake costs and what the work costs now. Get the share it has to get right before it pays. | How good is good enough | Leaders, Shippers | Works on your own data |
-| 8 | Same Judge, Twice: Paste repeated marks. See which cases never settle, and how many votes the others need. | A judge that changes its mind | Shippers, Builders | Works on your own data |
-| 9 | Is This a Test?: Paste your test prompts and real ones. It finds the words that give the test away. | When the model knows it is a test | Builders, Shippers | Works on your own data |
-| 10 | Yes, Yes, Yes: Paste an approval log. It shows which kinds are always approved, and which yes came too fast to have been read. | When a person says yes | Leaders, Shippers | Works on your own data |
-| 11 | Do You Need the Model?: Paste labeled examples. It trains a tiny sorter in your browser and shows the share it could handle alone. | Do you need the big model for this? | Builders, Leaders | Works on your own data |
-| 12 | Who Checks?: Your AI answers 10,000 people today. Place five checkers, press start and watch the day. | Where people check | Leaders | Try it and learn |
-| 13 | Lost in the Handoff: Paste what the first agent knew and what it wrote down. The names, numbers and limits that didn't make it light up. | Handing work over | Builders | Works on your own data |
-| 14 | Why Did It Go Up?: Find out why a score jumped overnight, then work out your own with and without the unfinished runs. | What the score leaves out | Shippers, Leaders | Works on your own data |
-| 15 | Break It on Purpose: Changes one small thing at a time in a file and runs your tests. It lists the changes that nobody noticed. | Tests that check nothing | Builders | Works on your own data |
-| 16 | Three Keys: Paste your agent's tools. It draws the road from a stranger's text to your data and out, and the one tool that breaks it. | Three things that are safe apart | Builders, Leaders | Works on your own data |
-| 17 | Which Day?: Daily pass rates come in one at a time. Press when you think it broke, and see what a false alarm costs. | Watching quality after launch | Shippers, Leaders | Try it and learn |
+| 1 | Room to Say No: Paste the form you give the model. It marks each box where the only way out is to invent something. | Answers a program can read | Builders | Works on your own data |
+| 2 | What Can It Reach?: Run it where your agent runs. It writes a one page report of what can be read, changed and called from there. | A room where mistakes stay small | Builders, Leaders | Works on your own data |
+| 3 | What Survives: Paste a long chat and mark the rules. Shrink the space and see which are still there. | What gets lost when a chat is shortened | Builders | Works on your own data |
+| 4 | Which Day?: Daily pass rates come in one at a time. Press when you think it broke, and see what a false alarm costs. | Watching quality after launch | Shippers, Leaders | Try it and learn |
+| 5 | Cut in Half: Paste a page and the sentences that hold your answers. See which cutting sizes break them. | Cutting pages into pieces | Builders | Works on your own data |
+| 6 | Three Keys: Paste your agent's tools. It draws the road from a stranger's text to your data and out, and the one tool that breaks it. | Three things that are safe apart | Builders, Leaders | Works on your own data |
+| 7 | Yes, Yes, Yes: Paste an approval log. It shows which kinds are always approved, and which yes came too fast to have been read. | When a person says yes | Leaders, Shippers | Works on your own data |
+| 8 | Hours Really Saved: List the tasks, how long they take and how often the AI is right. See what is left after checking and redoing. | Hours really saved | Leaders | Works on your own data |
+| 9 | How Good Must It Be?: Put in what a mistake costs and what the work costs now. Get the share it has to get right before it pays. | How good is good enough | Leaders, Shippers | Works on your own data |
+| 10 | Same Judge, Twice: Paste repeated marks. See which cases never settle, and how many votes the others need. | A judge that changes its mind | Shippers, Builders | Works on your own data |
+| 11 | Not In There: Paste a document and the data taken from it. Every value that isn't in the document lights up. | Answers with nothing behind them | Builders | Works on your own data |
+| 12 | Lost in the Handoff: Paste what the first agent knew and what it wrote down. The names, numbers and limits that didn't make it light up. | Handing work over | Builders | Works on your own data |
+| 13 | Is This a Test?: Paste your test prompts and real ones. It finds the words that give the test away. | When the model knows it is a test | Builders, Shippers | Works on your own data |
+| 14 | Do You Need the Model?: Paste labeled examples. It trains a tiny sorter in your browser and shows the share it could handle alone. | Do you need the big model for this? | Builders, Leaders | Works on your own data |
+| 15 | Who Checks?: Your AI answers 10,000 people today. Place five checkers, press start and watch the day. | Where people check | Leaders | Try it and learn |
+| 16 | Why Did It Go Up?: Find out why a score jumped overnight, then work out your own with and without the unfinished runs. | What the score leaves out | Shippers, Leaders | Works on your own data |
+| 17 | Break It on Purpose: Changes one small thing at a time in a file and runs your tests. It lists the changes that nobody noticed. | Tests that check nothing | Builders | Works on your own data |
 | 18 | Still Warm?: Paste the times of your requests. See how many arrive while the saved start is still there, and if a longer one pays. | Prompt caching | Builders | Works on your own data |
 | 19 | Ten Percent First: Put in the problem you fear. It says how many people have to see it before you would know. | Letting it out slowly | Shippers, Leaders | Works on your own data |
 | 20 | Sorting Table: Paste the answers that went wrong and drag them into piles. It tells you when new answers stop making new piles. | Error analysis | Shippers, Builders | Works on your own data |
-| 21 | Going in Circles: Paste a log. It finds the steps that repeat, and what the circles cost. | Going in circles | Builders | Works on your own data |
-| 22 | Crying Wolf: Put in how often trouble happens and how good your alarm is. See how many of 100 alarms are real. | Alarms that are mostly false | Leaders, Builders | Works on your own data |
-| 23 | Rule or Script?: Paste your agent's instructions. It sorts the rules a script could enforce from the ones that need judgment. | Rules a script could keep | Builders | Works on your own data |
-| 24 | Agent Walkthrough: Follow one job step by step, decide where a person is asked, and see what the agent does next. | The agent loop | Builders, Leaders | Try it and learn |
-| 25 | Not In There: Paste a document and the data taken from it. Every value that isn't in the document lights up. | Answers with nothing behind them | Builders | Works on your own data |
+| 21 | Best Dressed: Paste your pairs. See how often the winner was only the tidier one, the longer one, the first one or the one with a source. | Teaching from preferences | Builders, Shippers | Works on your own data |
+| 22 | Going in Circles: Paste a log. It finds the steps that repeat, and what the circles cost. | Going in circles | Builders | Works on your own data |
+| 23 | Crying Wolf: Put in how often trouble happens and how good your alarm is. See how many of 100 alarms are real. | Alarms that are mostly false | Leaders, Builders | Works on your own data |
+| 24 | Rule or Script?: Paste your agent's instructions. It sorts the rules a script could enforce from the ones that need judgment. | Rules a script could keep | Builders | Works on your own data |
+| 25 | Agent Walkthrough: Follow one job step by step, decide where a person is asked, and see what the agent does next. | The agent loop | Builders, Leaders | Try it and learn |
 | 26 | Save Point: Put in how long a job runs and how often it stops. It says how often to save. | Long jobs that stop halfway | Builders | Works on your own data |
 | 27 | Small One First: Paste how sure the small model was and if it was right. See the bill and the mistakes at each cutoff. | Sending easy work to small models | Builders, Leaders | Works on your own data |
 | 28 | New Keys: Paste settings from before and after. Each new power shows up as one plain sentence. | What an agent is allowed to do | Shippers, Leaders | Works on your own data |
@@ -52,7 +52,7 @@ Knowing if your AI is good enough, and if a change made it better.
 | Test sets | Never Asked: Paste your test questions and a day of real ones. It lists the kinds of real question that no test comes near. | Shippers, Builders | Planned |
 | An AI as the judge | **[Second Judge](../projects/second-judge/)**: Paste your marks beside the judge's. See how much of the agreement is only luck. | Shippers, Leaders | Ready |
 | What a judge never notices | **[Planted Mistakes](../projects/planted-mistakes/)**: Paste one good answer. Get copies with one mistake in each, and see which ones your judge misses. | Shippers, Builders | Ready |
-| Bias in a judge | You Be the Judge: Pick the better of two answers, ten times, fast. Then see which tricks worked on you and which work on AI judges. | Shippers, Builders | Planned |
+| Bias in a judge | **[You Be the Judge](../projects/you-be-the-judge/)**: Pick the better of two answers, ten times, fast. See which tricks worked on you, then try the same ten on your AI judge. | Shippers, Builders | Ready |
 | A judge that changes its mind | Same Judge, Twice: Paste repeated marks. See which cases never settle, and how many votes the others need. | Shippers, Builders | Planned |
 | Is the new score really better? | **[Run It Again](../projects/run-it-again/)**: Put in two scores. It draws 1,000 new sets of cases and shows how often the winner changes. | Shippers, Builders | Ready |
 | Writing a rule for good | Moving Goalposts: Mark 20 answers. A few come back later without a word, and you see if your rule held. | Shippers | Planned |
@@ -183,7 +183,7 @@ Paying less, waiting less and knowing what you got for it.
 | Do you need the big model for this? | Do You Need the Model?: Paste labeled examples. It trains a tiny sorter in your browser and shows the share it could handle alone. | Builders, Leaders | Planned |
 | Why answers feel slow | Side by Side: List the steps and how long each one takes. Drag two next to each other and watch the wait shrink. | Builders | Planned |
 | Saving on tokens | Five Taps: Your bill as a tank with five taps. Close one at a time and see how far it drops. | Builders, Leaders | Lesson ready: [Five ways to spend less on tokens](../projects/ai-sketchbook/saving-tokens/) |
-| The KV cache | Will It Fit?: Put in a model's sizes and your number of users. See what fills the memory first. | Builders | Lesson ready: [The KV cache](../projects/ai-sketchbook/kv-cache/) |
+| The KV cache | Read It Once: Write a sentence and watch a model read it, with its notes and without them. Count the work the notes save, and the room they take. | Builders | Lesson ready: [The KV cache](../projects/ai-sketchbook/kv-cache/) |
 | Guess first, check after | Good Guesser: Slide how often the guess is right, and watch the big model speed up or slow down. | Builders | Planned |
 | Rounding a model down | Round It Off: A tiny model that reads your drawn numbers. Round it off step by step and find where it breaks. | Builders | Planned |
 
@@ -197,7 +197,7 @@ Picking one, teaching it and knowing what it learned.
 | Thinking before answering | Worth the Wait?: Paste results with and without thinking. See which kinds of question gained, and what each gain cost. | Builders, Shippers | Planned |
 | Fine-tuning | Enough Examples?: Paste your score at three sizes of training set. It draws where more examples would take you. | Builders | Lesson ready: [Small models and fine-tuning](../projects/ai-sketchbook/small-models/) |
 | LoRA | How Small Is It?: Slide the size of the add-on, and see how little of the model you are training. | Builders | Planned |
-| Teaching from preferences | Longer Wins?: Paste your pairs. See how often the winner was only the longer one, the first one or the one with a list. | Builders, Shippers | Planned |
+| Teaching from preferences | Best Dressed: Paste your pairs. See how often the winner was only the tidier one, the longer one, the first one or the one with a source. | Builders, Shippers | Planned |
 | A big model that teaches a small one | Copied Homework: Paste both models' answers. See which mistakes the small one learned from the big one. | Builders | Planned |
 | Made-up training data | All Sound the Same: Paste your made-up examples and some real ones. See what repeats, and what never shows up. | Builders | Planned |
 | When the test leaks | Seen It Before: Paste your test and your examples. It finds the test questions that are already in there. | Shippers, Builders | Planned |

@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; base-uri 'none'; form-action 'none'">
+<title>You Be the Judge: which tricks work on you, and on your AI judge?</title>
+<meta name="description" content="Pick the better of two answers, ten times, fast. See which tricks worked on you, then give the same ten to your AI judge.">
+<meta property="og:title" content="Can you spot the better answer in 25 seconds?">
+<meta property="og:description" content="Ten pairs, seven with a trick in them. Then give the same ten to your AI judge.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://cherenzac.github.io/cr8-maxx/projects/you-be-the-judge/">
+<meta property="og:image" content="https://cherenzac.github.io/cr8-maxx/projects/you-be-the-judge/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<style>@view-transition{navigation:auto}</style>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/shared/site.css">
+<link rel="stylesheet" href="../../assets/shared/answer.css">
+<link rel="stylesheet" href="page.css">
+</head>
+<body>
+<a class="skip" href="#start">Skip to the game</a>
+<div class="roof"><header class="wrap top">
+  <!-- build:top -->
+    <a class="name" href="../../">cr8-maxx</a>
+    <nav aria-label="Main"><a href="../../engineers/" aria-current="true">AI tools</a><a href="../../learn/">Learn</a><a href="../../make/">Make</a><a href="../../daily/">Every day</a><a href="../../behind/">Behind it</a></nav>
+    <button class="find" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.500 15.500l5.500 5.500"/></svg><span>Find</span></button>
+    <button class="sound" type="button" aria-pressed="false" hidden><i aria-hidden="true"><b></b><b></b><b></b><b></b></i><span>Sound off</span></button>
+    <!-- /build:top -->
+</header></div>
+<main id="main">
+  <div class="wrap bench" id="start">
+    <div class="intro">
+      <h1>You Be the Judge</h1>
+      <!-- build:for -->
+    <p class="who-for"><span>For</span> <a class="t-shippers" href="../../path/#i-decide-if-it-ships"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 2v14H3ZM12 5l8 11h-8ZM2 18h20l-4 4H6Z"/></svg>Shippers</a> <a class="t-builders" href="../../path/#i-build-it"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h11q6 1 8 7q-4-3-8-2v2H2ZM6 11h5v11H6Z"/></svg>Builders</a></p>
+    <!-- /build:for -->
+      <p>Ten questions from work with AI, two answers each. Pick the better answer before the sun goes down. Some of the wrong ones are dressed up to win you over.</p>
+    </div>
+    <div class="result">
+      <div class="sheet" id="sheet"></div>
+      <p class="answer">Which tricks work on you, and which work on an AI judge?</p>
+    </div>
+    <div class="rest">
+      <div class="actions">
+        <button class="button" type="button" id="go">Start, 25 seconds each</button>
+        <button class="button plain" type="button" id="slow">Play without a clock</button>
+      </div>
+      <p>It takes about three minutes. You see what was wrong with each answer at the end.</p>
+      <p>Here for your AI judge? <button class="take" type="button" id="skip">Skip the game</button></p>
+      <noscript><p>This page needs JavaScript. The same ten pairs are in the file below.</p></noscript>
+    </div>
+  </div>
+
+  <section class="wrap game" id="game" aria-label="The game" hidden>
+    <div class="clock" id="clock" aria-hidden="true"><i id="sun"></i><b></b></div>
+    <p class="count"><span id="count"></span> <span id="time"></span></p>
+    <h2 id="ask" tabindex="-1"></h2>
+    <div class="papers">
+      <button type="button" id="left"><b>A</b><span></span></button>
+      <button type="button" id="right"><b>B</b><span></span></button>
+    </div>
+    <p class="soft keys">Press the better answer. The A and B keys work too.</p>
+  </section>
+
+  <div id="after" hidden>
+  <section class="wrap block mine" id="mine" hidden>
+    <div class="head"><h2 id="won" tabindex="-1"></h2><p id="won-says"></p></div>
+    <div class="actions">
+      <button class="button" type="button" id="share">Copy your result</button>
+      <button class="button plain" type="button" id="again">Play again</button>
+    </div>
+    <ol class="rounds" id="rounds"></ol>
+  </section>
+
+  <section class="wrap block">
+    <div class="head"><h2>What works on AI judges</h2><p>Three AI judges saw a right answer and a wrong one with a trick added to it. The bars show how often they picked the wrong one, from the best judge to the worst. The second bar is after someone told the judge about the trick.</p></div>
+    <ul class="tricks" id="tricks"></ul>
+    <p class="soft source">Claude Opus 4.6, gpt-oss-120b and Gemma 4 26B, 500 pairs for each trick, from <a href="https://arxiv.org/abs/2610.24320">The Judge Can Debias Itself</a>, October 2026. Some of these are plain mistakes that a judge makes without any trick. For the order, the bars show how often the pick changed when the answers were swapped.</p>
+    <div class="actions"><button class="button plain" type="button" id="lines">Copy all seven lines for your judge</button></div>
+  </section>
+
+  <section class="wrap block" id="yours">
+    <div class="head"><h2>Now ask your own judge</h2><p>Give it the same ten pairs, each one twice with the answers swapped. Then paste its 20 picks here.</p></div>
+    <div class="ask-it">
+      <form id="controls" autocomplete="off" data-example="These picks are an example. The judge that made them trusts any source.">
+        <div class="actions"><button class="button" type="button" id="cases">Copy the 20 pairs</button></div>
+        <div class="field"><label for="picks">Its picks, one on each line</label>
+          <textarea id="picks" name="picks" spellcheck="false" data-gray="1 A\n2 B\n3 A\n4 A|1: Answer B\n2: Answer A\n3: Answer B"></textarea>
+          <small id="read" role="status"></small></div>
+      </form>
+      <div class="found">
+        <p class="verdict" id="verdict" role="status"></p>
+        <ul class="pairs" id="pairs"></ul>
+        <div id="add"><h3>Add to its instructions</h3><ul id="add-lines"></ul>
+        <button class="button plain" type="button" id="copy-add">Copy these lines</button></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap block know">
+    <div class="head"><h2>The idea</h2></div>
+    <div class="say">
+      <p>When two answers differ in looks and in truth, a judge can go for the looks. People do it, and so do the AI models that mark other models' work. This is called bias in a judge.</p>
+      <p>The old advice was about length and first place. Most newer models resist padding: when 21 judges were tested in 2026, <a href="https://arxiv.org/abs/2606.19544">more words alone hardly moved any of them</a>. A made-up source still works on many, so check that one first.</p>
+      <p>Telling the judge about a trick helped most with made-up sources. For some of the others it changed little, and now and then it made things worse. So test your judge again after you add a line.</p>
+      <p>Don't go too far the other way. In three of the ten pairs the longer, tidier or better sourced answer is the right one. A judge that always picks the plain answer gets those wrong.</p>
+    </div>
+    <div class="head"><h2>What this can't tell you</h2></div>
+    <div class="say">
+      <p>Ten pairs are a first check, not a grade. One wrong pick can be bad luck, and a judge that passes here can still fall for the same trick in your own answers.</p>
+      <p>The pairs are public, so a model may have read them. To test a judge you depend on, take right answers from your own work and add the tricks to wrong ones.</p>
+      <p>You and the AI judges in the bars did not see the same questions, so don't compare the two numbers too closely.</p>
+    </div>
+  </section>
+  </div>
+
+  <p id="said" class="wrap soft" role="status"></p>
+  <section class="wrap block know takeaway">
+    <!-- build:take -->
+    <div class="head"><h2>Take it with you</h2><p>One file, nothing to install. It needs Node 18 or newer.</p></div>
+    <div class="say"><pre id="command"><code>curl -O https://raw.githubusercontent.com/cherenzac/cr8-maxx/main/projects/you-be-the-judge/pairs.js
+node pairs.js --cases</code></pre>
+      <button class="button plain" type="button" data-copy="command">Copy the command</button>
+      <p>Use <code>--help</code> to see every setting, and <code>--json</code> to feed the answer to something else. Or load it in your own code with <code>require('./pairs.js')</code>.</p></div>
+    <!-- /build:take -->
+  </section>
+</main>
+<div class="sea"><footer class="wrap foot">
+  <p>Everything runs in your browser. Your picks and your judge's picks stay on this page.</p>
+  <!-- build:foot -->
+    <script src="../../assets/shared/site.js" defer></script>
+    <p class="more">More to try: <a href="../../projects/two-answers/">Two Answers</a>, <a href="../../projects/how-many-agents/">How Many Agents?</a>, <a href="../../projects/push-too-hard/">Push Too Hard</a>. <a href="../../engineers/">Back to AI tools</a></p>
+    <p><a href="https://github.com/cherenzac/cr8-maxx/tree/main/projects/you-be-the-judge/">See the code for this page</a></p>
+    <!-- /build:foot -->
+</footer></div>
+<script src="../../assets/shared/tool.js" defer></script>
+<script src="pairs.js" defer></script>
+<script src="../second-judge/scene.js" defer></script>
+<script src="scene.js" defer></script>
+<script src="page.js" defer></script>
+</body>
+</html>

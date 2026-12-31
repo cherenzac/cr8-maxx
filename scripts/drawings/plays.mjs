@@ -15,6 +15,7 @@ const crowd = load('projects/word-of-mouth/crowd.js');
 const rerun = load('projects/run-it-again/rerun.js');
 const judge = load('projects/second-judge/judge.js');
 const pool = load('projects/second-judge/scene.js');
+const pair = load('projects/you-be-the-judge/scene.js');
 const beach = load('projects/planted-mistakes/scene.js');
 const crew = load('projects/how-many-agents/crew.js');
 const lanes = load('projects/how-many-agents/scene.js');
@@ -837,6 +838,54 @@ function pushTooHard() {
   return p.file();
 }
 
+/** The sun goes down while the pelican reads. It picks the answer with the seal, and the plain one was right. */
+function youBeTheJudge() {
+  const p = new Play('#ffb98f');
+  const [plain, dressed] = [
+    [236, 430, -5],
+    [946, 424, 5],
+  ];
+  const place = ([x, y, turn], part) => `<g transform="translate(${x} ${y}) rotate(${turn})">${part}</g>`;
+  const [read, pick, told] = [0.7, 3.1, 4];
+  const end = pair.sunAt(0.72);
+  p.add(pair.sky);
+  p.add(
+    `<g transform="translate(0 ${n(end)})">` +
+      p.come(pair.sun, `transform:translateY(${n(pair.sunAt(0) - end)}px)`, read, {
+        time: pick - read,
+        ease: 'linear',
+      }) +
+      `</g>`,
+  );
+  p.add(pair.sea + pair.sand + `<g transform="translate(580 642)">${pair.stump}</g>`);
+  const letter = (which) => p.write(which, -112, -100, 88, '#10202e');
+  p.add(p.come(place(plain, pair.plain + letter('A')), 'transform:translateY(-640px)', 0.1));
+  p.add(p.come(place(dressed, pair.dressed + letter('B')), 'transform:translateY(-640px)', 0.25));
+  p.add(p.come(place(dressed, `<g transform="translate(94 -128)">${pair.seal}</g>`), 'transform:scale(0)', 0.8));
+  const bird = (face) => `<g transform="translate(496 646) scale(1.72)">${pool.bird(face)}</g>`;
+  // It looks at one answer, then at the other, by turning around.
+  p.add(
+    p.go(
+      p.go(bird('open'), { 0: 'opacity:1', 99: 'opacity:1', 100: 'opacity:0' }, told, 0.02, { ease: 'linear' }),
+      {
+        0: 'transform:none',
+        8: 'transform:scaleX(-1)',
+        44: 'transform:scaleX(-1)',
+        54: 'transform:none',
+        88: 'transform:none',
+        94: 'transform:translate(26px,-8px)',
+        100: 'transform:none',
+      },
+      read,
+      told - read,
+    ),
+  );
+  p.add(p.come(bird('worried'), 'opacity:0', told, { time: 0.02, ease: 'linear' }));
+  p.add(p.come(`<g transform="translate(830 612)">${pair.cross}</g>`, 'transform:scale(0)', told));
+  p.add(p.come(`<g transform="translate(330 606)">${pair.tick}</g>`, 'transform:scale(0)', told + 0.35));
+  return p.file();
+}
+
 /** Bottles fill the sea through the night. Then the light finds one, and they keep coming until morning. */
 function beforeAnyoneNotices() {
   const { badEachHour, before, after } = notice.once(
@@ -873,6 +922,7 @@ function beforeAnyoneNotices() {
 export const plays = {
   'two-answers': twoAnswers,
   'how-many-agents': howManyAgents,
+  'you-be-the-judge': youBeTheJudge,
   'push-too-hard': pushTooHard,
   'before-anyone-notices': beforeAnyoneNotices,
   'planted-mistakes': plantedMistakes,

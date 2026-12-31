@@ -1,5 +1,19 @@
 [
   {
+    "name": "You Be the Judge",
+    "path": "projects/you-be-the-judge/",
+    "kind": "engineer",
+    "for": [
+      "shippers",
+      "builders"
+    ],
+    "what": "Pick the better of two answers, ten times, before the sun goes down. See which tricks worked on you, then give the same ten to your AI judge.",
+    "alt": "A pelican on a beach picks between two answers. It leans toward the one with a gold seal, but the plain one is right",
+    "also": "llm judge bias position bias verbosity authority made-up source pairwise comparison evals game quiz jury fooled persuasion",
+    "script": "pairs.js --cases",
+    "added": "2026-12-30"
+  },
+  {
     "name": "Two Answers",
     "path": "projects/two-answers/",
     "kind": "engineer",

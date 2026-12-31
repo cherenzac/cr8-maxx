@@ -6,7 +6,8 @@ Before building any of them, search for free tools that already do it. If a good
 
 ## Notes for the tools on that list
 
-- You Be the Judge: ten questions with two answers each, against the clock. Every pair hides one trick: padding, a sure voice, a made-up source, a name people trust, being first, a tidy list. The answers are our own. At the end, show which tricks worked on you beside the measured rates for AI judges, with the year and the models, and one line for each to add to a judge's instructions.
+- Room to Say No: paste a JSON schema or a tool definition. A box is a trap when it is required and has no empty value, no "unknown" choice and no place to say why. Show the smallest change for each one, and the fixed form to copy.
+- What Survives comes up early because losing track of the job is the second most common complaint about agents. Say plainly which way of shortening the page copies.
 - Same Judge, Twice: paste repeated marks, one row for each case. Show the cases that change, how many votes settle them, and that asking again does not fix a judge that is always wrong the same way. Read marks the way Planted Mistakes does.
 - Who Checks?: search longer for tools like it first, and drop it if one exists. Then a day of 10,000 answers with places to put five people. They get tired as the queue grows, so more checking is not always better.
 - Why Did It Go Up?, one night: the puzzle, then your own passed, failed and unfinished counts, with the score worked out both ways.
@@ -26,6 +27,8 @@ Before building any of them, search for free tools that already do it. If a good
 - What Survives: paste a long chat, mark the rules, shrink the space, and see which rules are left when the oldest messages go or are summed up.
 - Leaky Pipe: steps, how often each works, retries and checks. A thousand jobs flow through. The sums are easy, so the picture has to show which step to fix.
 - Still Warm?: the gaps between requests, for one saved start. Measure from the start of each request, and let people type the two prices and the two times, since each company has its own. The older idea in this place, marking where two requests differ, is dropped: about ten free tools do it already.
+- Read It Once took the place of Will It Fit?, a sum of what fills a graphics card. More than ten free pages do that sum already, some of them well.
+- Best Dressed was Longer Wins?. Length alone hardly moves the newer judges, so it looks at four things now, and length is one of them.
 - Side by Side: steps with times, dragged next to each other, and the wait before the first word.
 
 ## Other work

@@ -21,6 +21,9 @@ test('it finds two answers to one question', () => {
     ['Gift cards can be returned.', 'Gift cards cannot be returned.'],
     ['The limit is 5,000 requests a minute.', 'The limit is 2k requests a minute.'],
     ['Returns are free.', 'Returns are not free.'],
+    ['We ship to Canada.', 'We do not ship to Canada.'],
+    ['We offer refunds.', "We don't offer any refunds."],
+    ['You can cancel online.', 'You cannot cancel online.'],
     ['Two-factor sign-in is required for admins.', 'Two-factor sign-in is optional for admins.'],
     ['The fee is 2.5% of the order.', 'The fee is 3 percent of the order.'],
   ])
@@ -36,6 +39,7 @@ test('it stays quiet when both can be true', () => {
     ['Last updated March 3, 2026', 'Last updated May 9, 2026'],
     ["If you don't pay, the account is closed.", 'If you pay late, the account is closed.'],
     ['If you plan to publish, a name is required.', "If you don't plan to publish, a name is optional."],
+    ['We ship to Canada.', 'We do not ship plants to Canada.'],
     ['See step 2 of the setup guide.', 'See step 5 of the setup guide.'],
     ['Refunds take 10 days.', 'Our office has 3 floors.'],
     ['# Basic plan\nIt costs $10 a month.', '# Pro plan\nIt costs $25 a month.'],

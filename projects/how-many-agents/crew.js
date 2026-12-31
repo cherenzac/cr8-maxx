@@ -12,26 +12,39 @@
   // ---- reading a plan: one task on each line, such as "Write the tests: 20 min, after Build the form" ----
   const LINE =
     /^(.+?)\s*[:,\t]\s*(\d+(?:\.\d+)?)\s*(h|hr|hrs|hours?|m|min|mins|minutes?)?\s*(?:[,;]?\s*after\s+(.+))?$/i;
+  // Without the colon the time needs its unit, so "Write chapter 3" is not a task of 3 minutes.
+  const LOOSE = /^(.+?)\s+(\d+(?:\.\d+)?)\s*(h|hr|hrs|hours?|m|min|mins|minutes?)\b\s*(?:[,;]?\s*after\s+(.+))?$/i;
   const same = (text) => text.toLowerCase().replace(/\s+/g, ' ').trim();
 
-  /** Gives { tasks: [{ name, minutes, after: [places in the list] }], problems: ['Line 3: ...'] }. */
+  /**
+   * Gives { tasks: [{ name, minutes, after: [places in the list] }], problems: ['Line 3 ...'], left }.
+   * left is how many lines are not in the plan, so an answer can say that it is about less than the whole.
+   */
   function read(text) {
     const problems = [];
+    let left = 0;
+    const leave = (problem) => {
+      left++;
+      problems.push(problem);
+    };
     const rows = [];
     String(text)
       .split(/\r?\n/)
       .forEach((raw, i) => {
         const line = raw.replace(/^\s*(?:[-*•]|\d+[.)])\s+/, '').trim();
         if (!line || line.startsWith('#')) return;
-        const got = line.match(LINE);
-        if (!got) return problems.push(`Line ${i + 1} needs a name and a time, like "Write the tests: 20 min".`);
+        const got = line.match(LINE) || line.match(LOOSE);
+        if (!got) return leave(`Line ${i + 1} needs a name and a time, like "Write the tests: 20 min".`);
         const minutes = Number(got[2]) * (/^h/i.test(got[3] || '') ? 60 : 1);
-        if (!(minutes > 0)) return problems.push(`Line ${i + 1} needs a time above 0.`);
+        if (!(minutes > 0)) return leave(`Line ${i + 1} needs a time above 0.`);
         if (rows.some((row) => same(row.name) === same(got[1])))
-          return problems.push(`Line ${i + 1} uses the name "${got[1]}" again.`);
+          return leave(`Line ${i + 1} uses the name "${got[1]}" again.`);
         rows.push({ line: i + 1, name: got[1], minutes, waits: got[4] || '' });
       });
-    if (rows.length > MOST_TASKS) problems.push(`It reads the first ${MOST_TASKS} tasks.`);
+    if (rows.length > MOST_TASKS) {
+      problems.push(`It reads the first ${MOST_TASKS} tasks.`);
+      left += rows.length - MOST_TASKS;
+    }
     const kept = rows.slice(0, MOST_TASKS);
     const tasks = kept.map(({ line, name, minutes, waits }, me) => ({
       name,
@@ -43,9 +56,9 @@
     const ring = loop(tasks);
     if (ring) {
       problems.push(`These wait for each other, so none can start: ${ring.map((i) => tasks[i].name).join(', ')}.`);
-      return { tasks: [], problems };
+      return { tasks: [], problems, left };
     }
-    return { tasks, problems };
+    return { tasks, problems, left };
   }
 
   /** The tasks named in "Build the form and Draw the icons", also when a name has a comma or an "and" in it. */
@@ -61,11 +74,18 @@
         )
         .sort((a, b) => b.name.length - a.name.length)[0];
       const word = match ? match.name : rest.split(/\s*(?:,|;|&|\+|\band\b)\s*/)[0] || rest;
-      if (match) found.add(match.place);
+      const short = match ? [match.place] : inside(word, rows);
+      if (short.length === 1) found.add(short[0]);
       else miss(word);
       rest = rest.slice(word.length).replace(/^\s*(?:(?:,|;|&|\+|and\b)\s*)+/, '');
     }
     return [...found];
+  }
+
+  /** The tasks that hold these words, so "after the research" finds "Research the market" when it is the only one. */
+  function inside(words, rows) {
+    const part = ` ${words.replace(/^the /, '')} `;
+    return rows.map((_, place) => place).filter((place) => ` ${same(rows[place].name)} `.includes(part));
   }
 
   /** Tasks that wait for each other in a ring, or nothing. */
@@ -220,7 +240,10 @@
     return h ? `${h} h${m ? ` ${m} min` : ''}` : `${all} min`;
   };
 
-  const api = { MOST_TASKS, MOST_AGENTS, read, chain, run, plan, split, time };
+  /** Goes behind the answer when some lines are not in the plan. */
+  const leftOut = (left) => (left ? ` That leaves out ${left} ${left === 1 ? 'line' : 'lines'} it can't use.` : '');
+
+  const api = { MOST_TASKS, MOST_AGENTS, read, chain, run, plan, split, time, leftOut };
   if (typeof module === 'undefined' || !module.exports) {
     root.Crew = api;
     // In a project whose package.json says "type": "module", Node reads .js files another way.
@@ -268,7 +291,7 @@
       process.exitCode = 2;
       return;
     }
-    const { tasks, problems } = read(text);
+    const { tasks, problems, left } = read(text);
     problems.forEach((problem) => console.error(problem));
     const settings = { check: flags.check || 0, handoff: flags.handoff || 0 };
     const answer = plan(tasks, settings);
@@ -278,13 +301,13 @@
     }
     const shown = Math.min(MOST_AGENTS, Math.max(1, Math.round(flags.agents || answer.enough)));
     if (flags.json) {
-      console.log(JSON.stringify({ tasks, ...settings, ...answer }, null, 2));
+      console.log(JSON.stringify({ tasks, left, ...settings, ...answer }, null, 2));
       return;
     }
     const bar = (minutes, scale) => '█'.repeat(Math.max(1, Math.round(minutes * scale)));
     const slowest = answer.runs[0].minutes;
     console.log(
-      `\n${answer.enough === 1 ? 'One agent is' : `${answer.enough} agents are`} enough. The plan takes ${time(answer.runs[answer.enough - 1].minutes)}.\n`,
+      `\n${answer.enough === 1 ? 'One agent is' : `${answer.enough} agents are`} enough. The plan takes ${time(answer.runs[answer.enough - 1].minutes)}.${leftOut(left)}\n`,
     );
     answer.runs
       .slice(0, Math.max(answer.enough + 2, 4))

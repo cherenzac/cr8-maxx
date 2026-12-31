@@ -28,12 +28,6 @@ export const doodles = {
       g('translate(208 104) rotate(14)', wrench('#ff8250')) +
       l('M148 92H172M148 112H172', W, 8),
   ],
-  'You Be the Judge': [
-    '#a9dcec',
-    g('translate(92 100) rotate(-7)', r(-52, -66, 104, 132, W, 'rx="8"') + lines(-36, -44, 72, 7)) +
-      g('translate(228 100) rotate(7)', r(-52, -66, 104, 132, W, 'rx="8"') + lines(-36, -44, 72, 3)) +
-      p('M136 126V76a11 11 0 0 1 22 0V104l28 6q14 4 12 20l-6 34h-44l-24 -28q-6 -14 12 -10Z', O),
-  ],
   'Same Judge, Twice': [
     Y,
     [0, 1, 2, 3]

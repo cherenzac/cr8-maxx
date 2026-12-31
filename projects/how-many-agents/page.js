@@ -63,6 +63,7 @@ Clean up the old tests: 15 min`,
 
   let answer = null;
   let tasks = [];
+  let left = 0; // lines that are not in the plan
   let shown = 0; // the number of agents in the picture
   let picked = 0; // the number someone asked for, or 0 for "enough"
   const settings = () => ({
@@ -137,7 +138,7 @@ Clean up the old tests: 15 min`,
     const next = runs[enough];
     $('answer').textContent = `${plural(enough, 'agent')} ${enough === 1 ? 'is' : 'are'} enough.${
       next && next.minutes > now + 0.5 ? ' One more makes it slower.' : next ? ' One more changes almost nothing.' : ''
-    }`;
+    }${C.leftOut(left)}`;
     $('time-big').textContent = C.time(now);
     const alone = runs[0].minutes;
     $('time-says').textContent =
@@ -165,7 +166,7 @@ Clean up the old tests: 15 min`,
   function update({ animate = true } = {}) {
     const got = C.read(form.elements.plan.value);
     $('problems').textContent = got.problems.slice(0, 3).join(' ');
-    tasks = got.tasks;
+    ({ tasks, left } = got);
     answer = C.plan(tasks, settings());
     $('work').hidden = !answer;
     if (!answer) {
