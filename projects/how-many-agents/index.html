@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; base-uri 'none'; form-action 'none'">
+<title>How Many Agents?: plan a team of AI agents</title>
+<meta name="description" content="Paste a plan, and see how long it takes with 1, 2, 3 or more AI agents, what holds it up, and how much of that is you.">
+<meta property="og:title" content="How many agents does this job need?">
+<meta property="og:description" content="Paste your plan. See how long it takes with 1, 2, 3 or more, and what holds it up.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://cherenzac.github.io/cr8-maxx/projects/how-many-agents/">
+<meta property="og:image" content="https://cherenzac.github.io/cr8-maxx/projects/how-many-agents/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<style>@view-transition{navigation:auto}</style>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/shared/site.css">
+<link rel="stylesheet" href="../../assets/shared/answer.css">
+<link rel="stylesheet" href="page.css">
+</head>
+<body>
+<a class="skip" href="#controls">Skip to the plan</a>
+<div class="roof"><header class="wrap top">
+  <!-- build:top -->
+    <a class="name" href="../../">cr8-maxx</a>
+    <nav aria-label="Main"><a href="../../engineers/" aria-current="true">AI tools</a><a href="../../learn/">Learn</a><a href="../../make/">Make</a><a href="../../daily/">Every day</a><a href="../../behind/">Behind it</a></nav>
+    <button class="find" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.500 15.500l5.500 5.500"/></svg><span>Find</span></button>
+    <button class="sound" type="button" aria-pressed="false" hidden><i aria-hidden="true"><b></b><b></b><b></b><b></b></i><span>Sound off</span></button>
+    <!-- /build:top -->
+</header></div>
+<main id="main">
+  <div class="wrap bench">
+    <div class="intro">
+      <h1>How Many Agents?</h1>
+      <!-- build:for -->
+    <p class="who-for"><span>For</span> <a class="t-builders" href="../../path/#i-build-it"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h11q6 1 8 7q-4-3-8-2v2H2ZM6 11h5v11H6Z"/></svg>Builders</a> <a class="t-leaders" href="../../path/#i-answer-for-it"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 2h6v4H9ZM8 7h8l2 15H6ZM17 3l5-1v5l-5-1ZM7 3L2 2v5l5-1Z"/></svg>Leaders</a></p>
+    <!-- /build:for -->
+      <p>Paste your plan. See how long it takes with one agent, two or more, and what holds it up. Often it is the person who checks the work.</p>
+    </div>
+    <div class="result">
+      <div class="sheet" id="sheet"></div>
+      <p class="answer" id="answer" role="status"></p>
+      <div class="actions">
+        <button class="button" type="button" id="note">Copy a note for the team</button>
+        <button class="button plain" type="button" id="link">Copy link</button>
+      </div>
+      <p id="said" class="soft" role="status"></p>
+    </div>
+    <form id="controls" autocomplete="off">
+      <fieldset><legend>Start from an example</legend><div class="choices">
+        <label><input type="radio" name="example" value="feature" checked><span>Build a feature</span></label>
+        <label><input type="radio" name="example" value="research"><span>Research a market</span></label>
+        <label><input type="radio" name="example" value="small"><span>Eight small fixes</span></label>
+      </div></fieldset>
+      <div class="field"><label for="plan">Your plan, one task on each line</label>
+        <textarea id="plan" name="plan" spellcheck="false" data-gray="Read the tickets: 10 min\nSort them: 15 min, after Read the tickets\nDraft the answers: 30 min, after Sort them|Pull the numbers: 20 min\nWrite the summary: 15 min, after Pull the numbers\nDraw the charts: 25 min, after Pull the numbers"></textarea>
+        <small>A name, the minutes, and what it waits for: "Write the tests: 20 min, after Build the form".</small>
+        <p class="problem" id="problems" role="alert"></p></div>
+      <div class="pair">
+        <div class="field"><label for="check">Minutes you need to check each one</label><input id="check" name="check" type="number" inputmode="decimal" min="0" max="1000"></div>
+        <div class="field"><label for="handoff">Minutes to catch up on another's work</label><input id="handoff" name="handoff" type="number" inputmode="decimal" min="0" max="1000"></div>
+      </div>
+      <fieldset><legend>How long it takes, by number of agents</legend><div id="bars"></div></fieldset>
+      <noscript><p>This tool needs JavaScript to work out the plan.</p></noscript>
+    </form>
+  </div>
+
+  <section class="wrap block facts" id="work" aria-label="What the plan says">
+    <div class="fact"><h2>How long will it take?</h2><p class="big" id="time-big"></p><p id="time-says"></p></div>
+    <div class="fact"><h2>What holds it up?</h2><p class="big" id="hold-big"></p><p id="hold-says"></p></div>
+    <div class="fact"><h2>What would one change save?</h2><ul id="changes"></ul></div>
+  </section>
+
+  <section class="wrap block know">
+    <div class="head"><h2>The idea</h2></div>
+    <div class="say">
+      <p>More agents help while there is work that waits for nothing. Then two things stop them. Some tasks have to follow each other, and that chain takes as long as it takes. And someone has to check what comes out.</p>
+      <p>If you check everything, one at a time, the plan can't be shorter than all your checks added up. Past that point, another agent only makes the line in front of you longer.</p>
+      <p>So look for the longest chain and the checks first. Splitting one long task, or checking faster, often beats adding an agent.</p>
+      <p>In a test of 260 setups, teams of agents did up to 81 percent better than one agent on work that splits well, and 70 percent worse on work that has to be done in order. The study is <a href="https://arxiv.org/abs/2512.08296">Towards a Science of Scaling Agent Systems</a>.</p>
+    </div>
+    <div class="head"><h2>What this can't tell you</h2></div>
+    <div class="say">
+      <p>It believes your minutes. If they are guesses, so is the answer.</p>
+      <p>It doesn't count the cost. Several agents together read more text than one, so the bill goes up while the time goes down.</p>
+      <p>It leaves out mistakes. A task that comes back from your check needs doing again, so put that time in the task.</p>
+      <p>Free agents take the task with the most work behind it. That is a good rule, not a perfect one, which is why one more agent can make a plan slower.</p>
+      <p>The rules are in <a href="https://github.com/cherenzac/cr8-maxx/tree/main/projects/how-many-agents#the-rules">the notes for this project</a>.</p>
+    </div>
+  </section>
+
+  <section class="wrap block know takeaway">
+    <!-- build:take -->
+    <div class="head"><h2>Take it with you</h2><p>One file, nothing to install. It needs Node 18 or newer.</p></div>
+    <div class="say"><pre id="command"><code>curl -O https://raw.githubusercontent.com/cherenzac/cr8-maxx/main/projects/how-many-agents/crew.js
+node crew.js plan.txt --check 10 --handoff 5</code></pre>
+      <button class="button plain" type="button" data-copy="command">Copy the command</button>
+      <p>Use <code>--help</code> to see every setting, and <code>--json</code> to feed the answer to something else. Or load it in your own code with <code>require('./crew.js')</code>.</p></div>
+    <!-- /build:take -->
+  </section>
+</main>
+<div class="sea"><footer class="wrap foot">
+  <p>Everything runs in your browser. The plan is in the link you copy, so leave out names you would not share.</p>
+  <!-- build:foot -->
+    <script src="../../assets/shared/site.js" defer></script>
+    <p class="more">More to try: <a href="../../projects/two-answers/">Two Answers</a>, <a href="../../projects/push-too-hard/">Push Too Hard</a>, <a href="../../projects/before-anyone-notices/">Before Anyone Notices</a>. <a href="../../engineers/">Back to AI tools</a></p>
+    <p><a href="https://github.com/cherenzac/cr8-maxx/tree/main/projects/how-many-agents/">See the code for this page</a></p>
+    <!-- /build:foot -->
+</footer></div>
+<script src="../../assets/shared/save.js" defer></script>
+<script src="../../assets/shared/tool.js" defer></script>
+<script src="crew.js" defer></script>
+<script src="scene.js" defer></script>
+<script src="page.js" defer></script>
+</body>
+</html>
