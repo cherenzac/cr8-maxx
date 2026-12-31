@@ -85,6 +85,12 @@ node scripts/build.mjs   # after changing data, the changelog, the office or the
 node --test              # before every commit
 ```
 
+## License
+
+The code, the words and the drawings are under the [MIT License](LICENSE). Use them in anything, also in things you sell, and keep the license text with them.
+
+The fonts are not ours and keep their own license, the SIL Open Font License. That covers the files in `assets/fonts/` and the letter outlines in `assets/lettering/letters.js`.
+
 ## Fonts
 
 Headings are in [Bricolage Grotesque](assets/fonts/OFL-bricolage-grotesque.txt) and text is in [Hanken Grotesk](assets/fonts/OFL-hanken-grotesk.txt). The signs, posters and postcards people make still use the letters of [National Park](assets/fonts/OFL-national-park.txt). All three are under the SIL Open Font License.

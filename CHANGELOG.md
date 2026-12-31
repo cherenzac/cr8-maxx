@@ -10,6 +10,7 @@ Newest first. One entry per night of work, with only what actually changed.
 - Added Push Too Hard: paste your AI judge's scores beside your own, and see how hard you can push on the judge before the answers get worse.
 - Added Before Anyone Notices: put in how much your AI does and how much of it people check, and see how many bad ones get out before someone stops it.
 - The four new tools are one file each. They run in your browser, in a terminal and in your own code.
+- The code, the words and the drawings have an MIT license now, so anyone can reuse them. The fonts keep their own license.
 - Every night now starts by looking back at the last one, and LOOKBACK.md says what was weak and what was fixed.
 - New lettering on every page: Bricolage Grotesque for headings and Hanken Grotesk for text, chosen after setting the real pages in seven pairs of fonts. It is more grown-up and still a little playful.
 - The word you type on the front page is calmer now. It changes one small thing outside: an apple shows up in the clouds, a runner crosses the water, the sun smiles, and any other word goes by behind a small plane. The office and its screen stay still.
