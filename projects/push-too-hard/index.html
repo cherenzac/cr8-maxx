@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; base-uri 'none'; form-action 'none'">
+<title>Push Too Hard: how far can you trust your judge?</title>
+<meta name="description" content="Paste your AI judge's scores beside your own. See how hard you can push on the judge before real quality stops going up.">
+<meta property="og:title" content="How hard can you push on your AI judge?">
+<meta property="og:description" content="Past a point, better scores mean worse answers. Find that point with your own scores.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://cherenzac.github.io/cr8-maxx/projects/push-too-hard/">
+<meta property="og:image" content="https://cherenzac.github.io/cr8-maxx/projects/push-too-hard/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<style>@view-transition{navigation:auto}</style>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/shared/site.css">
+<link rel="stylesheet" href="../../assets/shared/answer.css">
+<link rel="stylesheet" href="page.css">
+</head>
+<body>
+<a class="skip" href="#controls">Skip to the scores</a>
+<div class="roof"><header class="wrap top">
+  <!-- build:top -->
+    <a class="name" href="../../">cr8-maxx</a>
+    <nav aria-label="Main"><a href="../../engineers/" aria-current="true">AI tools</a><a href="../../learn/">Learn</a><a href="../../make/">Make</a><a href="../../daily/">Every day</a><a href="../../behind/">Behind it</a></nav>
+    <button class="find" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.500 15.500l5.500 5.500"/></svg><span>Find</span></button>
+    <button class="sound" type="button" aria-pressed="false" hidden><i aria-hidden="true"><b></b><b></b><b></b><b></b></i><span>Sound off</span></button>
+    <!-- /build:top -->
+</header></div>
+<main id="main">
+  <div class="wrap bench">
+    <div class="intro">
+      <h1>Push Too Hard</h1>
+      <!-- build:for -->
+    <p class="who-for"><span>For</span> <a class="t-builders" href="../../path/#i-build-it"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h11q6 1 8 7q-4-3-8-2v2H2ZM6 11h5v11H6Z"/></svg>Builders</a> <a class="t-shippers" href="../../path/#i-decide-if-it-ships"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 2v14H3ZM12 5l8 11h-8ZM2 18h20l-4 4H6Z"/></svg>Shippers</a></p>
+    <!-- /build:for -->
+      <p>You ask for ten answers and keep the one your judge likes best. Paste its scores beside yours, and see how far you can push before the answers get worse.</p>
+    </div>
+    <div class="result">
+      <div class="sheet" id="sheet"></div>
+      <p class="answer" id="answer" role="status"></p>
+      <div class="actions">
+        <button class="button" type="button" id="paste">Paste your scores</button>
+        <button class="button plain" type="button" id="note">Copy a note for the team</button>
+      </div>
+      <p id="said" class="soft" role="status"></p>
+    </div>
+    <form id="controls" autocomplete="off">
+      <fieldset><legend>Three made-up judges</legend><div class="choices">
+        <label><input type="radio" name="example" value="long" checked><span>Likes long answers</span></label>
+        <label><input type="radio" name="example" value="fair"><span>Agrees with you</span></label>
+        <label><input type="radio" name="example" value="noise"><span>Guesses</span></label>
+      </div></fieldset>
+      <div class="field"><label for="scores">The answer, the judge's score, your score</label>
+        <textarea id="scores" name="scores" spellcheck="false" data-gray="Ticket 41, 8.5, 4\nTicket 42, 6, 5\nTicket 43, 9, 2\nTicket 44, 7.5, 4|Refund answer, 0.92, pass\nLate order, 0.88, fail\nWrong size, 0.41, pass"></textarea>
+        <small id="read" role="status"></small></div>
+      <noscript><p>This tool needs JavaScript to do the sums.</p></noscript>
+    </form>
+  </div>
+
+  <div id="work">
+  <section class="wrap block facts" aria-label="What the scores say">
+    <div class="fact"><h2>Where should you stop?</h2><p class="big" id="peak-big"></p><p id="peak-says"></p></div>
+    <div class="fact"><h2>What does the judge say?</h2><p class="big" id="gap-big"></p><p id="gap-says"></p></div>
+    <div class="fact"><h2>Every step</h2><div class="scroll"><table class="numbers"><thead><tr><th scope="col">Best of</th><th scope="col">Judge</th><th scope="col">You</th><th scope="col">You, in 9 of 10 redraws</th></tr></thead><tbody id="table"></tbody></table></div></div>
+  </section>
+  <section class="wrap block know first">
+    <div class="head"><h2>Read these first</h2><p id="first-says"></p></div>
+    <ul id="first"></ul>
+  </section>
+  </div>
+
+  <section class="wrap block know">
+    <div class="head"><h2>The idea</h2></div>
+    <div class="say">
+      <p>A judge's score stands in for what you want. The two agree most of the time, and that is why you use it. But when you keep only the answers it loves, you also collect the ones that fool it.</p>
+      <p>So real quality goes up at first, and then it can turn. The harder you search for a high score, the more of what you find is the judge's weak spot. People call this Goodhart's law, and in training it is called reward hacking.</p>
+      <p>The same thing happens when you tune a prompt against the judge, train on its favorites, or let an agent try again until it passes. Best of n is the simplest push, and the one you can measure without spending anything.</p>
+      <p>OpenAI measured the turn for models trained this way in <a href="https://arxiv.org/abs/2210.10760">Scaling Laws for Reward Model Overoptimization</a>.</p>
+    </div>
+    <div class="head"><h2>What this can't tell you</h2></div>
+    <div class="say">
+      <p>It takes your scores as the truth. Score the answers before you look at the judge's marks.</p>
+      <p>It only knows the answers you paste. A model that learns from the judge finds tricks that are not in your pile.</p>
+      <p>It stops where a point would rest on fewer than six answers. To see further, score more answers. A hundred gets you to best of 24.</p>
+      <p>The sums are in <a href="https://github.com/cherenzac/cr8-maxx/tree/main/projects/push-too-hard#the-sums">the notes for this project</a>.</p>
+    </div>
+  </section>
+
+  <section class="wrap block know takeaway">
+    <!-- build:take -->
+    <div class="head"><h2>Take it with you</h2><p>One file, nothing to install. It needs Node 18 or newer.</p></div>
+    <div class="say"><pre id="command"><code>curl -O https://raw.githubusercontent.com/cherenzac/cr8-maxx/main/projects/push-too-hard/push.js
+node push.js scores.csv</code></pre>
+      <button class="button plain" type="button" data-copy="command">Copy the command</button>
+      <p>Use <code>--help</code> to see every setting, and <code>--json</code> to feed the answer to something else. Or load it in your own code with <code>require('./push.js')</code>.</p></div>
+    <!-- /build:take -->
+  </section>
+</main>
+<div class="sea"><footer class="wrap foot">
+  <p>Everything runs in your browser. The scores you paste stay on this page and never go in a link.</p>
+  <!-- build:foot -->
+    <script src="../../assets/shared/site.js" defer></script>
+    <p class="more">More to try: <a href="../../projects/two-answers/">Two Answers</a>, <a href="../../projects/how-many-agents/">How Many Agents?</a>, <a href="../../projects/before-anyone-notices/">Before Anyone Notices</a>. <a href="../../engineers/">Back to AI tools</a></p>
+    <p><a href="https://github.com/cherenzac/cr8-maxx/tree/main/projects/push-too-hard/">See the code for this page</a></p>
+    <!-- /build:foot -->
+</footer></div>
+<script src="../../assets/shared/tool.js" defer></script>
+<script src="push.js" defer></script>
+<script src="examples.js" defer></script>
+<script src="scene.js" defer></script>
+<script src="page.js" defer></script>
+</body>
+</html>

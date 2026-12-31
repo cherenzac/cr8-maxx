@@ -1,0 +1,10 @@
+.sheet{background:#8fd3ea}
+.numbers{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+.numbers :is(th,td){text-align:left;padding:.45rem .8rem .45rem 0;border-top:1px solid var(--rule);font-weight:500}
+.numbers thead th{border:0;color:var(--soft);font-size:var(--small);vertical-align:bottom;line-height:1.2}
+.numbers .is-best td{font-weight:800}
+.numbers .is-best td:first-child::after{content:" best";font-weight:600;color:var(--act)}
+.scroll{overflow-x:auto}
+.first li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.2rem 1.4rem;padding:.75rem 0;border-top:1px solid var(--rule);max-width:62ch}
+.first b{white-space:nowrap}
+.first ul{list-style:none;padding:0;gap:0;width:100%}
