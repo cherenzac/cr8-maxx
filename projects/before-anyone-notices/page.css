@@ -1,0 +1,6 @@
+.sheet{background:#1f6f9c}
+.pair label{font-size:1rem;line-height:1.25}
+#changes{display:grid;gap:.6rem}
+#changes li{display:grid;grid-template-columns:5.6rem minmax(0,1fr);gap:.8rem;border-top:2px solid var(--rule);padding-top:.6rem}
+#changes b{font-weight:800}
+#usual-big{font-size:clamp(2rem,3.4vw,3rem)}

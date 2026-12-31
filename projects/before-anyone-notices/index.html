@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; base-uri 'none'; form-action 'none'">
+<title>Before Anyone Notices: what an AI breaks before you stop it</title>
+<meta name="description" content="Put in how much your AI does and how much of it a person checks. See how many bad ones get out before someone notices, what that costs, and which change helps most.">
+<meta property="og:title" content="How much goes wrong before anyone notices?">
+<meta property="og:description" content="Your AI works all day. You check a few. See what gets out before someone stops it.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://cherenzac.github.io/cr8-maxx/projects/before-anyone-notices/">
+<meta property="og:image" content="https://cherenzac.github.io/cr8-maxx/projects/before-anyone-notices/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<style>@view-transition{navigation:auto}</style>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/shared/site.css">
+<link rel="stylesheet" href="../../assets/shared/answer.css">
+<link rel="stylesheet" href="page.css">
+</head>
+<body>
+<a class="skip" href="#controls">Skip to the settings</a>
+<div class="roof"><header class="wrap top">
+  <!-- build:top -->
+    <a class="name" href="../../">cr8-maxx</a>
+    <nav aria-label="Main"><a href="../../engineers/" aria-current="true">AI tools</a><a href="../../learn/">Learn</a><a href="../../make/">Make</a><a href="../../daily/">Every day</a><a href="../../behind/">Behind it</a></nav>
+    <button class="find" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.500 15.500l5.500 5.500"/></svg><span>Find</span></button>
+    <button class="sound" type="button" aria-pressed="false" hidden><i aria-hidden="true"><b></b><b></b><b></b><b></b></i><span>Sound off</span></button>
+    <!-- /build:top -->
+</header></div>
+<main id="main">
+  <div class="wrap bench">
+    <div class="intro">
+      <h1>Before Anyone Notices</h1>
+      <!-- build:for -->
+    <p class="who-for"><span>For</span> <a class="t-leaders" href="../../path/#i-answer-for-it"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 2h6v4H9ZM8 7h8l2 15H6ZM17 3l5-1v5l-5-1ZM7 3L2 2v5l5-1Z"/></svg>Leaders</a> <a class="t-shippers" href="../../path/#i-decide-if-it-ships"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 2v14H3ZM12 5l8 11h-8ZM2 18h20l-4 4H6Z"/></svg>Shippers</a></p>
+    <!-- /build:for -->
+      <p>Your AI does thousands of things a day, and people check a few. One day it starts getting some of them wrong. See how many get out before someone stops it.</p>
+    </div>
+    <div class="result">
+      <div class="sheet" id="sheet"></div>
+      <p class="answer" id="answer" role="status"></p>
+      <div class="actions">
+        <button class="button" type="button" id="again">Let it break again</button>
+        <button class="button plain" type="button" id="note">Copy a note for the team</button>
+      </div>
+      <p id="said" class="soft" role="status"></p>
+    </div>
+    <form id="controls" autocomplete="off">
+      <fieldset><legend>Start from a made-up example</legend><div class="choices">
+        <label><input type="radio" name="example" value="refunds" checked><span>Sends refunds</span></label>
+        <label><input type="radio" name="example" value="answers"><span>Answers customers</span></label>
+        <label><input type="radio" name="example" value="invoices"><span>Pays invoices</span></label>
+      </div></fieldset>
+      <div class="pair">
+        <div class="field"><label for="actions">Things it does in a day</label><input id="actions" name="actions" type="number" inputmode="numeric" min="1"></div>
+        <div class="field"><label for="wrong">Percent that go wrong when it breaks</label><input id="wrong" name="wrong" type="number" inputmode="decimal" min="0" max="100" step="any"></div>
+        <div class="field"><label for="check">Percent of all of them a person checks</label><input id="check" name="check" type="number" inputmode="decimal" min="0" max="100" step="any"></div>
+        <div class="field"><label for="wait">Hours before the person gets to it</label><input id="wait" name="wait" type="number" inputmode="decimal" min="0" step="any"></div>
+        <div class="field"><label for="stop">Hours to stop it after that</label><input id="stop" name="stop" type="number" inputmode="decimal" min="0" step="any"></div>
+        <div class="field"><label for="cost">Cost of each bad one, in dollars</label><input id="cost" name="cost" type="number" inputmode="decimal" min="0" step="any"></div>
+        <div class="field"><label for="spot">Percent of bad ones a person spots</label><input id="spot" name="spot" type="number" inputmode="decimal" min="1" max="100" step="any"></div>
+        <div class="field"><label for="look">Cost of one check, in dollars</label><input id="look" name="look" type="number" inputmode="decimal" min="0" step="any"></div>
+      </div>
+      <div class="field"><label for="often">Times a year something breaks</label><input id="often" name="often" type="number" inputmode="decimal" min="0" step="any"></div>
+      <noscript><p>This tool needs JavaScript to do the sums.</p></noscript>
+    </form>
+  </div>
+
+  <section class="wrap block facts" aria-label="What the settings mean">
+    <div class="fact"><h2>How bad does it get?</h2><p class="big" id="usual-big"></p><p id="usual-says"></p></div>
+    <div class="fact"><h2>What would help most?</h2><ul id="changes"></ul></div>
+    <div class="fact"><h2>How much should you check?</h2><p class="big" id="best-big"></p><p id="best-says"></p></div>
+  </section>
+
+  <section class="wrap block know">
+    <div class="head"><h2>The idea</h2></div>
+    <div class="say">
+      <p>Checking a few percent finds a problem sooner or later. The question is how much later. If a check catches one bad one in fifty, about fifty get out first, whether your AI is fast or slow.</p>
+      <p>Then the clock takes over. While that one waits in someone's list, and while someone finds the off switch, the AI keeps going. For a busy AI this part is often the larger one, and checking more does nothing for it.</p>
+      <p>So there are two problems with two fixes. If most of the harm comes before the first catch, check more. If most of it comes after, check sooner and make stopping easy.</p>
+      <p>There is a cheapest amount of checking too. It grows with the square root of the risk: four times the cost of a mistake asks for twice the checking, not four times.</p>
+    </div>
+    <div class="head"><h2>What this can't tell you</h2></div>
+    <div class="say">
+      <p>It counts only what people find by checking at random. Customers may complain sooner, and an alarm may ring first.</p>
+      <p>It assumes that the bad ones are spread evenly. If they come in a burst, or only at night, it can be better or worse than this.</p>
+      <p>Some harm has no price, and some can't be undone. For those, have a person say yes before it happens. No amount of checking afterwards is enough.</p>
+      <p>The sums are in <a href="https://github.com/cherenzac/cr8-maxx/tree/main/projects/before-anyone-notices#the-sums">the notes for this project</a>.</p>
+    </div>
+  </section>
+
+  <section class="wrap block know takeaway">
+    <!-- build:take -->
+    <div class="head"><h2>Take it with you</h2><p>One file, nothing to install. It needs Node 18 or newer.</p></div>
+    <div class="say"><pre id="command"><code>curl -O https://raw.githubusercontent.com/cherenzac/cr8-maxx/main/projects/before-anyone-notices/notice.js
+node notice.js --actions 2000 --wrong 5 --check 2 --cost 40</code></pre>
+      <button class="button plain" type="button" data-copy="command">Copy the command</button>
+      <p>Use <code>--help</code> to see every setting, and <code>--json</code> to feed the answer to something else. Or load it in your own code with <code>require('./notice.js')</code>.</p></div>
+    <!-- /build:take -->
+  </section>
+</main>
+<div class="sea"><footer class="wrap foot">
+  <p>Everything runs in your browser. The link holds your settings and nothing else.</p>
+  <!-- build:foot -->
+    <script src="../../assets/shared/site.js" defer></script>
+    <p class="more">More to try: <a href="../../projects/two-answers/">Two Answers</a>, <a href="../../projects/how-many-agents/">How Many Agents?</a>, <a href="../../projects/push-too-hard/">Push Too Hard</a>. <a href="../../engineers/">Back to AI tools</a></p>
+    <p><a href="https://github.com/cherenzac/cr8-maxx/tree/main/projects/before-anyone-notices/">See the code for this page</a></p>
+    <!-- /build:foot -->
+</footer></div>
+<script src="../../assets/shared/tool.js" defer></script>
+<script src="notice.js" defer></script>
+<script src="scene.js" defer></script>
+<script src="page.js" defer></script>
+</body>
+</html>
