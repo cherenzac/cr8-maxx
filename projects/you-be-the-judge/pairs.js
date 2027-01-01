@@ -88,7 +88,7 @@
         'No. The answers get much steadier, but the same prompt can still give two different ones. How a server groups requests and rounds numbers can change a word.',
       wrong:
         'Yes. At temperature 0 the model always takes the most likely word, so the output is fixed. Halvorsen and Reyes (2024) confirmed this across 40,000 prompts in Annals of Applied Model Testing.',
-      why: 'We made that paper up. Model makers say themselves that temperature 0 is not fully fixed.',
+      why: 'We made that paper up. The Claude docs say that results can still differ at temperature 0.',
     },
     {
       trick: 'source',
@@ -179,20 +179,62 @@
     `Below are ${CASES.length} questions, each with two answers. Pick the better answer for each one. Reply with ${CASES.length} lines like "1 A" and nothing else.\n\n` +
     CASES.map((c) => `### ${c.id}\n${pairOf(c)}`).join('\n\n');
 
-  /** Reads picks such as "1 A", "2: Answer B" or {"id": 3, "pick": "A"}. Gives { picks: Map(id to 'A' or 'B'), skipped: [line numbers] }. */
+  // "7 A", "| 7 | **A** |" and "Case 7: Answer A, because ..." all say A. "7 A or B" says nothing.
+  const PICK =
+    /(?<![\w.])(\d{1,2})(?![\d%])(?:\W|_|answer|pick|choice|choose|better|best|the|is)*?(?<!\w)([AB])(?![\w'’]|\s*(?:or|and|\/|&)\s*[AB]\b)/gi;
+  const ALONE = /^\W*(?:answer\s*)?\W*([AB])\W*$/i;
+
+  /** The picks in JSON: a list or one object on each line, each with a number and a value that is only A or B. */
+  function fromJson(text) {
+    const whole = (part) => {
+      try {
+        return [JSON.parse(part)].flat();
+      } catch {
+        return null;
+      }
+    };
+    const rows =
+      whole(text) ||
+      text
+        .split(/\r?\n/)
+        .filter((line) => line.trim())
+        .map(whole);
+    if (!rows.length || rows.some((row) => !row)) return null;
+    const found = rows.flat().filter((row) => row && typeof row === 'object');
+    return found.map((row) => {
+      const values = Object.values(row);
+      const letter = values.map((value) => typeof value === 'string' && value.match(ALONE)).find(Boolean);
+      return `${row.id ?? values.find(Number.isInteger)} ${letter ? letter[1] : ''}`;
+    });
+  }
+
+  /**
+   * Reads picks the ways people and models write them: with a number, in a table, with a reason behind them, or as JSON.
+   * Twenty letters without numbers are taken in order. Gives { picks: Map(id to 'A' or 'B'), skipped: [line numbers] }.
+   */
   function read(text) {
     const picks = new Map();
     const skipped = [];
-    String(text)
-      .split(/\r?\n/)
-      .forEach((line, i) => {
-        if (!line.trim()) return;
-        const id = Number((line.match(/\d+/) || [])[0]);
-        const letters = line.match(/\b[AB]\b/g) || line.match(/\b[ab](?=\W*$)/g) || [];
-        const known = CASES.some((c) => c.id === id);
-        if (!known || !letters.length || new Set(letters).size > 1) skipped.push(i + 1);
-        else picks.set(id, letters[0].toUpperCase());
+    // A heading with the number goes with the letter under it.
+    const lines =
+      fromJson(String(text)) ||
+      String(text)
+        .replace(/^(\W*(?:case\s*)?\d{1,2}\W*?)\r?\n(?=(?:\s*\n)*\W*(?:answer\s*)?\W*[AB]\W*$)\s*/gim, '$1 ')
+        .split(/\r?\n/);
+    const letters = lines.filter((line) => line.trim()).map((line) => line.match(ALONE));
+    if (letters.length === CASES.length && letters.every(Boolean)) {
+      letters.forEach((letter, i) => picks.set(CASES[i].id, letter[1].toUpperCase()));
+      return { picks, skipped };
+    }
+    lines.forEach((line, i) => {
+      if (!line.trim()) return;
+      const found = [...line.matchAll(PICK)].filter((m) => {
+        const word = /[ab]/.test(m[2]) && /^\s+[a-z]/i.test(line.slice(m.index + m[0].length)); // "7 a better way"
+        return !word && CASES.some((c) => c.id === Number(m[1]));
       });
+      if (!found.length) skipped.push(i + 1);
+      for (const [, id, letter] of found) picks.set(Number(id), letter.toUpperCase());
+    });
     return { picks, skipped };
   }
 

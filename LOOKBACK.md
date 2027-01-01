@@ -4,6 +4,10 @@ Each night starts here. Open what the last night made, use it the way a visitor 
 
 ## 2026-12-31
 
+- **Weak:** You Be the Judge could not read its own homework. Of eleven ways a script or a chat gives back twenty picks, it read five. Letters without numbers, JSON and a reason behind the pick all failed. **Fixed:** it reads all eleven, and a test holds six of them.
+- **Weak:** the same page said that model makers admit something about temperature 0, with no source. **Fixed:** it names the Claude docs, and the README links the page.
+- **Checked before building:** Room to Say No is worth it. A study from July 2026 measured the problem and asked for this check. A search found several free checkers of JSON Schema. The one we could read in full has 24 rules and none for this, and its closest rule complains when a required box allows null. Two others could not be opened tonight.
+- **Still weak:** Room to Say No goes by names like summary and reply to tell what a model writes itself. On a form that designs web pages it flagged a box for the kind of button, which is not a fact anyone could miss.
 - **Weak:** the pages looked like many other AI-made sites: a box around every row, a colored badge on every card, seven sizes of round corner, and things that jumped under the pointer. **Fixed:** in the shared files, so every page changed.
 - **Weak:** the ideas page promised a source for each idea and showed none, though all of them were in the data. **Fixed:** the reason and its link are on the page.
 - **Weak:** planned tools had pictures as large as finished ones, so the AI tools page looked mostly unbuilt. **Fixed:** planned ones are small rows.

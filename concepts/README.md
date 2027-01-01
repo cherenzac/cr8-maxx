@@ -2,7 +2,7 @@
 
 <!-- Written by scripts/build.mjs from data/concepts.json. Change that file, then run the build. -->
 
-9 are ready. Each tool is one folder: open its page in a browser, or take its script and run it by itself. No install, no account, nothing sent anywhere.
+10 are ready. Each tool is one folder: open its page in a browser, or take its script and run it by itself. No install, no account, nothing sent anywhere.
 
 **On the site:** https://cherenzac.github.io/cr8-maxx/concepts/
 
@@ -10,37 +10,36 @@
 
 | | Tool | What it teaches | Who it helps | Kind |
 | --- | --- | --- | --- | --- |
-| 1 | Room to Say No: Paste the form you give the model. It marks each box where the only way out is to invent something. | Answers a program can read | Builders | Works on your own data |
-| 2 | What Can It Reach?: Run it where your agent runs. It writes a one page report of what can be read, changed and called from there. | A room where mistakes stay small | Builders, Leaders | Works on your own data |
-| 3 | What Survives: Paste a long chat and mark the rules. Shrink the space and see which are still there. | What gets lost when a chat is shortened | Builders | Works on your own data |
-| 4 | Which Day?: Daily pass rates come in one at a time. Press when you think it broke, and see what a false alarm costs. | Watching quality after launch | Shippers, Leaders | Try it and learn |
-| 5 | Cut in Half: Paste a page and the sentences that hold your answers. See which cutting sizes break them. | Cutting pages into pieces | Builders | Works on your own data |
-| 6 | Three Keys: Paste your agent's tools. It draws the road from a stranger's text to your data and out, and the one tool that breaks it. | Three things that are safe apart | Builders, Leaders | Works on your own data |
-| 7 | Yes, Yes, Yes: Paste an approval log. It shows which kinds are always approved, and which yes came too fast to have been read. | When a person says yes | Leaders, Shippers | Works on your own data |
-| 8 | Hours Really Saved: List the tasks, how long they take and how often the AI is right. See what is left after checking and redoing. | Hours really saved | Leaders | Works on your own data |
-| 9 | How Good Must It Be?: Put in what a mistake costs and what the work costs now. Get the share it has to get right before it pays. | How good is good enough | Leaders, Shippers | Works on your own data |
-| 10 | Same Judge, Twice: Paste repeated marks. See which cases never settle, and how many votes the others need. | A judge that changes its mind | Shippers, Builders | Works on your own data |
-| 11 | Not In There: Paste a document and the data taken from it. Every value that isn't in the document lights up. | Answers with nothing behind them | Builders | Works on your own data |
-| 12 | Lost in the Handoff: Paste what the first agent knew and what it wrote down. The names, numbers and limits that didn't make it light up. | Handing work over | Builders | Works on your own data |
-| 13 | Is This a Test?: Paste your test prompts and real ones. It finds the words that give the test away. | When the model knows it is a test | Builders, Shippers | Works on your own data |
-| 14 | Do You Need the Model?: Paste labeled examples. It trains a tiny sorter in your browser and shows the share it could handle alone. | Do you need the big model for this? | Builders, Leaders | Works on your own data |
-| 15 | Who Checks?: Your AI answers 10,000 people today. Place five checkers, press start and watch the day. | Where people check | Leaders | Try it and learn |
-| 16 | Why Did It Go Up?: Find out why a score jumped overnight, then work out your own with and without the unfinished runs. | What the score leaves out | Shippers, Leaders | Works on your own data |
-| 17 | Break It on Purpose: Changes one small thing at a time in a file and runs your tests. It lists the changes that nobody noticed. | Tests that check nothing | Builders | Works on your own data |
-| 18 | Still Warm?: Paste the times of your requests. See how many arrive while the saved start is still there, and if a longer one pays. | Prompt caching | Builders | Works on your own data |
-| 19 | Ten Percent First: Put in the problem you fear. It says how many people have to see it before you would know. | Letting it out slowly | Shippers, Leaders | Works on your own data |
-| 20 | Sorting Table: Paste the answers that went wrong and drag them into piles. It tells you when new answers stop making new piles. | Error analysis | Shippers, Builders | Works on your own data |
-| 21 | Best Dressed: Paste your pairs. See how often the winner was only the tidier one, the longer one, the first one or the one with a source. | Teaching from preferences | Builders, Shippers | Works on your own data |
-| 22 | Going in Circles: Paste a log. It finds the steps that repeat, and what the circles cost. | Going in circles | Builders | Works on your own data |
-| 23 | Crying Wolf: Put in how often trouble happens and how good your alarm is. See how many of 100 alarms are real. | Alarms that are mostly false | Leaders, Builders | Works on your own data |
-| 24 | Rule or Script?: Paste your agent's instructions. It sorts the rules a script could enforce from the ones that need judgment. | Rules a script could keep | Builders | Works on your own data |
-| 25 | Agent Walkthrough: Follow one job step by step, decide where a person is asked, and see what the agent does next. | The agent loop | Builders, Leaders | Try it and learn |
-| 26 | Save Point: Put in how long a job runs and how often it stops. It says how often to save. | Long jobs that stop halfway | Builders | Works on your own data |
-| 27 | Small One First: Paste how sure the small model was and if it was right. See the bill and the mistakes at each cutoff. | Sending easy work to small models | Builders, Leaders | Works on your own data |
-| 28 | New Keys: Paste settings from before and after. Each new power shows up as one plain sentence. | What an agent is allowed to do | Shippers, Leaders | Works on your own data |
-| 29 | How Sure Does It Sound?: Paste answers marked right or wrong. It compares how sure they sound with how often they are right. | Sounding sure | Shippers | Works on your own data |
-| 30 | Leaky Pipe: Lay out your steps and how often each works. A thousand jobs flow through, and you see which check saves the most. | Small failures that add up | Builders, Shippers | Works on your own data |
-| 31 | Blind Tasting: Paste answers from several models. Pick the best without seeing the names, then find out who won. | Choosing a model | Shippers, Builders | Works on your own data |
+| 1 | What Can It Reach?: Run it where your agent runs. It writes a one page report of what can be read, changed and called from there. | A room where mistakes stay small | Builders, Leaders | Works on your own data |
+| 2 | What Survives: Paste a long chat and mark the rules. Shrink the space and see which are still there. | What gets lost when a chat is shortened | Builders | Works on your own data |
+| 3 | Which Day?: Daily pass rates come in one at a time. Press when you think it broke, and see what a false alarm costs. | Watching quality after launch | Shippers, Leaders | Try it and learn |
+| 4 | Cut in Half: Paste a page and the sentences that hold your answers. See which cutting sizes break them. | Cutting pages into pieces | Builders | Works on your own data |
+| 5 | Three Keys: Paste your agent's tools. It draws the road from a stranger's text to your data and out, and the one tool that breaks it. | Three things that are safe apart | Builders, Leaders | Works on your own data |
+| 6 | Yes, Yes, Yes: Paste an approval log. It shows which kinds are always approved, and which yes came too fast to have been read. | When a person says yes | Leaders, Shippers | Works on your own data |
+| 7 | Hours Really Saved: List the tasks, how long they take and how often the AI is right. See what is left after checking and redoing. | Hours really saved | Leaders | Works on your own data |
+| 8 | How Good Must It Be?: Put in what a mistake costs and what the work costs now. Get the share it has to get right before it pays. | How good is good enough | Leaders, Shippers | Works on your own data |
+| 9 | Same Judge, Twice: Paste repeated marks. See which cases never settle, and how many votes the others need. | A judge that changes its mind | Shippers, Builders | Works on your own data |
+| 10 | Not In There: Paste a document and the data taken from it. Every value that isn't in the document lights up. | Answers with nothing behind them | Builders | Works on your own data |
+| 11 | Lost in the Handoff: Paste what the first agent knew and what it wrote down. The names, numbers and limits that didn't make it light up. | Handing work over | Builders | Works on your own data |
+| 12 | Is This a Test?: Paste your test prompts and real ones. It finds the words that give the test away. | When the model knows it is a test | Builders, Shippers | Works on your own data |
+| 13 | Do You Need the Model?: Paste labeled examples. It trains a tiny sorter in your browser and shows the share it could handle alone. | Do you need the big model for this? | Builders, Leaders | Works on your own data |
+| 14 | Who Checks?: Your AI answers 10,000 people today. Place five checkers, press start and watch the day. | Where people check | Leaders | Try it and learn |
+| 15 | Why Did It Go Up?: Find out why a score jumped overnight, then work out your own with and without the unfinished runs. | What the score leaves out | Shippers, Leaders | Works on your own data |
+| 16 | Break It on Purpose: Changes one small thing at a time in a file and runs your tests. It lists the changes that nobody noticed. | Tests that check nothing | Builders | Works on your own data |
+| 17 | Still Warm?: Paste the times of your requests. See how many arrive while the saved start is still there, and if a longer one pays. | Prompt caching | Builders | Works on your own data |
+| 18 | Ten Percent First: Put in the problem you fear. It says how many people have to see it before you would know. | Letting it out slowly | Shippers, Leaders | Works on your own data |
+| 19 | Sorting Table: Paste the answers that went wrong and drag them into piles. It tells you when new answers stop making new piles. | Error analysis | Shippers, Builders | Works on your own data |
+| 20 | Best Dressed: Paste your pairs. See how often the winner was only the tidier one, the longer one, the first one or the one with a source. | Teaching from preferences | Builders, Shippers | Works on your own data |
+| 21 | Going in Circles: Paste a log. It finds the steps that repeat, and what the circles cost. | Going in circles | Builders | Works on your own data |
+| 22 | Crying Wolf: Put in how often trouble happens and how good your alarm is. See how many of 100 alarms are real. | Alarms that are mostly false | Leaders, Builders | Works on your own data |
+| 23 | Rule or Script?: Paste your agent's instructions. It sorts the rules a script could enforce from the ones that need judgment. | Rules a script could keep | Builders | Works on your own data |
+| 24 | Agent Walkthrough: Follow one job step by step, decide where a person is asked, and see what the agent does next. | The agent loop | Builders, Leaders | Try it and learn |
+| 25 | Save Point: Put in how long a job runs and how often it stops. It says how often to save. | Long jobs that stop halfway | Builders | Works on your own data |
+| 26 | Small One First: Paste how sure the small model was and if it was right. See the bill and the mistakes at each cutoff. | Sending easy work to small models | Builders, Leaders | Works on your own data |
+| 27 | New Keys: Paste settings from before and after. Each new power shows up as one plain sentence. | What an agent is allowed to do | Shippers, Leaders | Works on your own data |
+| 28 | How Sure Does It Sound?: Paste answers marked right or wrong. It compares how sure they sound with how often they are right. | Sounding sure | Shippers | Works on your own data |
+| 29 | Leaky Pipe: Lay out your steps and how often each works. A thousand jobs flow through, and you see which check saves the most. | Small failures that add up | Builders, Shippers | Works on your own data |
+| 30 | Blind Tasting: Paste answers from several models. Pick the best without seeing the names, then find out who won. | Choosing a model | Shippers, Builders | Works on your own data |
 
 ## Evals
 
@@ -164,7 +163,7 @@ What the model sees at each step, and the software around it.
 | Rules a script could keep | Rule or Script?: Paste your agent's instructions. It sorts the rules a script could enforce from the ones that need judgment. | Builders | Planned |
 | Lost in the middle | Hide and Seek: Give it your own document. It hides one fact in ten places and writes the tests, so you can see where your model misses it. | Builders | Planned |
 | Skills that load when needed | Will It Open?: Paste your skills and some real requests. See which skill each request would open, and which two fight over it. | Builders | Planned |
-| Answers a program can read | Room to Say No: Paste the form you give the model. It marks each box where the only way out is to invent something. | Builders | Planned |
+| Answers a program can read | **[Room to Say No](../projects/room-to-say-no/)**: Paste the form you give the model. See each box where the only way out is to invent something, and get the form back with that fixed. | Builders | Ready |
 | What each line of a prompt does | Pull a Line: Paste a prompt. It makes one version without each line, and ranks the lines by what happened to your scores. | Builders | Planned |
 | Finding the step that went wrong | First Wrong Step: Paste a run that failed and one that worked. It finds the first place where they part. | Builders | Planned |
 | A room where mistakes stay small | What Can It Reach?: Run it where your agent runs. It writes a one page report of what can be read, changed and called from there. | Builders, Leaders | Planned |

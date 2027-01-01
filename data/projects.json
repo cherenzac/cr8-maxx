@@ -1,5 +1,18 @@
 [
   {
+    "name": "Room to Say No",
+    "path": "projects/room-to-say-no/",
+    "kind": "engineer",
+    "for": [
+      "builders"
+    ],
+    "what": "Paste the JSON Schema or tool definition you give a model. See each box where it has to invent an answer, and copy the form with that fixed.",
+    "alt": "A motel by the sea at dusk with a room for each box of a form. Four doors are boarded up, and the sign says 4 have no way out",
+    "also": "json schema structured output hallucination null nullable enum unknown abstain pydantic zod tool definition function calling mcp extraction lint made up",
+    "script": "room.js form.json",
+    "added": "2026-12-31"
+  },
+  {
     "name": "You Be the Judge",
     "path": "projects/you-be-the-judge/",
     "kind": "engineer",

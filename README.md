@@ -15,6 +15,7 @@ node two.js docs/     # finds places where your own pages say different things
 
 ## Tools for AI work
 
+- [Room to Say No](projects/room-to-say-no/): paste the JSON Schema or tool definition you give a model. See each box where it has to invent an answer, and copy the form with that fixed.
 - [You Be the Judge](projects/you-be-the-judge/): pick the better of two answers, ten times, fast. See which tricks worked on you, then give the same ten to your AI judge.
 - [Two Answers](projects/two-answers/): point it at your help pages. It finds the places where they disagree, like refunds in 3 days on one page and 10 on another. Your AI can't tell which is right.
 - [How Many Agents?](projects/how-many-agents/): write your plan. See how long it takes with 1, 2, 3 or more agents, and what holds it up.

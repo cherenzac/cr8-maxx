@@ -1,16 +1,17 @@
 [
   {
-    "name": "Room to Say No",
+    "name": "What Can It Reach?",
     "room": "engineers",
-    "what": "Paste the form you ask the model to fill in. It marks each box where the only way out is to invent something, and shows the smallest change that lets the model say it doesn't know.",
-    "who": "Anyone whose AI fills in a form, a record or a function call.",
-    "why": "In a 2026 survey of about 1,050 AI engineers, 61 percent named made-up answers as a frustration with agents, more than anything else.",
+    "what": "Run one file in the place where your agent runs. It writes a one page report of what can be read, changed and called from there, without printing a single secret.",
+    "who": "Whoever set up the place the agent works in, and whoever has to sign for it.",
+    "why": "In a 2026 survey, 90 percent of people who use agents let them write to real systems, up from 52 percent a year before.",
     "source": [
       "2026 AI Engineering Survey",
       "https://www.notion.com/lp/ai-engineering-survey"
     ],
     "for": [
-      "builders"
+      "builders",
+      "leaders"
     ],
     "state": "next"
   },

@@ -44,6 +44,20 @@ test('it reads picks in the ways people and models write them', () => {
   assert.deepEqual(skipped, [7, 8, 9]);
   assert.equal(P.score(new Map()).answered, 0);
 });
+test('it reads what a script or a chat gives back, with or without numbers', () => {
+  const right = P.CASES.map((c) => c.right);
+  for (const text of [
+    right.join('\n'),
+    right.map((side, i) => `### ${i + 1}\n${side}`).join('\n\n'),
+    right.map((side, i) => `${i + 1} ${side}`).join(', '),
+    right.map((side, i) => `${i + 1}. ${side} - A strict parser stops there.`).join('\n'),
+    JSON.stringify(right.map((pick, i) => ({ id: i + 1, pick }))),
+    right.map((pick, i) => JSON.stringify({ id: i + 1, prompt: 'Answer A: 5. Answer B: 6', pick })).join('\n'),
+  ])
+    assert.deepEqual([...P.read(text).picks.values()], right, text.slice(0, 60));
+  for (const text of ['7 a better way', '6 A/B', '429 A', 'Here are the 20 picks:', 'A\nB'])
+    assert.equal(P.read(text).picks.size, 0, text);
+});
 test('the bars on the page are the numbers in the README', () => {
   const readme = readFileSync(new URL('../../projects/you-be-the-judge/README.md', import.meta.url), 'utf8');
   for (const trick of [...Object.values(P.TRICKS), P.PLACE]) {

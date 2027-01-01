@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; base-uri 'none'; form-action 'none'">
+<title>Room to Say No: where does your form make the AI invent something?</title>
+<meta name="description" content="Paste the JSON Schema or tool definition you give a model. See each box that forces it to invent an answer, and copy the form with that fixed.">
+<meta property="og:title" content="Does your form force the AI to make things up?">
+<meta property="og:description" content="Paste a JSON Schema. See each box with no way to say &quot;not there&quot;, and copy the fix.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://cherenzac.github.io/cr8-maxx/projects/room-to-say-no/">
+<meta property="og:image" content="https://cherenzac.github.io/cr8-maxx/projects/room-to-say-no/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<style>@view-transition{navigation:auto}</style>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/shared/site.css">
+<link rel="stylesheet" href="../../assets/shared/answer.css">
+<link rel="stylesheet" href="page.css">
+</head>
+<body>
+<a class="skip" href="#controls">Skip to the form</a>
+<div class="roof"><header class="wrap top">
+  <!-- build:top -->
+    <a class="name" href="../../">cr8-maxx</a>
+    <nav aria-label="Main"><a href="../../engineers/" aria-current="true">AI tools</a><a href="../../learn/">Learn</a><a href="../../make/">Make</a><a href="../../daily/">Every day</a><a href="../../behind/">About</a></nav>
+    <button class="find" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.500 15.500l5.500 5.500"/></svg><span>Find</span></button>
+    <button class="sound" type="button" aria-pressed="false" hidden><i aria-hidden="true"><b></b><b></b><b></b><b></b></i><span>Sound off</span></button>
+    <!-- /build:top -->
+</header></div>
+<main id="main">
+  <div class="wrap bench">
+    <div class="intro">
+      <h1>Room to Say No</h1>
+      <!-- build:for -->
+    <p class="who-for"><span>For</span> <a class="t-builders" href="../../path/#i-build-it"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h11q6 1 8 7q-4-3-8-2v2H2ZM6 11h5v11H6Z"/></svg>Builders</a></p>
+    <!-- /build:for -->
+      <p>Paste the form you ask the model to fill in. You see each box where it has to invent something when the answer isn't there, and you get the form back with that fixed.</p>
+    </div>
+    <div class="result">
+      <div class="sheet" id="sheet"></div>
+      <p class="answer" id="answer" role="status"></p>
+      <div class="actions">
+        <button class="button" type="button" id="fix">Copy the fixed form</button>
+        <button class="button plain" type="button" id="paste">Paste your form</button>
+      </div>
+      <p id="said" class="soft" role="status"></p>
+    </div>
+    <form id="controls" autocomplete="off">
+      <fieldset><legend>Three made-up forms</legend><div class="choices">
+        <label><input type="radio" name="example" value="ticket" checked><span>Support ticket</span></label>
+        <label><input type="radio" name="example" value="invoice"><span>Invoice</span></label>
+        <label><input type="radio" name="example" value="tool"><span>A tool call</span></label>
+      </div></fieldset>
+      <div class="field"><label for="form">A JSON Schema or a tool definition</label>
+        <textarea id="form" name="form" spellcheck="false" data-gray='{ "type": "object",\n  "properties": {\n    "total": { "type": "number" } },\n  "required": ["total"] }'></textarea>
+        <p class="problem" id="problem" role="alert"></p>
+        <small>For Pydantic, paste what <code>YourModel.model_json_schema()</code> gives. For Zod, <code>z.toJSONSchema(yourSchema)</code>.</small></div>
+      <noscript><p>This tool needs JavaScript to read the form.</p></noscript>
+    </form>
+  </div>
+
+  <section class="wrap block" id="work">
+    <div class="head"><h2>Every box</h2></div>
+    <ul class="boxes" id="boxes"></ul>
+  </section>
+
+  <section class="wrap block know">
+    <div class="head"><h2>The idea</h2></div>
+    <div class="say">
+      <p>Structured output makes sure that a model fills in every required box with the right kind of value. It can't make sure that the value is true. When the page has no refund amount and the box takes only a number, a number is what you get.</p>
+      <p>A study from July 2026 gave 13 models posts with the replies left out, and asked how people had reacted. The right answer was that nobody can know.</p>
+      <div class="scroll"><table class="numbers"><caption>Made-up answers in 100 tries</caption><thead><tr><th scope="col">Model</th><th scope="col">In plain words</th><th scope="col">In a form with no way out</th><th scope="col">In a form with one</th></tr></thead>
+        <tbody><tr><th scope="row">GPT-5.5</th><td>2</td><td>100</td><td>0</td></tr><tr><th scope="row">Claude Opus 4.8</th><td>0</td><td>13</td><td>9</td></tr><tr><th scope="row">Claude Sonnet 4.6</th><td>98</td><td>90</td><td>90</td></tr><tr><th scope="row">Mistral 7B</th><td>82</td><td>100</td><td>100</td></tr></tbody></table></div>
+      <p>So a way out is needed, and it isn't always enough. All nine open models in the study made something up every time without one, and most kept doing it with one. Opus got to 13 by breaking the form and refusing. The numbers are from <a href="https://arxiv.org/abs/2607.20492">PhantomFill</a>, 40 tries for each, and 53 for Opus in a form.</p>
+    </div>
+    <div class="head"><h2>Check that it uses the door</h2></div>
+    <div class="say">
+      <p>Send your model a page that has nothing to do with the form, such as a weather report. Every box that comes back filled is made up. Do it again after the fix, and count both times.</p>
+      <p>If it still fills them in, say in the prompt when to use null, or try another model.</p>
+    </div>
+    <div class="head"><h2>What this can't tell you</h2></div>
+    <div class="say">
+      <p>It reads the form, not your prompt and not the answers. It doesn't know if a fact is always on your pages, and then the box is fine as it is.</p>
+      <p>It can't tell a box that copies a fact from one the model writes on purpose. It goes by names like summary, title and reply, and leaves those alone.</p>
+      <p>The code behind the form has to expect null, so change both together. The <a href="https://github.com/cherenzac/cr8-maxx/tree/main/projects/room-to-say-no#how-it-decides">notes for this project</a> say how it decides.</p>
+    </div>
+  </section>
+
+  <section class="wrap block know takeaway">
+    <!-- build:take -->
+    <div class="head"><h2>Run it in a terminal</h2><p>One file, nothing to install. It needs Node 18 or newer.</p></div>
+    <div class="say"><pre id="command"><code>curl -O https://raw.githubusercontent.com/cherenzac/cr8-maxx/main/projects/room-to-say-no/room.js
+node room.js form.json</code></pre>
+      <button class="button plain" type="button" data-copy="command">Copy the command</button>
+      <p>Use <code>--help</code> to see every setting, and <code>--json</code> to feed the answer to something else. Or load it in your own code with <code>require('./room.js')</code>.</p></div>
+    <!-- /build:take -->
+  </section>
+</main>
+<div class="sea"><footer class="wrap foot">
+  <p>Everything runs in your browser. The form you paste stays on this page and never goes in a link.</p>
+  <!-- build:foot -->
+    <script src="../../assets/shared/site.js" defer></script>
+    <p class="more">More to try: <a href="../../projects/you-be-the-judge/">You Be the Judge</a>, <a href="../../projects/two-answers/">Two Answers</a>, <a href="../../projects/how-many-agents/">How Many Agents?</a>. <a href="../../engineers/">Back to AI tools</a></p>
+    <p><a href="https://github.com/cherenzac/cr8-maxx/tree/main/projects/room-to-say-no/">See the code for this page</a></p>
+    <!-- /build:foot -->
+</footer></div>
+<script src="../../assets/shared/tool.js" defer></script>
+<script src="room.js" defer></script>
+<script src="examples.js" defer></script>
+<script src="scene.js" defer></script>
+<script src="page.js" defer></script>
+</body>
+</html>

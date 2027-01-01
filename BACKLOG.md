@@ -6,7 +6,7 @@ Before building any of them, search for free tools that already do it. If a good
 
 ## Notes for the tools on that list
 
-- Room to Say No: paste a JSON schema or a tool definition. A box is a trap when it is required and has no empty value, no "unknown" choice and no place to say why. Show the smallest change for each one, and the fixed form to copy.
+- What Can It Reach?: one file that looks around from the inside: folders it can write, names of secrets in the environment and in well-known files (never their values), commands that change things, and a few addresses it can or can't get to. It changes nothing and sends nothing without being asked. The page shows a made-up report and explains each line.
 - What Survives comes up early because losing track of the job is the second most common complaint about agents. Say plainly which way of shortening the page copies.
 - Same Judge, Twice: paste repeated marks, one row for each case. Show the cases that change, how many votes settle them, and that asking again does not fix a judge that is always wrong the same way. Read marks the way Planted Mistakes does.
 - Who Checks?: search longer for tools like it first, and drop it if one exists. Then a day of 10,000 answers with places to put five people. They get tired as the queue grows, so more checking is not always better.

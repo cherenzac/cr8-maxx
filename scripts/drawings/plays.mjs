@@ -15,6 +15,7 @@ const crowd = load('projects/word-of-mouth/crowd.js');
 const rerun = load('projects/run-it-again/rerun.js');
 const judge = load('projects/second-judge/judge.js');
 const pool = load('projects/second-judge/scene.js');
+const motel = load('projects/room-to-say-no/scene.js');
 const pair = load('projects/you-be-the-judge/scene.js');
 const beach = load('projects/planted-mistakes/scene.js');
 const crew = load('projects/how-many-agents/crew.js');
@@ -838,6 +839,59 @@ function pushTooHard() {
   return p.file();
 }
 
+/** Lights come on behind the doors that open, and boards go up across the ones that don't. The sign counts them. */
+function roomToSayNo() {
+  const p = new Play('#33406f');
+  const words = (text, x, y, size, fill) => p.write(text, x, y, size, fill, true);
+  const boxes = [
+    ['summary', 'fine'],
+    ['order', 'loose'],
+    ['mood', 'trap'],
+    ['refund', 'trap'],
+    ['phone', 'fine'],
+    ['date', 'trap'],
+    ['plan', 'trap'],
+    ['tags', 'fine'],
+  ];
+  const plan = motel.plan(boxes.length);
+  const traps = boxes.filter(([, state]) => state === 'trap').length;
+  const from = (i) => 0.5 + i * 0.34;
+  p.add(motel.sky + motel.house(plan));
+  boxes.forEach(([name, state], i) => {
+    const drawn = motel.room(plan.rooms[i], name, state, words);
+    // Each part moves by itself: what is behind stays, the boards or the note arrive.
+    const [still, boards] = drawn.replace(/<\/g>$/, '').split('<g class="boards">');
+    p.add(`${still}</g>`);
+    if (state === 'fine')
+      p.add(
+        p
+          .come(motel.room(plan.rooms[i], '', 'shut', words), 'opacity:1', from(i), { time: 0.01 })
+          .replace('<g class="', '<g opacity="0" class="'),
+      );
+    else p.add(p.come(`<g>${boards}`, 'transform:scale(1.7) rotate(8deg);opacity:0', from(i), { time: 0.45 }));
+  });
+  p.add(motel.sign(words, '', []));
+  // The number on the sign goes up with each boarded door. Only the last one stays.
+  const times = boxes.flatMap(([, state], i) => (state === 'trap' ? [from(i)] : []));
+  const end = times.at(-1) + 0.01;
+  times.forEach((time, i) => {
+    const number = words(String(i + 1), 168, 322, 128, '#ffd23f');
+    const at = (seconds) => n((seconds / end) * 100);
+    if (i === traps - 1) p.add(p.come(number, 'opacity:0', time, { time: 0.01, ease: 'linear' }));
+    else {
+      const frames = { 0: 'opacity:0', [at(time)]: 'opacity:0', [at(time + 0.01)]: 'opacity:1' };
+      Object.assign(frames, {
+        [at(times[i + 1])]: 'opacity:1',
+        [at(times[i + 1] + 0.01)]: 'opacity:0',
+        100: 'opacity:0',
+      });
+      p.add(p.go(number, frames, 0, end, { ease: 'linear' }).replace('<g class="', '<g opacity="0" class="'));
+    }
+  });
+  p.add(words('have no', 168, 366, 32, '#fffdf6') + words('way out', 168, 402, 32, '#fffdf6'));
+  return p.file();
+}
+
 /** The sun goes down while the pelican reads. It picks the answer with the seal, and the plain one was right. */
 function youBeTheJudge() {
   const p = new Play('#ffb98f');
@@ -922,6 +976,7 @@ function beforeAnyoneNotices() {
 export const plays = {
   'two-answers': twoAnswers,
   'how-many-agents': howManyAgents,
+  'room-to-say-no': roomToSayNo,
   'you-be-the-judge': youBeTheJudge,
   'push-too-hard': pushTooHard,
   'before-anyone-notices': beforeAnyoneNotices,

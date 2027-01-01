@@ -10,7 +10,7 @@
       { "name": "Context", "said": "It forgot the rules halfway through a long job.", "show": ["The context window", "Context engineering", "What Survives"] },
       { "name": "Answers from your pages", "said": "The answer was in our documents, and it still got it wrong.", "show": ["Two Answers", "Retrieval, also called RAG", "Room to Say No", "Not In There"] },
       { "name": "Testing", "said": "Our tests all pass, and the answers are still bad.", "show": ["Planted Mistakes", "Push Too Hard", "Loophole", "Still Teaching"] },
-      { "name": "Agents and tools", "said": "Every extra step costs more and breaks more.", "show": ["How Many Agents?", "Agents and the growing bill", "Twin Tools", "Did It Run Twice?", "Leaky Pipe"] },
+      { "name": "Agents and tools", "said": "Every extra step costs more and breaks more.", "show": ["How Many Agents?", "Agents and the growing bill", "What Can It Reach?", "Twin Tools", "Did It Run Twice?", "Leaky Pipe"] },
       { "name": "Cost and speed", "said": "We pay for the same instructions on every call.", "show": ["Prompt caching", "Five ways to spend less on tokens", "Still Warm?", "Side by Side"] },
       { "name": "Choosing models", "said": "Could a smaller model do this job?", "show": ["Small models and fine-tuning", "Choosing a model, and routing"] }
     ]
@@ -38,7 +38,7 @@
     "know": "Your name is on it when it goes wrong.",
     "skills": [
       { "name": "Cost and return", "said": "The bill went up, and I can't say what we got for it.", "show": ["Cost per finished task", "Agents and the growing bill"] },
-      { "name": "Oversight", "said": "They tell me an AI checks the work. Who checks the AI?", "show": ["Before Anyone Notices", "Second Judge", "Who Checks?", "New Keys", "Agent Walkthrough"] },
+      { "name": "Oversight", "said": "They tell me an AI checks the work. Who checks the AI?", "show": ["Before Anyone Notices", "Second Judge", "What Can It Reach?", "Who Checks?", "New Keys", "Agent Walkthrough"] },
       { "name": "Launch decisions", "said": "The demo was great. When can we launch?", "show": ["Vibe coding and AI engineering", "Evals: tests for answers", "Ship or Wait"] },
       { "name": "Choosing models", "said": "Do we need the biggest model?", "show": ["Choosing a model, and routing", "Small models and fine-tuning"] },
       { "name": "Getting people to use it", "said": "It works, but our people don't use it.", "show": ["Word of Mouth"] }

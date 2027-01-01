@@ -1,0 +1,23 @@
+.sheet{background:#c9657c}
+.leaf,.boards{transform-box:fill-box}
+.leaf{transform-origin:left center}
+.pane{transition:fill .5s}
+.fixed .boards{transform:translateY(190px) rotate(16deg);opacity:0;transition:transform .7s cubic-bezier(.5,0,.9,.6),opacity .25s .45s}
+.fixed .leaf{transform:scaleX(.2);transition:transform .7s var(--spring) .35s}
+.fixed .pane{fill:#ffd23f}
+.boxes li{display:grid;grid-template-columns:minmax(0,13rem) minmax(0,1fr) minmax(0,11rem);gap:.2rem clamp(1rem,3vw,2.4rem);padding:.8rem 0;border-top:1px solid var(--rule);align-items:baseline}
+.boxes code{font-weight:700;font-size:1rem}
+.boxes p{max-width:none}
+.boxes b{font-weight:700}
+.boxes .trap b{color:#b8330f}
+.boxes .fine :is(code,p,b){color:var(--soft);font-weight:500}
+.boxes .of{display:block;padding:1.2rem 0 .5rem;font-weight:700}
+.problem code{font-size:1em}
+.numbers{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+.numbers caption{text-align:left;font-weight:700;padding-bottom:.4rem}
+.numbers :is(th,td){text-align:left;padding:.45rem 1.2rem .45rem 0;border-top:1px solid var(--rule);font-weight:500}
+.numbers thead th{border:0;color:var(--soft);font-size:var(--small);vertical-align:bottom;line-height:1.2}
+.scroll{overflow-x:auto;width:100%;max-width:44rem}
+@media (prefers-color-scheme:dark){.boxes .trap b{color:#ff9468}}
+@media (prefers-reduced-motion:reduce){.fixed :is(.boards,.leaf),.pane{transition:none}}
+@media (max-width:640px){.boxes li{grid-template-columns:minmax(0,1fr)}.numbers :is(th,td){padding-right:.8rem}}

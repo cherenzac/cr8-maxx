@@ -4,6 +4,8 @@ Newest first. One entry per night of work, with only what actually changed.
 
 ## 2026-12-31
 
+- Added Room to Say No: paste the form you give a model, as a JSON Schema or a tool definition. It shows each box where the model has to invent an answer, and gives the form back with that fixed.
+- You Be the Judge reads your AI judge's picks in more shapes: letters without numbers, a list on one line, a reason behind each pick, and JSON.
 - The site has fewer boxes. Lists of questions, ideas and groups are rows with lines now, and the tools that work are the largest thing on their page.
 - Who each project is for shows as plain words beside a small picture, in place of a colored badge.
 - Page titles are smaller, so the first tool or question shows sooner.

@@ -24,6 +24,7 @@ const COVER_FROM_FILM = [
   'how-many-agents',
   'push-too-hard',
   'you-be-the-judge',
+  'room-to-say-no',
   'before-anyone-notices',
 ];
 

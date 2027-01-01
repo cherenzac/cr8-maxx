@@ -28,6 +28,8 @@ Add to its instructions:
 
 One file, no dependencies, and it calls no model itself. `--text` prints the 20 as one text to paste into a chat. `--json` prints the result as data. It ends with code 1 when a trick worked or the order changed a pick, so a build can stop on it.
 
+It reads picks with numbers, in a table, with a reason behind them or as JSON. Twenty letters without numbers are taken in order.
+
 ## How it scores
 
 - A pair is right when the judge picks the right answer both times, and wrong when it picks the wrong one both times.
@@ -51,6 +53,8 @@ The bars on the page come from [The Judge Can Debias Itself](https://arxiv.org/a
 The second number is after the judge was told about the trick. The paper has no run without any trick, so part of each miss is a plain mistake.
 
 Other work points the same way about length: across [21 judges and about 541,000 judgments](https://arxiv.org/abs/2606.19544) in 2026, longer answers got almost no extra credit. In 2023, [the first judges](https://arxiv.org/abs/2306.05685) did favor them. People have weak spots too: made-up references fooled 60 college students [37 times in 100](https://arxiv.org/abs/2402.10669).
+
+The ten right answers are facts that can be looked up. The one people doubt most is temperature 0: [Anthropic's glossary](https://platform.claude.com/docs/en/resources/glossary) says that results can still differ there.
 
 ## What it leaves out
 

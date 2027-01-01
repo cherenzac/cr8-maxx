@@ -1,6 +1,5 @@
 {
   "next": [
-    "Room to Say No",
     "What Can It Reach?",
     "What Survives",
     "Which Day?",
@@ -1038,7 +1037,7 @@
           "lesson": "Structured output",
           "tool": {
             "name": "Room to Say No",
-            "does": "Paste the form you give the model. It marks each box where the only way out is to invent something.",
+            "does": "Paste the form you give the model. See each box where the only way out is to invent something, and get the form back with that fixed.",
             "kind": "tool"
           }
         },
